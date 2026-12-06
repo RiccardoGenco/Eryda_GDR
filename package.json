@@ -2,9 +2,13 @@
   "name": "eryda-gdr",
   "private": true,
   "type": "module",
-  "workspaces": ["regole"],
+  "workspaces": [
+    "regole",
+    "scheda"
+  ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "scheda": "npm run dev --workspace scheda"
   }
 }

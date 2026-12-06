@@ -10,8 +10,28 @@ Archivio delle regole, scheda del personaggio e (in futuro) sito di gioco per **
 | `dati/schema/` | gli schemi JSON che controllano ogni file dell'archivio |
 | `strumenti/` | script per validare l'archivio ed esportarlo in SQLite ed Excel |
 | `export/` | file generati (non versionati): `eryda.sqlite`, `eryda.xlsx` |
+| `regole/` | i calcoli in TypeScript: valori, derivati, costi, tetti e crescita, con i test |
+| `scheda/` | la scheda web del personaggio (React), pubblicata su GitHub Pages |
 
-In arrivo: `regole/` (calcoli in TypeScript), `scheda/` (scheda web), `pdf/` (scheda PDF compilabile).
+In arrivo: login per giocatore e scheda PDF compilabile.
+
+## Scheda web
+
+Ogni personaggio è un file JSON con le scelte iniziali e il **registro** delle spese: tutti i valori si ricalcolano rileggendolo, e "Annulla" toglie l'ultima voce.
+Per ora i personaggi restano nel browser; si esportano e importano come file.
+
+Punti di crescita: alla creazione 95 più i punti del livello iniziale. Dopo, il Master sceglie il ritmo:
+- **pietra miliare all'arcano**: ogni arcano porta tutti insieme i punti del livello (10, 12 dal 14°);
+- **fine sessione**: l'arcano alza il livello e i tetti, i punti li dà il Master a ogni sessione, con la tabella consigliata in `dati/regole.json` (`punti.esperienza`).
+
+In entrambi i casi il Master può aggiungere premi dalla scheda Crescita.
+
+```sh
+npm install
+npm test          # test delle regole
+npm run scheda    # scheda in locale
+npm run build     # build di regole e scheda
+```
 
 L'archivio contiene solo il materiale per i giocatori (Parti III–VI del manuale e gli incantesimi). Bestiario, Guida del Master, avventura e contraccolpi non sono qui.
 
