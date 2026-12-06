@@ -6,9 +6,8 @@
     "capitoli": [
       36
     ],
-    "stato": "proposta",
-    "proposta": "Niente punti esperienza: il Master consegna un arcano quando la storia lo chiede, e ogni arcano è un livello con i suoi punti (10, 12 dal 14°). La scheda tiene il saldo dei punti di crescita ricevuti e spesi.",
-    "alternativa": "Punti esperienza a sessione (es. 1-3 a sessione, 10 per livello), se si vuole una crescita più regolare; contraddice però il cap. 36, dove il livello è il numero di arcani."
+    "stato": "decisa",
+    "decisione": "A discrezione del Master: tutti i punti del livello come pietra miliare all'arcano (10, 12 dal 14°), oppure punti a fine sessione secondo una tabella di valori consigliati (regole.punti.esperienza). Il livello resta il numero di arcani."
   },
   {
     "id": "Q_R_MAX",

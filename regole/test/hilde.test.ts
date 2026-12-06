@@ -101,4 +101,25 @@ describe("crescita", () => {
     const pg = hilde();
     expect(costoAcquisto(pg, { tipo: "abilita", chiave: "lingue" })).toMatchObject({ ammesso: false });
   });
+
+  it("a fine sessione l'arcano alza il livello ma i punti li dà il Master", () => {
+    let pg: Personaggio = { ...nuovoPersonaggio({ id: "x", nome: "x", popolo: "umani" }), crescita: "sessione" };
+    pg = acquista(pg, { tipo: "punti", quantita: 3, motivo: "sessione 1" });
+    pg = acquista(pg, { tipo: "punti", quantita: 4, motivo: "sessione 2" });
+    pg = acquista(pg, { tipo: "livello" });
+    const v = valori(pg);
+    expect(v.livello).toBe(2);
+    expect(v.puntiDonati).toBe(7);
+    expect(v.puntiRicevuti).toBe(105 + 7);
+  });
+
+  it("all'arcano i premi del Master si sommano ai punti del livello", () => {
+    let pg = acquista(nuovoPersonaggio({ id: "x", nome: "x", popolo: "umani" }), { tipo: "livello" });
+    pg = acquista(pg, { tipo: "punti", quantita: 2, motivo: "promessa mantenuta" });
+    expect(valori(pg).puntiRicevuti).toBe(115 + 2);
+  });
+
+  it("non si tolgono punti già spesi", () => {
+    expect(costoAcquisto(hilde(), { tipo: "punti", quantita: -1 })).toMatchObject({ ammesso: false });
+  });
 });

@@ -117,6 +117,10 @@ export function costoAcquisto(pg: Personaggio, q: Acquisto, a: Archivio = A): Es
     case "livello":
       if (v.livello >= a.regole.livelli.max) return no(0, "livello massimo");
       return { costo: 0, ammesso: true };
+    case "punti":
+      if (!Number.isInteger(q.quantita) || q.quantita === 0) return no(0, "quantità non valida");
+      if (v.puntiRicevuti + q.quantita < v.puntiSpesi) return no(0, "non si possono togliere punti già spesi");
+      return { costo: 0, ammesso: true };
   }
 }
 

@@ -120,7 +120,17 @@ export interface Scudo {
 }
 export interface Regole {
   livelli: { min: number; max: number; iniziale: number };
-  punti: { creazione: number; per_livello: number; per_livello_dal_14: number; dal_livello: number };
+  punti: {
+    creazione: number; per_livello: number; per_livello_dal_14: number; dal_livello: number;
+    esperienza?: {
+      nota: string;
+      modi: { id: string; nome: string; testo: string }[];
+      predefinito: string;
+      tabella_sessione: { voce: string; punti: string; nota: string }[];
+      ritmo_consigliato: string;
+      massimo_consigliato_sessione: number;
+    };
+  };
   tetti: {
     modo: { prima: number; dal_livello: number; poi: number };
     elemento: { prima: number; dal_livello: number; poi: number };

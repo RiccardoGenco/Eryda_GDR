@@ -19,6 +19,8 @@ export interface Valori {
   tecniche: string[];
   pose: string[];
   puntiRicevuti: number;
+  /** Punti dati dal Master (fine sessione o premi). */
+  puntiDonati: number;
   puntiSpesi: number;
 }
 
@@ -47,6 +49,7 @@ export function valori(pg: Personaggio, a: Archivio = A): Valori {
     tecniche: [],
     pose: [],
     puntiRicevuti: 0,
+    puntiDonati: 0,
     puntiSpesi: 0,
   };
   for (const o of pg.abilitaOrigine) {
@@ -75,9 +78,12 @@ export function valori(pg: Personaggio, a: Archivio = A): Valori {
       case "tecnica": v.tecniche.push(q.chiave); break;
       case "posa": v.pose.push(q.chiave); break;
       case "livello": v.livello++; break;
+      case "punti": v.puntiDonati += q.quantita; break;
     }
   }
-  v.puntiRicevuti = puntiPerLivello(v.livello, a);
+  // all'arcano ogni livello porta i suoi punti; a sessione contano solo quelli del Master
+  const livelloPunti = (pg.crescita ?? "arcano") === "arcano" ? v.livello : pg.livelloIniziale;
+  v.puntiRicevuti = puntiPerLivello(livelloPunti, a) + v.puntiDonati;
   return v;
 }
 

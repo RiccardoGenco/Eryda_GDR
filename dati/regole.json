@@ -11,9 +11,52 @@
     "per_livello": 10,
     "per_livello_dal_14": 12,
     "dal_livello": 14,
-    "da_decidere": [
-      "Q_PE"
-    ]
+    "esperienza": {
+      "decisione": "Q_PE",
+      "nota": "Il Master sceglie come dare i punti di crescita. Il livello resta il numero di arcani raccolti.",
+      "modi": [
+        {
+          "id": "arcano",
+          "nome": "Pietra miliare all'arcano",
+          "testo": "Quando il personaggio raccoglie un arcano riceve tutti insieme i punti del livello: 10, 12 dal 14° livello."
+        },
+        {
+          "id": "sessione",
+          "nome": "Fine sessione",
+          "testo": "Il Master dà punti alla fine di ogni sessione, secondo la tabella consigliata. L'arcano fa salire il livello (e i tetti) ma non porta punti da solo."
+        }
+      ],
+      "predefinito": "arcano",
+      "tabella_sessione": [
+        {
+          "voce": "Sessione giocata",
+          "punti": "2",
+          "nota": "base per chi era presente"
+        },
+        {
+          "voce": "Obiettivo della storia raggiunto",
+          "punti": "+1",
+          "nota": "una scena chiave, un mistero risolto, un nemico importante"
+        },
+        {
+          "voce": "Promessa mantenuta a caro prezzo",
+          "punti": "+1",
+          "nota": "quando mantenerla è costato qualcosa"
+        },
+        {
+          "voce": "Scelta difficile o momento memorabile",
+          "punti": "+1",
+          "nota": "interpretazione, sacrificio, rischio per gli altri"
+        },
+        {
+          "voce": "Sessione breve o di passaggio",
+          "punti": "1",
+          "nota": "al posto della base"
+        }
+      ],
+      "ritmo_consigliato": "Circa 3 punti a sessione: con un arcano ogni 3-4 sessioni il totale torna ai 10 punti del livello (12 dal 14°: 3-4 punti a sessione).",
+      "massimo_consigliato_sessione": 5
+    }
   },
   "costi": {
     "elemento": {

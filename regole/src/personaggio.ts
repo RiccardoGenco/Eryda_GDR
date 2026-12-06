@@ -16,7 +16,12 @@ export type Acquisto =
   | { tipo: "tecnica"; chiave: string }
   | { tipo: "posa"; chiave: string }
   /** Un nuovo arcano: +1 livello, porta nuovi punti. */
-  | { tipo: "livello"; arcano?: string };
+  | { tipo: "livello"; arcano?: string }
+  /** Punti di crescita dati dal Master (fine sessione o premio). */
+  | { tipo: "punti"; quantita: number; motivo?: string };
+
+/** Come il Master dà i punti: tutti all'arcano, oppure a fine sessione. */
+export type ModoCrescita = "arcano" | "sessione";
 
 export interface VoceRegistro {
   acquisto: Acquisto;
@@ -47,6 +52,8 @@ export interface Personaggio {
   /** Le due abilità a +1 concesse dal Master per l'origine: gratuite. */
   abilitaOrigine: { abilita: string; specializzazione?: string }[];
   livelloIniziale: number;
+  /** Come arrivano i punti dopo la creazione (scelta del Master). Se manca: "arcano". */
+  crescita?: ModoCrescita;
   /** Gradino R massimo scelto a mano, finché il manuale non lo stabilisce (Q_R_MAX). */
   rMassimo?: number;
   registro: VoceRegistro[];
