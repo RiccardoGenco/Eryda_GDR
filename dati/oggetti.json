@@ -2,26 +2,377 @@
   {
     "id": "paga_di_un_bracciante_al_giorno",
     "nome": "Paga di un bracciante, al giorno",
-    "prezzo": "1 scudo"
+    "prezzo": "1 scudo",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": false
   },
   {
     "id": "un_pasto",
     "nome": "Un pasto",
-    "prezzo": "2 chiodi"
+    "prezzo": "2 chiodi",
+    "categoria": "Vitto e alloggio",
+    "effetto": "",
+    "proposta": false
   },
   {
     "id": "una_notte_in_locanda",
     "nome": "Una notte in locanda",
-    "prezzo": "5 chiodi"
+    "prezzo": "5 chiodi",
+    "categoria": "Vitto e alloggio",
+    "effetto": "",
+    "proposta": false
   },
   {
     "id": "un_cavallo",
     "nome": "Un cavallo",
-    "prezzo": "5 corone"
+    "prezzo": "5 corone",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "",
+    "proposta": false
   },
   {
     "id": "un_incantesimo_pagato_a_un_mago",
     "nome": "Un incantesimo pagato a un mago",
-    "prezzo": "da 1 corona in su"
+    "prezzo": "da 1 corona in su",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": false
+  },
+  {
+    "id": "razioni_da_viaggio_una_settimana",
+    "nome": "Razioni da viaggio, una settimana",
+    "prezzo": "3 scudi",
+    "categoria": "Vitto e alloggio",
+    "effetto": "in un luogo estremo, un giorno con le razioni non costa la Tempra (cap. 34)",
+    "proposta": true
+  },
+  {
+    "id": "una_notte_nella_sala_comune",
+    "nome": "Una notte nella sala comune",
+    "prezzo": "2 chiodi",
+    "categoria": "Vitto e alloggio",
+    "effetto": "riposo pieno, niente intimità",
+    "proposta": true
+  },
+  {
+    "id": "una_stanza_buona_a_notte",
+    "nome": "Una stanza buona, a notte",
+    "prezzo": "2 scudi",
+    "categoria": "Vitto e alloggio",
+    "effetto": "riposo pieno, una porta che si chiude",
+    "proposta": true
+  },
+  {
+    "id": "un_boccale_di_birra_o_di_vino",
+    "nome": "Un boccale di birra o di vino",
+    "prezzo": "1 chiodo",
+    "categoria": "Vitto e alloggio",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "una_bottiglia_di_vino_buono",
+    "nome": "Una bottiglia di vino buono",
+    "prezzo": "1 scudo",
+    "categoria": "Vitto e alloggio",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "zaino",
+    "nome": "Zaino",
+    "prezzo": "4 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "otre",
+    "nome": "Otre",
+    "prezzo": "2 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "acqua per un giorno",
+    "proposta": true
+  },
+  {
+    "id": "coperta_di_lana",
+    "nome": "Coperta di lana",
+    "prezzo": "5 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "notte all'aperto senza freddo",
+    "proposta": true
+  },
+  {
+    "id": "tenda_per_due",
+    "nome": "Tenda per due",
+    "prezzo": "1 scudo",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "al riparo dal maltempo: la notte vale come riposo",
+    "proposta": true
+  },
+  {
+    "id": "acciarino",
+    "nome": "Acciarino",
+    "prezzo": "3 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "accendere un fuoco senza tirare",
+    "proposta": true
+  },
+  {
+    "id": "torce_cinque",
+    "nome": "Torce, cinque",
+    "prezzo": "2 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "luce per 10 metri, un'ora ciascuna",
+    "proposta": true
+  },
+  {
+    "id": "lanterna_a_olio",
+    "nome": "Lanterna a olio",
+    "prezzo": "6 scudi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "luce per 15 metri, riparata dal vento",
+    "proposta": true
+  },
+  {
+    "id": "olio_per_lanterna_una_fiaschetta",
+    "nome": "Olio per lanterna, una fiaschetta",
+    "prezzo": "2 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "sei ore di luce",
+    "proposta": true
+  },
+  {
+    "id": "corda_di_canapa_15_metri",
+    "nome": "Corda di canapa, 15 metri",
+    "prezzo": "6 chiodi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "scalare o calarsi diventa Agevole (+1)",
+    "proposta": true
+  },
+  {
+    "id": "rampino",
+    "nome": "Rampino",
+    "prezzo": "5 scudi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "con la corda: si sale dove non ci sono appigli",
+    "proposta": true
+  },
+  {
+    "id": "catena_e_lucchetto",
+    "nome": "Catena e lucchetto",
+    "prezzo": "8 scudi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "specchietto_di_metallo",
+    "nome": "Specchietto di metallo",
+    "prezzo": "4 scudi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "guardare dietro un angolo",
+    "proposta": true
+  },
+  {
+    "id": "gessetti_e_carboncino",
+    "nome": "Gessetti e carboncino",
+    "prezzo": "1 chiodo",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "segnare la strada",
+    "proposta": true
+  },
+  {
+    "id": "pergamena_inchiostro_e_penna",
+    "nome": "Pergamena, inchiostro e penna",
+    "prezzo": "3 scudi",
+    "categoria": "Attrezzatura d'avventura",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "kit_del_guaritore_dieci_usi",
+    "nome": "Kit del guaritore, dieci usi",
+    "prezzo": "1 corona",
+    "categoria": "Attrezzi",
+    "effetto": "Medicina con il kit: +1; senza, curare una ferita è Difficile (−2)",
+    "proposta": true
+  },
+  {
+    "id": "grimaldelli",
+    "nome": "Grimaldelli",
+    "prezzo": "2 corone",
+    "categoria": "Attrezzi",
+    "effetto": "senza grimaldelli una serratura non si apre; con, test di Furtività",
+    "proposta": true
+  },
+  {
+    "id": "attrezzi_da_artigiano",
+    "nome": "Attrezzi da artigiano",
+    "prezzo": "da 5 scudi a 2 corone",
+    "categoria": "Attrezzi",
+    "effetto": "servono per l'abilità Artigianato del mestiere",
+    "proposta": true
+  },
+  {
+    "id": "strumento_musicale",
+    "nome": "Strumento musicale",
+    "prezzo": "da 5 scudi in su",
+    "categoria": "Attrezzi",
+    "effetto": "Esibizione",
+    "proposta": true
+  },
+  {
+    "id": "trappola_da_caccia",
+    "nome": "Trappola da caccia",
+    "prezzo": "8 chiodi",
+    "categoria": "Attrezzi",
+    "effetto": "Sopravvivenza: un pasto in più al giorno",
+    "proposta": true
+  },
+  {
+    "id": "mappa_di_una_regione",
+    "nome": "Mappa di una regione",
+    "prezzo": "da 1 corona in su",
+    "categoria": "Attrezzi",
+    "effetto": "Navigazione nella regione: +1",
+    "proposta": true
+  },
+  {
+    "id": "abiti_da_lavoro",
+    "nome": "Abiti da lavoro",
+    "prezzo": "5 chiodi",
+    "categoria": "Abiti",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "abiti_da_viaggio",
+    "nome": "Abiti da viaggio",
+    "prezzo": "3 scudi",
+    "categoria": "Abiti",
+    "effetto": "mantello e stivali: il freddo comune non costa Tempra",
+    "proposta": true
+  },
+  {
+    "id": "abiti_eleganti",
+    "nome": "Abiti eleganti",
+    "prezzo": "2 corone",
+    "categoria": "Abiti",
+    "effetto": "a corte e tra i nobili, Persuasione +1",
+    "proposta": true
+  },
+  {
+    "id": "paramenti_sacri",
+    "nome": "Paramenti sacri",
+    "prezzo": "1 corona",
+    "categoria": "Abiti",
+    "effetto": "riconosciuto come chierico dei Dodici",
+    "proposta": true
+  },
+  {
+    "id": "mulo",
+    "nome": "Mulo",
+    "prezzo": "2 corone",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "porta i bagagli di due persone",
+    "proposta": true
+  },
+  {
+    "id": "cavallo_da_guerra",
+    "nome": "Cavallo da guerra",
+    "prezzo": "40 corone",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "non si spaventa in battaglia",
+    "proposta": true
+  },
+  {
+    "id": "sella_e_finimenti",
+    "nome": "Sella e finimenti",
+    "prezzo": "1 corona",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "biada_al_giorno",
+    "nome": "Biada, al giorno",
+    "prezzo": "1 chiodo",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "carretto",
+    "nome": "Carretto",
+    "prezzo": "3 corone",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "passaggio_su_un_carro_al_giorno",
+    "nome": "Passaggio su un carro, al giorno",
+    "prezzo": "3 chiodi",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "passaggio_in_nave_al_giorno",
+    "nome": "Passaggio in nave, al giorno",
+    "prezzo": "2 scudi",
+    "categoria": "Cavalcature e trasporti",
+    "effetto": "vitto compreso",
+    "proposta": true
+  },
+  {
+    "id": "messaggero_in_citta",
+    "nome": "Messaggero, in città",
+    "prezzo": "2 chiodi",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "messaggero_a_cavallo_al_giorno",
+    "nome": "Messaggero a cavallo, al giorno",
+    "prezzo": "2 scudi",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "guida_al_giorno",
+    "nome": "Guida, al giorno",
+    "prezzo": "3 scudi",
+    "categoria": "Servizi",
+    "effetto": "nel suo territorio, Sopravvivenza o Navigazione di gruppo +1",
+    "proposta": true
+  },
+  {
+    "id": "mercenario_al_giorno",
+    "nome": "Mercenario, al giorno",
+    "prezzo": "5 scudi",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": true
+  },
+  {
+    "id": "cure_di_un_medico",
+    "nome": "Cure di un medico",
+    "prezzo": "5 scudi",
+    "categoria": "Servizi",
+    "effetto": "una ferita curata con Medicina normale",
+    "proposta": true
+  },
+  {
+    "id": "funerale_e_nome_sulla_pietra",
+    "nome": "Funerale e nome sulla pietra",
+    "prezzo": "1 corona",
+    "categoria": "Servizi",
+    "effetto": "",
+    "proposta": true
   }
 ]

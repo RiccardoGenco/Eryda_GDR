@@ -581,7 +581,10 @@ export function Equipaggiamento({ pg, aggiorna }: Ctx) {
           <Ricerca segnaposto="cerca nell'archivio o scrivi un oggetto (corda, torce…)" libera={aggiungi}
             onScegli={(id) => aggiungi([...A.oggetti.map((o) => ({ id: o.id, nome: o.nome })), ...A.oggettiMagici.map((o) => ({ id: o.id, nome: o.tipo }))].find((o) => o.id === id)!.nome)}
             voci={[
-              ...A.oggetti.map((o) => ({ id: o.id, testo: o.nome, gruppo: "Oggetti e servizi", destra: o.prezzo })),
+              ...[...A.oggetti].sort((a, b) => a.categoria.localeCompare(b.categoria)).map((o) => ({
+                id: o.id, testo: o.nome, gruppo: o.categoria, destra: o.prezzo,
+                dettaglio: [o.effetto, o.proposta && "proposta, da confermare"].filter(Boolean).join(" · ") || undefined,
+              })),
               ...A.oggettiMagici.map((o) => ({ id: o.id, testo: o.tipo, gruppo: "Oggetti magici", dettaglio: `${o.cosa}. ${o.al_tavolo}` })),
             ]} />
         </div>

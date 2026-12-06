@@ -72,7 +72,7 @@ SCHEMI = {
     "armature": tab({"id": ID, "nome": S, "soglia": I, "massimo": I, "punti_armatura": I, "limite": S,
                      "furtivita": I, "movimento": I, "prezzo": S}),
     "scudi": tab({"id": ID, "nome": S, "malus_attaccante": I, "limite": S, "prezzo": S}),
-    "oggetti": tab({"id": ID, "nome": S, "prezzo": S}),
+    "oggetti": tab({"id": ID, "nome": S, "prezzo": S, "categoria": S, "effetto": S, "proposta": B}),
     "monete": tab({"id": ID, "nome": S, "valore_chiodi": I}),
     "oggetti_magici": tab({"id": ID, "tipo": S, "cosa": S, "al_tavolo": S}),
     "ferite_gravi": tab({"tiro": I, "nome": S, "effetto": S}),
