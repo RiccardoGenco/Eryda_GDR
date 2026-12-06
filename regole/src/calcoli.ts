@@ -133,6 +133,8 @@ export interface ArmaPronta {
   abilita: string;
   valore: number;
   dadi: number;
+  /** Danno fisso in più (talento +5). */
+  danno: number;
   proprieta: string;
 }
 
@@ -213,6 +215,7 @@ export function derivati(pg: Personaggio, a: Archivio = A, v: Valori = valori(pg
       abilita: w.abilita,
       valore: E.istinto + modo + ga + (tal.colpire ?? 0),
       dadi: w.dadi + v.attacco + (tal.dadi_danno ?? 0),
+      danno: tal.danno ?? 0,
       proprieta: w.proprieta,
     };
   });

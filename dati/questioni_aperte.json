@@ -114,5 +114,17 @@
     "stato": "proposta",
     "proposta": "Ogni personaggio parla gratis la lingua dell'Impero e quella del proprio popolo. Le altre lingue dei popoli e la lingua antica (i nomi dei Dodici, i luoghi antichissimi, cap. 9 e 14) si imparano con Lingue, una per lingua.",
     "alternativa": "Solo la lingua del proprio popolo gratis; per gli umani coincide con quella dell'Impero."
+  },
+  {
+    "id": "Q_CRITICO",
+    "titolo": "Effetto del critico",
+    "testo": "Il manuale dice che in combattimento 1-1 è critico, ma non dice cosa fa.",
+    "capitoli": [
+      27,
+      30
+    ],
+    "stato": "proposta",
+    "proposta": "Il critico colpisce sempre, anche contro uno Schermo altissimo, e i dadi di danno si tirano due volte: è lo stesso effetto di una casella di determinazione su un colpo (cap. 29), così resta nella scala che il manuale già usa. Il margine si conta normalmente. Gli incantesimi non fanno critico.",
+    "alternativa": "Il critico aggiunge solo +1 dado: più prudente, ma con 1 probabilità su 36 si sentirebbe poco."
   }
 ]

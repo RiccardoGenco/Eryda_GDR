@@ -1,5 +1,6 @@
 import {
   acquista,
+  pagaCosto,
   bozza,
   conferma,
   stessoAcquisto,
@@ -22,6 +23,7 @@ import type { Ctx } from "./Scheda";
 import { immagineRidotta } from "./magazzino";
 import { ImmaginePopolo, SceltaPopolo } from "./SceltaPopolo";
 import { Ricerca, type VoceRicerca } from "./componenti/Ricerca";
+import { ColpoSubito, TiroAttacco } from "./TiroAttacco";
 
 const nomeEl = (id: string) => A.elementi.find((e) => e.id === id)?.nome ?? id;
 const nomeModo = (id: string) => A.modi.find((m) => m.id === id)?.nome ?? id;
@@ -329,6 +331,11 @@ export function Combattimento({ pg, v, d, aggiorna }: Ctx) {
         <p className="tenue piccolo">Valore = Istinto + Azione (Percezione per Tiro) + abilità + talenti. Dadi = arma + Attacco + talenti; danno = margine + dadi.</p>
       </Riquadro>
 
+      <div className="griglia g2 non-stampare">
+        <Riquadro titolo="Tiro d'attacco"><TiroAttacco pg={pg} v={v} d={d} aggiorna={aggiorna} /></Riquadro>
+        <Riquadro titolo="Colpo subito"><ColpoSubito pg={pg} v={v} d={d} aggiorna={aggiorna} /></Riquadro>
+      </div>
+
       <div className="griglia g2">
         <Riquadro titolo="Armatura e scudo">
           <label className="campo">Armatura
@@ -460,14 +467,8 @@ export function Magia({ pg, v, d, aggiorna }: Ctx) {
 
   const lancia = (costo: number) =>
     aggiorna((p) => {
-      let ris = p.stato.riserva ?? d.riserva ?? 0;
-      let tem = p.stato.tempra ?? d.tempra;
-      let pv = p.stato.puntiVita ?? d.puntiVita;
-      let resto = costo;
-      const daRis = Math.min(resto, Math.max(0, ris)); ris -= daRis; resto -= daRis;
-      const daTem = Math.min(resto, Math.max(0, tem)); tem -= daTem; resto -= daTem;
-      pv -= resto;
-      return { ...p, stato: { ...p.stato, riserva: ris, tempra: tem, puntiVita: pv } };
+      const r = pagaCosto(p.stato, d, costo);
+      return { ...p, stato: { ...p.stato, riserva: r.riserva, tempra: r.tempra, puntiVita: r.puntiVita } };
     });
 
   return (
