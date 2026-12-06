@@ -6,8 +6,8 @@
     "domini": "Fuoco, Coraggio",
     "dove_forte": "Zal Khar: giovani guerrieri, mercenari, avventurieri",
     "con_impero": "Sorvegliato: ispira le rivolte",
-    "elemento": null,
-    "modo": null,
+    "elemento": "istinto",
+    "modo": "azione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -19,8 +19,8 @@
     "domini": "Terra, Abbondanza",
     "dove_forte": "Le campagne di Elyria: contadini, proprietari",
     "con_impero": "Tollerato: predica l'obbedienza paziente",
-    "elemento": null,
-    "modo": null,
+    "elemento": "corpo",
+    "modo": "resistenza",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -32,8 +32,8 @@
     "domini": "Parola, Inganno",
     "dove_forte": "Lymara: mercanti, gilde, bardi, spie",
     "con_impero": "Usato dalle spie del re, temuto dai suoi funzionari",
-    "elemento": null,
-    "modo": null,
+    "elemento": "mente",
+    "modo": "percezione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -45,8 +45,8 @@
     "domini": "Famiglia, Memoria",
     "dove_forte": "Ovunque nelle case; forte in Mavari e Hrimvald",
     "con_impero": "Ignorata: il culto più umile",
-    "elemento": null,
-    "modo": null,
+    "elemento": "cuore",
+    "modo": "azione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -58,8 +58,8 @@
     "domini": "Luce, Gloria",
     "dove_forte": "Shiran, la vecchia nobiltà",
     "con_impero": "Proibito: la gloria spetta solo al re",
-    "elemento": null,
-    "modo": null,
+    "elemento": "istinto",
+    "modo": "resistenza",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -71,8 +71,8 @@
     "domini": "Bellezza, Arte",
     "dove_forte": "(da rivedere)",
     "con_impero": "(da rivedere)",
-    "elemento": null,
-    "modo": null,
+    "elemento": "corpo",
+    "modo": "percezione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -84,8 +84,8 @@
     "domini": "Giuramento, Giustizia",
     "dove_forte": "Dro'mar, i giudici di Lymara",
     "con_impero": "Ambigua: il re pretende per sé ogni giuramento",
-    "elemento": null,
-    "modo": null,
+    "elemento": "mente",
+    "modo": "azione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -97,8 +97,8 @@
     "domini": "Sangue, Ombra",
     "dove_forte": "Le faide di Hrimvald, i margini di Mor Thal, le gilde di ladri",
     "con_impero": "Clandestino",
-    "elemento": null,
-    "modo": null,
+    "elemento": "cuore",
+    "modo": "resistenza",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -110,8 +110,8 @@
     "domini": "Caccia, Viaggio",
     "dove_forte": "Zal Khar, i marinai di Skerra, i pellegrini",
     "con_impero": "Tollerato fuori dalle città",
-    "elemento": null,
-    "modo": null,
+    "elemento": "istinto",
+    "modo": "percezione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -123,8 +123,8 @@
     "domini": "Tempo, Pietra",
     "dove_forte": "Hrimvald (il Tumulo di Ikthar), soldati, vecchi",
     "con_impero": "Rispettato dall'esercito",
-    "elemento": null,
-    "modo": null,
+    "elemento": "corpo",
+    "modo": "azione",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -136,8 +136,8 @@
     "domini": "Conoscenza, Cambiamento",
     "dove_forte": "Lymara, studiosi e maghi liberi",
     "con_impero": "Nemico: il dio della rivolta",
-    "elemento": null,
-    "modo": null,
+    "elemento": "mente",
+    "modo": "resistenza",
     "da_decidere": [
       "Q_DODICI"
     ]
@@ -149,8 +149,8 @@
     "domini": "Lucidità mentale, Pietà",
     "dove_forte": "Aelmyr, i poveri e i malati di El",
     "con_impero": "Disprezzata: la fede degli sconfitti",
-    "elemento": null,
-    "modo": null,
+    "elemento": "cuore",
+    "modo": "percezione",
     "da_decidere": [
       "Q_DODICI"
     ]

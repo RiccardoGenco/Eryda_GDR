@@ -24,8 +24,15 @@
         "enum": [
           "aperta",
           "dedotta",
+          "proposta",
           "decisa"
         ]
+      },
+      "proposta": {
+        "type": "string"
+      },
+      "alternativa": {
+        "type": "string"
       },
       "decisione": {
         "type": "string"

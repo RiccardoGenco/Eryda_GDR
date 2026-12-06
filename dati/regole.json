@@ -106,5 +106,45 @@
     "morte": "-(corpo * 2)",
     "recupero_notte_pv": "resistenza"
   },
-  "punti_azione_round": 4
+  "punti_azione_round": 4,
+  "r_massimo_per_livello": {
+    "0": 1,
+    "1": 3,
+    "2": 3,
+    "3": 5,
+    "4": 5,
+    "5": 8,
+    "6": 8,
+    "7": 10,
+    "8": 10,
+    "9": 13,
+    "10": 13,
+    "11": 16,
+    "12": 16,
+    "13": 20,
+    "14": 20,
+    "15": 25,
+    "16": 25,
+    "17": 30,
+    "18": 30,
+    "19": 30,
+    "20": 30,
+    "21": 30
+  },
+  "r_massimo_per_livello_formula": "gradino = min(9, ceil(livello/2)); livello 0 = solo trucchetti",
+  "r_massimo_per_livello_da_decidere": [
+    "Q_R_MAX"
+  ],
+  "nome_barra": {
+    "nome": "Determinazione",
+    "da_decidere": [
+      "Q_NOME_DETERMINAZIONE"
+    ]
+  },
+  "lingue_gratuite": {
+    "testo": "lingua dell'Impero e lingua del proprio popolo",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  }
 }

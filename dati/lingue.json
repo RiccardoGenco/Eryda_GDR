@@ -1,0 +1,74 @@
+[
+  {
+    "id": "impero",
+    "nome": "Lingua dell'Impero",
+    "di": "umani e Impero",
+    "gratuita": "tutti",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "eldhari",
+    "nome": "Lingua degli Eldhari",
+    "di": "Eldhari",
+    "gratuita": "eldhari",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "aretai",
+    "nome": "Lingua degli Aretai",
+    "di": "Aretai",
+    "gratuita": "aretai",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "mavarani",
+    "nome": "Lingua dei Mavarani",
+    "di": "Mavarani",
+    "gratuita": "mavarani",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "nerei",
+    "nome": "Lingua dei Nerei",
+    "di": "Nerei",
+    "gratuita": "nerei",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "hrimir",
+    "nome": "Lingua degli Hrimir",
+    "di": "Hrimir",
+    "gratuita": "hrimir",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "saahri",
+    "nome": "Lingua dei Saahri",
+    "di": "Saahri",
+    "gratuita": "saahri",
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "antica",
+    "nome": "Lingua antica",
+    "di": "i luoghi antichissimi, i nomi dei Dodici",
+    "gratuita": null,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  }
+]

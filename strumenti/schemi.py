@@ -39,7 +39,8 @@ def tab(props, required=None, extra=False):
 SCHEMI = {
     "questioni_aperte": tab({"id": {"type": "string", "pattern": "^Q_"}, "titolo": S, "testo": S,
                              "capitoli": {"type": "array", "items": I},
-                             "stato": {"enum": ["aperta", "dedotta", "decisa"]}, "decisione": S},
+                             "stato": {"enum": ["aperta", "dedotta", "proposta", "decisa"]},
+                             "proposta": S, "alternativa": S, "decisione": S},
                             ["id", "titolo", "testo", "capitoli", "stato"]),
     "elementi": tab({"id": ELEM, "nome": S, "simbolo": S, "min": I, "max": I, "iniziale": I}),
     "modi": tab({"id": MODO, "nome": S, "qualita": S, "difesa": S, "min": I, "max": I, "iniziale": I}),
@@ -90,6 +91,8 @@ SCHEMI = {
                         "dadi_numero": IN, "area": B, "modo": {"enum": ["azione", "resistenza", "percezione", None]},
                         "modo_nota": SN, "ramo": {"enum": ["cura", "crescita", "oscura", None]},
                         "gittata": S, "durata": S, "concentrazione": {"enum": ["piena", "leggera", None]}}),
+    "lingue": tab({"id": ID, "nome": S, "di": S, "gratuita": SN}),
+    "talenti_abilita": tab({"abilita": ID, "grado": I, "testo": S, "effetti": {"type": "object", "additionalProperties": I}}),
     "regole": {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
                "required": ["livelli", "punti", "costi", "tetti", "formule"]},
 }
@@ -127,6 +130,7 @@ def riferimenti(d):
     chk("tecniche", "abilita", "abilita", False)
     chk("pose", "popolo", "popoli")
     chk("armi", "abilita", "abilita", False)
+    chk("talenti_abilita", "abilita", "abilita", False)
     chk("incantesimi", "tradizione", "tradizioni", False)
     chk("incantesimi", "scuola", "scuole", False)
     gradini = {g["r"] for g in d["gradini_r"]}

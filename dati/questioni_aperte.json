@@ -6,7 +6,9 @@
     "capitoli": [
       36
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Niente punti esperienza: il Master consegna un arcano quando la storia lo chiede, e ogni arcano è un livello con i suoi punti (10, 12 dal 14°). La scheda tiene il saldo dei punti di crescita ricevuti e spesi.",
+    "alternativa": "Punti esperienza a sessione (es. 1-3 a sessione, 10 per livello), se si vuole una crescita più regolare; contraddice però il cap. 36, dove il livello è il numero di arcani."
   },
   {
     "id": "Q_R_MAX",
@@ -17,7 +19,9 @@
       38,
       44
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Gradino massimo = livello ÷ 2 arrotondato per eccesso: liv. 1-2 R 3, 3-4 R 5, 5-6 R 8, 7-8 R 10, 9-10 R 13, 11-12 R 16, 13-14 R 20, 15-16 R 25, dal 17 R 30. Al livello 0 solo trucchetti. Torna con Hilde (liv. 1, R 3) e con il cap. 49: una creatura che lancia incantesimi ha l'R di un mago del suo livello, e il Templare di livello 10 arriva a R 13.",
+    "alternativa": "Un gradino ogni 2-3 livelli fino a R 30 al livello 21: il Templare di livello 10 arriverebbe solo a R 10."
   },
   {
     "id": "Q_ARMATURA",
@@ -28,7 +32,9 @@
       26,
       31
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Una sola abilità Armatura (come la compra Hilde e come la conta il cap. 36: \"arma, armatura, Fermezza\"). Ai gradi +3 e +6 si sceglie la tecnica della riga dell'armatura che si porta: leggera, media o pesante.",
+    "alternativa": "Tre abilità separate (leggera, media, pesante): più costose e non coerenti con l'esempio di Hilde."
   },
   {
     "id": "Q_TALENTI_ARMI",
@@ -39,7 +45,9 @@
       26,
       31
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Le abilità d'arma (Scherma, Armi pesanti, Tiro, Lotta) danno talenti come le tradizioni: +1 un dado di danno, +2 +1 a colpire, +3 tecnica, +4 un altro dado, +5 +1 a colpire e +1 al danno, +6 tecnica magistrale. L'Armatura: +1 e +4 la soglia dell'armatura indossata sale di 1, +2 e +5 i punti armatura salgono di 2, +3 e +6 tecnica. Torna con Hilde (Armi pesanti +1: \"+1 dado del talento\") e con il cap. 31, dove le tecniche sono \"i talenti dei gradi +3 e +6\".",
+    "alternativa": "Solo le tecniche ai gradi +3 e +6, senza bonus negli altri gradi: ma allora il dado del talento di Hilde non torna."
   },
   {
     "id": "Q_TETTI_BASE",
@@ -49,7 +57,8 @@
       21,
       36
     ],
-    "stato": "dedotta"
+    "stato": "proposta",
+    "proposta": "Modo massimo 3 fino al livello 6, 4 dal 7; Elemento massimo 6 fino al 13, 7 dal 14. Lo conferma la tabella delle probabilità del cap. 27: specialista liv. 0 valore 10 (6+3+1), veterano liv. 7 valore 12 (6+4+2), maestro liv. 14 valore 15 (7+4+4), leggenda liv. 21 valore 17 (7+4+6)."
   },
   {
     "id": "Q_NOME_DETERMINAZIONE",
@@ -59,7 +68,9 @@
       24,
       29
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Determinazione. Il manuale la usa ovunque (tiri di determinazione, caselle di determinazione) e \"Giuramento\" è già uno dei livelli della promessa (cap. 29): usarlo anche per la barra creerebbe confusione.",
+    "alternativa": "Giuramento, rinominando il livello di promessa in \"Impegno\"."
   },
   {
     "id": "Q_DODICI",
@@ -69,7 +80,8 @@
       9,
       21
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Gli Elementi sono i quattro elementi (Istinto fuoco, Corpo terra, Mente aria, Cuore acqua) e i Modi le tre qualità dello zodiaco (Azione cardinale, Resistenza fisso, Percezione mutevole). Seguendo i domini dei Dodici e le loro sei rivalità (che diventano coppie di segni opposti): Primo Passo Istinto+Azione, Sovrano Ardente Istinto+Resistenza, Arciere Istinto+Percezione; Custode delle Cime Corpo+Azione, Radice Corpo+Resistenza, Musa Corpo+Percezione; Bilancia dei Patti Mente+Azione, Eremita Mente+Resistenza, Giullare Mente+Percezione; Signora della Casa Cuore+Azione, Custode dei Segreti Cuore+Resistenza, Madre Misericordiosa Cuore+Percezione. Tutte e sei le rivalità del cap. 9 cadono su segni opposti."
   },
   {
     "id": "Q_POSA_15",
@@ -78,7 +90,9 @@
     "capitoli": [
       19
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Al livello 15 si sceglie una delle due pose avanzate o mortali del proprio popolo non ancora prese (quella di un altro ruolo). Le pose di altri popoli restano da imparare da un maestro, come dice il cap. 19.",
+    "alternativa": "Qualsiasi posa avanzata o mortale del proprio popolo, anche dello stesso ruolo."
   },
   {
     "id": "Q_INCANTESIMI_GRATIS",
@@ -88,7 +102,8 @@
       18,
       36
     ],
-    "stato": "dedotta"
+    "stato": "proposta",
+    "proposta": "Tutti i trucchetti della propria tradizione, più 2 incantesimi gratis per ogni gradino da R 3 fino al massimo lanciabile; quando si sale di gradino si ricevono i 2 nuovi. Hilde (R 3) ne prende 2: Lenire e Benedizione."
   },
   {
     "id": "Q_LINGUE",
@@ -97,6 +112,8 @@
     "capitoli": [
       13
     ],
-    "stato": "aperta"
+    "stato": "proposta",
+    "proposta": "Ogni personaggio parla gratis la lingua dell'Impero e quella del proprio popolo. Le altre lingue dei popoli e la lingua antica (i nomi dei Dodici, i luoghi antichissimi, cap. 9 e 14) si imparano con Lingue, una per lingua.",
+    "alternativa": "Solo la lingua del proprio popolo gratis; per gli umani coincide con quella dell'Impero."
   }
 ]

@@ -1,0 +1,336 @@
+[
+  {
+    "abilita": "scherma",
+    "grado": 1,
+    "testo": "un dado di danno in più",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "scherma",
+    "grado": 2,
+    "testo": "+1 a colpire",
+    "effetti": {
+      "colpire": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "scherma",
+    "grado": 3,
+    "testo": "una tecnica (cap. 31)",
+    "effetti": {
+      "tecnica": 3
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "scherma",
+    "grado": 4,
+    "testo": "un altro dado di danno",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "scherma",
+    "grado": 5,
+    "testo": "+1 a colpire e +1 al danno",
+    "effetti": {
+      "colpire": 1,
+      "danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "scherma",
+    "grado": 6,
+    "testo": "una tecnica magistrale (cap. 31)",
+    "effetti": {
+      "tecnica": 6
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 1,
+    "testo": "un dado di danno in più",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 2,
+    "testo": "+1 a colpire",
+    "effetti": {
+      "colpire": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 3,
+    "testo": "una tecnica (cap. 31)",
+    "effetti": {
+      "tecnica": 3
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 4,
+    "testo": "un altro dado di danno",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 5,
+    "testo": "+1 a colpire e +1 al danno",
+    "effetti": {
+      "colpire": 1,
+      "danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armi_pesanti",
+    "grado": 6,
+    "testo": "una tecnica magistrale (cap. 31)",
+    "effetti": {
+      "tecnica": 6
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 1,
+    "testo": "un dado di danno in più",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 2,
+    "testo": "+1 a colpire",
+    "effetti": {
+      "colpire": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 3,
+    "testo": "una tecnica (cap. 31)",
+    "effetti": {
+      "tecnica": 3
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 4,
+    "testo": "un altro dado di danno",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 5,
+    "testo": "+1 a colpire e +1 al danno",
+    "effetti": {
+      "colpire": 1,
+      "danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "tiro",
+    "grado": 6,
+    "testo": "una tecnica magistrale (cap. 31)",
+    "effetti": {
+      "tecnica": 6
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 1,
+    "testo": "un dado di danno in più",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 2,
+    "testo": "+1 a colpire",
+    "effetti": {
+      "colpire": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 3,
+    "testo": "una tecnica (cap. 31)",
+    "effetti": {
+      "tecnica": 3
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 4,
+    "testo": "un altro dado di danno",
+    "effetti": {
+      "dadi_danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 5,
+    "testo": "+1 a colpire e +1 al danno",
+    "effetti": {
+      "colpire": 1,
+      "danno": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "lotta",
+    "grado": 6,
+    "testo": "una tecnica magistrale (cap. 31)",
+    "effetti": {
+      "tecnica": 6
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 1,
+    "testo": "+1 alla soglia dell'armatura indossata",
+    "effetti": {
+      "soglia": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 2,
+    "testo": "+2 punti armatura",
+    "effetti": {
+      "punti_armatura": 2
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 3,
+    "testo": "una tecnica della propria armatura (cap. 31)",
+    "effetti": {
+      "tecnica": 3
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 4,
+    "testo": "+1 alla soglia",
+    "effetti": {
+      "soglia": 1
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 5,
+    "testo": "+2 punti armatura",
+    "effetti": {
+      "punti_armatura": 2
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  },
+  {
+    "abilita": "armatura",
+    "grado": 6,
+    "testo": "una tecnica magistrale (cap. 31)",
+    "effetti": {
+      "tecnica": 6
+    },
+    "da_decidere": [
+      "Q_TALENTI_ARMI"
+    ]
+  }
+]
