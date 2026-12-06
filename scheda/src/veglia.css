@@ -159,3 +159,7 @@ a.bottone.accedi { display: inline-flex; align-items: center; text-decoration: n
 .scelta-accesso { display: flex; gap: 6px; margin-bottom: 14px; }
 .scelta-accesso button { flex: 1; min-height: 40px; border-radius: 20px; border: 1px solid rgba(240,180,90,.45); background: transparent; color: var(--pergamena); font-family: var(--sc); font-size: 1rem; cursor: pointer; }
 .scelta-accesso button.attiva { background: var(--fiamma); color: #160d06; border-color: var(--fiamma); }
+
+/* ogni riquadro ha il suo strato (per lo sfocato): quello con una tendina aperta va sopra ai riquadri che seguono */
+.riquadro:focus-within, .riquadro:has(.ricerca-tendina) { position: relative; z-index: 4; }
+.ricerca-tendina { z-index: 30; background: #101114; isolation: isolate; box-shadow: 0 18px 40px rgba(0,0,0,.7); }
