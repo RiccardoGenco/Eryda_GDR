@@ -1,12 +1,18 @@
 // Prova le regole di accesso di schema.sql su un Postgres in memoria (PGlite), con auth e storage simulati.
 // npm run prova:database
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readFileSync } from "fs";
-const db = new PGlite();
+const db = new PGlite({ extensions: { pgcrypto } });
 const q = (s, p) => db.query(s, p);
 await db.exec(`
 create role authenticated; create role anon;
-create schema auth; create table auth.users (id uuid primary key);
+create schema extensions; create extension pgcrypto schema extensions;
+create schema auth;
+create table auth.users (instance_id uuid, id uuid primary key, aud text, role text, email text, encrypted_password text, email_confirmed_at timestamptz,
+  raw_app_meta_data jsonb, raw_user_meta_data jsonb, created_at timestamptz, updated_at timestamptz,
+  confirmation_token text, recovery_token text, email_change_token_new text, email_change text);
+create table auth.identities (id uuid primary key, user_id uuid, provider_id text, identity_data jsonb, provider text, last_sign_in_at timestamptz, created_at timestamptz, updated_at timestamptz);
 create or replace function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
 create schema storage;
 create table storage.buckets (id text primary key, name text, public boolean);
@@ -16,10 +22,11 @@ create or replace function storage.filename(name text) returns text language sql
 create publication supabase_realtime;
 grant usage on schema public, auth, storage to authenticated;
 `);
-await db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8").replace("create extension if not exists pgcrypto;", ""));
+await db.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8").replace("create extension if not exists pgcrypto;", "set search_path = public, extensions;"));
+await db.exec(readFileSync(new URL("./registrazione.sql", import.meta.url), "utf8"));
 await db.exec(`grant all on all tables in schema public to authenticated; grant all on storage.objects to authenticated; grant usage, select on all sequences in schema storage to authenticated; grant execute on all functions in schema public to authenticated;`);
 const M = "00000000-0000-0000-0000-00000000000a", G = "00000000-0000-0000-0000-00000000000b", X = "00000000-0000-0000-0000-00000000000c";
-await db.exec(`insert into auth.users values ('${M}'),('${G}'),('${X}')`);
+await db.exec(`insert into auth.users (id) values ('${M}'),('${G}'),('${X}')`);
 const come = async (u, f) => { await db.exec(`set role authenticated; set test.uid = '${u}'`); try { return await f(); } finally { await db.exec(`reset role`); } };
 let errori = 0;
 const prova = async (nome, f) => {
@@ -49,5 +56,12 @@ await prova("Master scopre la cella 5_3", () => come(M, () => q("select imposta_
 await prova("giocatore vede solo il tassello scoperto", async () => { const n = (await come(G, () => q("select name from storage.objects"))).rows.map((r) => r.name.split("/")[1]); if (n.join() !== "5_3.webp") errori++; return n.join(); });
 await prova("estraneo non vede tasselli", async () => { const n = (await come(X, () => q("select name from storage.objects"))).rows.length; if (n) errori++; return `${n} tasselli`; });
 await prova("giocatore NON imposta celle (deve fallire)", () => come(G, () => q("select imposta_celle($1, array['0_0'])", [c.id])));
+const ospite = async (f) => { await db.exec(`set role anon`); try { return await f(); } finally { await db.exec(`reset role`); } };
+await db.exec(`grant usage on schema public to anon`);
+await prova("ospite si registra con un nome", () => ospite(() => q("select registra('ric.genco@giocatori.eryda.it','Ric Genco','segreto1')")));
+await prova("password cifrata e controllabile", async () => { const r = (await q("select encrypted_password = extensions.crypt('segreto1', encrypted_password) as ok, encrypted_password like '$2%' as bf, email_confirmed_at is not null as conf from auth.users where email='ric.genco@giocatori.eryda.it'")).rows[0]; if (!r?.ok || !r.bf || !r.conf) errori++; return JSON.stringify(r); });
+await prova("stesso nome due volte (deve fallire)", () => ospite(() => q("select registra('ric.genco@giocatori.eryda.it','x','altra123')")));
+await prova("indirizzo esterno (deve fallire)", () => ospite(() => q("select registra('qualcuno@gmail.com','x','altra123')")));
+await prova("password corta (deve fallire)", () => ospite(() => q("select registra('nuovo@giocatori.eryda.it','x','123')")));
 console.log(errori ? `${errori} regole sbagliate` : "Tutte le regole di accesso tengono.");
 process.exit(errori ? 1 : 0);

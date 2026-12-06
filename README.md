@@ -48,8 +48,10 @@ Le password le custodisce Supabase Auth (cifrate): nessuno, nemmeno il Master, l
 La mappa è divisa in tasselli in un contenitore privato: un giocatore scarica solo i tasselli delle zone già scoperte, quindi ciò che non conosce non arriva mai al suo browser.
 
 Configurazione (una volta sola, nel pannello Supabase):
-1. SQL Editor: eseguire `supabase/schema.sql`;
-2. Authentication > Sign In / Providers > Email: disattivare **Confirm email**.
+1. SQL Editor: eseguire `supabase/schema.sql`, poi `supabase/registrazione.sql`;
+2. Authentication > Sign In / Providers > Email: disattivare **Confirm email** (serve solo a chi si registra con una vera email).
+
+Chi si registra con un nome riceve un indirizzo interno `nome@giocatori.eryda.it` che non riceve posta: Supabase rifiuta gli indirizzi inventati in registrazione, quindi l'utente lo crea la funzione `registra` (già confermato, password cifrata).
 
 Indirizzo del progetto e chiave pubblica (*publishable*) sono in `scheda/src/nuvola/client.ts`: sono pubblici per costruzione, perché ogni tabella ha le sue regole di accesso. Mai mettere nel repository la chiave segreta o la password del database.
 Con `VITE_SUPABASE_URL=locale` la scheda funziona solo nel browser.

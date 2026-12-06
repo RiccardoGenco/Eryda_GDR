@@ -33,7 +33,11 @@ function traduci(m: string) {
   if (/Invalid login credentials/i.test(m)) return "Nome o password sbagliati.";
   if (/already registered|already exists/i.test(m)) return "Questo nome è già preso: scegline un altro, o entra con la tua password.";
   if (/Password should be at least/i.test(m)) return "La password deve avere almeno 6 caratteri.";
-  if (/Email address .* is invalid|invalid format/i.test(m)) return "Questo nome non va bene come accesso: prova con lettere e numeri, oppure usa la tua email.";
+  if (/nome già preso/.test(m)) return "Questo nome è già preso: scegline un altro, o entra con la tua password.";
+  if (/nome non valido/.test(m)) return "Il nome può avere al massimo 40 tra lettere, numeri, punti e trattini (spazi e accenti vanno bene, li sistemo io).";
+  if (/password troppo corta/.test(m)) return "La password deve avere almeno 6 caratteri.";
+  if (/function public\.registra|Could not find the function|schema cache/i.test(m)) return "La registrazione non è ancora attiva: nel pannello Supabase va eseguito il file supabase/registrazione.sql.";
+  if (/Email address .* is invalid|invalid format/i.test(m)) return "Supabase ha rifiutato questo indirizzo email: controlla che sia scritto bene.";
   if (/Email not confirmed/i.test(m)) return "L'accesso aspetta ancora la conferma via email: va disattivata in Supabase.";
   if (/Signups not allowed/i.test(m)) return "Le registrazioni sono chiuse.";
   return m;
@@ -44,7 +48,7 @@ const DOMINIO = "giocatori.eryda.it";
 export function indirizzo(nome: string) {
   const n = nome.trim().toLowerCase();
   if (n.includes("@")) return n;
-  const pulito = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9._-]+/g, ".").replace(/^\.+|\.+$/g, "");
+  const pulito = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9._-]+/g, ".").replace(/^\.+|\.+$/g, "").slice(0, 40).replace(/\.+$/, "");
   if (!pulito) throw new Error("Scrivi un nome con almeno una lettera o un numero.");
   return `${pulito}@${DOMINIO}`;
 }
@@ -54,8 +58,15 @@ export async function entra(nome: string, password: string) {
   ok(await sb().auth.signInWithPassword({ email: indirizzo(nome), password }));
 }
 export async function registrati(nome: string, password: string) {
-  const r = ok(await sb().auth.signUp({ email: indirizzo(nome), password, options: { data: { nome: nome.trim() } } }));
-  if (!r.session) throw new Error("Registrazione fatta, ma il sito chiede ancora la conferma via email: il Master deve disattivarla in Supabase (Authentication > Sign In / Providers > Email > Confirm email).");
+  const posta = indirizzo(nome);
+  if (posta.endsWith(`@${DOMINIO}`)) {
+    // Supabase non accetta indirizzi inventati in registrazione: l'utente si crea con la funzione registra (supabase/registrazione.sql)
+    ok(await sb().rpc("registra", { indirizzo: posta, nome: nome.trim(), parola: password }));
+    ok(await sb().auth.signInWithPassword({ email: posta, password }));
+    return;
+  }
+  const r = ok(await sb().auth.signUp({ email: posta, password, options: { data: { nome: nome.trim() } } }));
+  if (!r.session) throw new Error("Registrazione fatta: apri il link che ti è arrivato via email per confermarla.");
 }
 export async function esci() {
   await sb().auth.signOut();
