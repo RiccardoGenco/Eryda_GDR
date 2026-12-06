@@ -1,0 +1,104 @@
+// Hilde, il personaggio d'esempio del capitolo 26: ogni numero qui viene dal manuale.
+import { describe, expect, it } from "vitest";
+import { acquista, costoAcquisto, derivati, nuovoPersonaggio, opzioni, postiGratuiti, valori, type Acquisto, type Personaggio } from "../src";
+
+function hilde(): Personaggio {
+  let pg = nuovoPersonaggio({ id: "hilde", nome: "Hilde di Frostald", popolo: "hrimir" });
+  pg = { ...pg, segno: "la_madre_misericordiosa", abilitaOrigine: [{ abilita: "erudizione" }, { abilita: "medicina" }] };
+  const spese: Acquisto[] = [
+    ...Array(3).fill({ tipo: "elemento", chiave: "cuore" }),
+    ...Array(2).fill({ tipo: "elemento", chiave: "corpo" }),
+    { tipo: "elemento", chiave: "istinto" },
+    { tipo: "elemento", chiave: "mente" },
+    ...Array(3).fill({ tipo: "modo", chiave: "resistenza" }),
+    ...Array(2).fill({ tipo: "modo", chiave: "azione" }),
+    { tipo: "modo", chiave: "percezione" },
+    { tipo: "tradizione", chiave: "divina" },
+    ...["divina", "fermezza", "armi_pesanti", "armatura", "allerta", "persuasione", "comando"].map((k) => ({ tipo: "abilita", chiave: k }) as Acquisto),
+    { tipo: "attacco" },
+    { tipo: "difesa" },
+    { tipo: "agilita" },
+    ...Array(5).fill({ tipo: "punti_vita" }),
+    { tipo: "posa", chiave: "scudo_degli_avi" },
+    { tipo: "incantesimo", chiave: "lenire" },
+    { tipo: "incantesimo", chiave: "benedizione" },
+  ];
+  for (const q of spese) pg = acquista(pg, q, undefined, "2026-12-06T00:00:00Z");
+  return {
+    ...pg,
+    equipaggiamento: { ...pg.equipaggiamento, armi: ["mazza"], armatura: "cuoio", scudo: "scudo_piccolo" },
+  };
+}
+
+describe("Hilde (cap. 26)", () => {
+  const pg = hilde();
+  const v = valori(pg);
+  const d = derivati(pg);
+
+  it("spende esattamente i 105 punti del livello 1", () => {
+    expect(v.livello).toBe(1);
+    expect(v.puntiRicevuti).toBe(105);
+    expect(v.puntiSpesi).toBe(105);
+    expect(d.puntiDisponibili).toBe(0);
+  });
+
+  it("ha i valori della tabella", () => {
+    expect(d.puntiVita).toBe(34);
+    expect(d.tempra).toBe(7);
+    expect(d.riserva).toBe(8);
+    expect(d.movimento).toBe(14);
+    expect(d.schermoFisico.parataArmiPesanti).toBe(2);
+    expect(d.schermoMagico).toEqual({ azione: 3, resistenza: 4, percezione: 2 });
+    expect(d.determinazione.utilizzabili).toBe(6);
+    expect(d.determinazione.recuperoGiorni).toBe(4);
+    expect(d.magia?.attivazione).toEqual({ resistenza: 10, azione: 9, percezione: 8 });
+    expect(d.soglie).toEqual({ svenuto: 0, feritaGrave: -5, morte: -10 });
+  });
+
+  it("colpisce con la mazza a valore 7, con 2d6 + 1 dado del talento + 1 di Attacco", () => {
+    expect(d.armi[0]).toMatchObject({ id: "mazza", valore: 7, dadi: 4 });
+  });
+
+  it("prende Lenire e Benedizione con i due posti gratuiti di R 3", () => {
+    expect(postiGratuiti(pg)[3]).toEqual({ totali: 2, usati: 2 });
+    expect(costoAcquisto(pg, { tipo: "incantesimo", chiave: "luce" })).toMatchObject({ costo: 0, gratis: true });
+  });
+});
+
+describe("crescita", () => {
+  it("rispetta i tetti del livello 1", () => {
+    const pg = hilde();
+    expect(costoAcquisto(pg, { tipo: "attacco" })).toMatchObject({ ammesso: false });
+    expect(costoAcquisto(pg, { tipo: "abilita", chiave: "divina" })).toMatchObject({ ammesso: false });
+  });
+
+  it("il nuovo arcano porta 10 punti e fa salire i tetti al livello 6", () => {
+    let pg = hilde();
+    for (let i = 0; i < 5; i++) pg = acquista(pg, { tipo: "livello" });
+    const v = valori(pg);
+    expect(v.livello).toBe(6);
+    expect(derivati(pg).puntiDisponibili).toBe(50);
+    expect(costoAcquisto(pg, { tipo: "attacco" })).toMatchObject({ ammesso: true, costo: 6 });
+    expect(costoAcquisto(pg, { tipo: "modo", chiave: "percezione" })).toMatchObject({ ammesso: true, costo: 4 });
+    // Modo 4 solo dal livello 7
+    expect(costoAcquisto(pg, { tipo: "modo", chiave: "resistenza" })).toMatchObject({ ammesso: false });
+    expect(costoAcquisto(acquista(pg, { tipo: "livello" }), { tipo: "modo", chiave: "resistenza" })).toMatchObject({ ammesso: true, costo: 8 });
+  });
+
+  it("dal livello 14 ogni arcano vale 12 punti", () => {
+    let pg = nuovoPersonaggio({ id: "x", nome: "x", popolo: "umani" });
+    for (let i = 0; i < 13; i++) pg = acquista(pg, { tipo: "livello" });
+    expect(valori(pg).puntiRicevuti).toBe(95 + 13 * 10 + 12);
+  });
+
+  it("propone le pose del popolo solo quando sbloccate", () => {
+    const pg = hilde();
+    const pose = opzioni(pg).filter((o) => o.acquisto.tipo === "posa");
+    expect(pose.every((o) => !o.esito.ammesso)).toBe(true);
+  });
+
+  it("le abilità multiple chiedono la specializzazione", () => {
+    const pg = hilde();
+    expect(costoAcquisto(pg, { tipo: "abilita", chiave: "lingue" })).toMatchObject({ ammesso: false });
+  });
+});
