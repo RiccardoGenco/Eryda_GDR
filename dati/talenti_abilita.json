@@ -270,9 +270,9 @@
   {
     "abilita": "armatura",
     "grado": 1,
-    "testo": "+1 alla soglia dell'armatura indossata",
+    "testo": "+2 punti armatura",
     "effetti": {
-      "soglia": 1
+      "punti_armatura": 2
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -281,9 +281,9 @@
   {
     "abilita": "armatura",
     "grado": 2,
-    "testo": "+2 punti armatura",
+    "testo": "+1 alla soglia dell'armatura indossata",
     "effetti": {
-      "punti_armatura": 2
+      "soglia": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -303,9 +303,9 @@
   {
     "abilita": "armatura",
     "grado": 4,
-    "testo": "+1 alla soglia",
+    "testo": "+2 punti armatura",
     "effetti": {
-      "soglia": 1
+      "punti_armatura": 2
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -314,9 +314,9 @@
   {
     "abilita": "armatura",
     "grado": 5,
-    "testo": "+2 punti armatura",
+    "testo": "+1 alla soglia dell'armatura indossata",
     "effetti": {
-      "punti_armatura": 2
+      "soglia": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
