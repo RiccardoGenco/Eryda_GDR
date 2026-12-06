@@ -1,0 +1,153 @@
+/*
+La Veglia (bozza III), applicata alla scheda: una cappella di notte, un altare 3D acceso dietro i fogli.
+Colori: pietra nera #07080a, fumo #a4a09a, fiamma #f0b45a, porpora #8c1d22. Titoli Marcellus, testo Spectral.
+Si carica dopo stile.css e ne ridefinisce le variabili, così i componenti esistenti prendono il nuovo aspetto.
+*/
+:root {
+  --notte: #07080a;
+  --pietra: rgba(16, 17, 20, 0.9);
+  --pietra-2: rgba(24, 25, 29, 0.92);
+  --bordo: rgba(240, 180, 90, 0.22);
+  --pergamena: #ece6da;
+  --pergamena-2: #c9c2b4;
+  --tenue: #a4a09a;
+  --cera: #8c1d22;
+  --cera-chiara: #c0444a;
+  --fiamma: #f0b45a;
+  --oro: #d9b062;
+  --titoli: "Marcellus", "Trajan Pro", Georgia, serif;
+  --sc: "Marcellus SC", "Marcellus", Georgia, serif;
+  --testo: "Spectral", Georgia, serif;
+  --scorri: 0;
+}
+* { min-width: 0; }
+html { overflow-x: clip; }
+body { background: var(--notte); color: var(--pergamena); font: 400 17px/1.55 var(--testo); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--titoli); font-weight: 400; letter-spacing: 0.03em; }
+h2 { font-family: var(--sc); font-size: 1.15rem; color: var(--fiamma); text-transform: none; display: block; margin-bottom: 10px; }
+h2::before, h2::after { content: none; }
+h3 { font-family: var(--sc); color: var(--tenue); text-transform: none; }
+.errore { color: #ff8d80; }
+
+/* fogli di vetro scuro sopra la scena */
+.riquadro { background: var(--pietra); backdrop-filter: blur(12px); border: 1px solid var(--bordo); border-radius: 12px; padding: 18px 20px; box-shadow: 0 30px 60px -30px #000; }
+.bottone { min-height: 40px; padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(240,180,90,.45); background: rgba(7,8,10,.6); font-family: var(--sc); font-size: .9rem; text-transform: none; letter-spacing: .02em; color: var(--pergamena); }
+.bottone:hover:not(:disabled) { background: rgba(240,180,90,.14); border-color: var(--fiamma); color: var(--pergamena); }
+.bottone.piccolo { min-height: 32px; padding: 4px 10px; font-size: .78rem; }
+.bottone.sigillo { background: var(--fiamma); color: var(--notte); border-color: var(--fiamma); }
+.bottone.sigillo:hover:not(:disabled) { background: #ffd08a; color: var(--notte); }
+.bottone.tondo { width: 40px; padding: 0; border-radius: 50%; font-size: 1.2rem; }
+.link { background: none; border: 0; color: var(--fiamma); text-decoration: underline; cursor: pointer; padding: 0; }
+:focus-visible { outline: 2px solid var(--fiamma); outline-offset: 2px; }
+input, select, textarea { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 8px 10px; }
+.medaglione { background: radial-gradient(circle at 50% 120%, rgba(240,180,90,.3), rgba(0,0,0,.4) 70%); border-color: rgba(240,180,90,.55); }
+.medaglione.cera { background: radial-gradient(circle at 50% 30%, #b8453b, var(--cera)); }
+
+/* pagine semplici (accesso, campagne, elenco) */
+.pagina { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 32px max(4vw, 16px) 64px; }
+.testata .marchio { font-family: var(--sc); letter-spacing: .12em; }
+.testata h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.accesso { max-width: 520px; }
+.nome-pg { font-family: var(--titoli); font-size: 1.4rem; margin: 6px 0; color: var(--fiamma); }
+.riga-azioni { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.codice { font-family: var(--titoli); letter-spacing: .15em; color: var(--fiamma); font-size: 1.1rem; }
+
+/* la scena */
+.scena { position: fixed; inset: 0; z-index: 0; }
+.scena canvas { width: 100%; height: 100%; display: block; }
+.buio { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,8,10,0) 40%, rgba(7,8,10,.65)), rgba(7,8,10, calc(var(--scorri) * .55)); pointer-events: none; }
+.senza-3d .scena { background: radial-gradient(ellipse at 50% 60%, #3a2412, var(--notte) 60%); }
+.etichette { position: absolute; inset: 0 0 auto 0; height: 100svh; overflow: hidden; z-index: 1; pointer-events: none; }
+.etichette { transition: opacity .3s; } .etichette.spente { opacity: 0; }
+.et { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--titoli); color: var(--pergamena); text-shadow: 0 2px 8px #000; transition: opacity .3s; padding-left: 14px; border-left: 1px solid rgba(240,180,90,.5); }
+.et b { font-size: 1.8rem; font-weight: 400; color: var(--fiamma); margin-right: 4px; }
+.et span { display: block; font-family: var(--testo); font-size: .85rem; color: var(--tenue); }
+
+/* l'intestazione a tutto schermo */
+.primo { position: relative; z-index: 2; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto auto; gap: 12px 24px; padding: 18px max(4vw, 16px) 20px; pointer-events: none; }
+.primo > * { pointer-events: auto; }
+.barra-alta { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+.indietro { text-decoration: none; }
+.spazio { flex: 1; }
+.ruolo-etichetta { font-family: var(--sc); font-size: .85rem; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--bordo); background: rgba(7,8,10,.6); }
+.ruolo-etichetta.master { background: var(--cera); border-color: var(--cera-chiara); }
+.nome-blocco { grid-row: 3; align-self: end; pointer-events: none; }
+.primo .marchio { font-family: var(--sc); color: var(--fiamma); margin: 0 0 4px; letter-spacing: .08em; }
+.primo h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1; text-shadow: 0 4px 30px #000; text-wrap: balance; }
+.sottotitolo { margin: 8px 0 0; text-shadow: 0 2px 10px #000; }
+.cruscotto { grid-row: 3; align-self: end; display: grid; gap: 12px; justify-items: end; max-width: 520px; background: rgba(7,8,10,.55); backdrop-filter: blur(8px); border: 1px solid var(--bordo); border-radius: 10px; padding: 14px 16px; }
+.cruscotto .avviso { margin: 0; text-align: right; }
+.dete p { margin: 0 0 6px; text-align: right; }
+.caselle { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.caselle button { width: 26px; height: 44px; border-radius: 13px 13px 4px 4px; border: 1px solid rgba(240,180,90,.5); cursor: pointer; background: linear-gradient(#ffe7b0, #f0b45a 30%, #f1e6cc 31%, #cbbd9d); box-shadow: 0 -6px 14px rgba(240,180,90,.35); }
+.caselle button.oltre { background: linear-gradient(#cfdcff, #7f9cff 30%, #3a3733 31%, #2a2724); box-shadow: 0 -6px 14px rgba(127,156,255,.3); }
+.caselle button.imp { background: linear-gradient(transparent 30%, #8e1f18 31%, #5a120e); box-shadow: none; border-color: rgba(255,255,255,.15); }
+.pv-rapidi { display: flex; gap: 8px; align-items: center; }
+.pv-rapidi b { font-family: var(--titoli); font-weight: 400; font-size: 1.3rem; color: var(--fiamma); margin-left: 4px; }
+.azioni { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.suggerimento { grid-column: 1 / -1; grid-row: 4; text-align: center; color: var(--tenue); font-size: .85rem; margin: 0; pointer-events: none; }
+
+/* le schede */
+.schede { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; justify-content: center; overflow-x: auto; padding: 8px 16px; margin: 0; background: rgba(7,8,10,.82); backdrop-filter: blur(10px); border-top: 1px solid var(--bordo); border-bottom: 1px solid var(--bordo); }
+.schede button { flex: none; min-height: 44px; padding: 8px 16px; background: none; border: 0; border-radius: 22px; font-family: var(--sc); font-size: 1rem; color: var(--tenue); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.schede button.attiva { color: var(--notte); background: var(--fiamma); border: 0; }
+.pallino { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--cera); color: #fff; font-size: .75rem; margin-left: 4px; }
+.foglio { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 28px max(4vw, 16px) 60px; }
+
+/* arcani */
+.arcani-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; margin-top: 12px; }
+.arcano { margin: 0; text-align: center; perspective: 600px; }
+.arcano .dentro { aspect-ratio: 256 / 440; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 24px -10px #000; transition: transform .35s; }
+.arcano img { width: 100%; height: 100%; display: block; }
+.arcano.preso .dentro { box-shadow: 0 0 0 1px rgba(217,176,98,.6), 0 12px 24px -10px #000, 0 0 24px rgba(240,180,90,.15); }
+.arcano:not(.preso) .dentro { opacity: .55; }
+.arcano.preso:hover .dentro { transform: translateY(-6px) rotateX(8deg); }
+.arcano figcaption { font-family: var(--titoli); color: var(--fiamma); margin-top: 6px; }
+
+/* mappa */
+.mappa-testa { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.mappa-testa h2 { margin: 0; }
+.mappa-testa p { margin: 0; flex: 1; min-width: 240px; }
+.mappa-strumenti { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+.segmento { display: flex; }
+.segmento .bottone { border-radius: 0; }
+.segmento .bottone:first-child { border-radius: 20px 0 0 20px; }
+.segmento .bottone:last-child { border-radius: 0 20px 20px 0; margin-left: -1px; }
+.segmento .bottone[aria-pressed="true"] { background: var(--fiamma); color: var(--notte); }
+.raggio { display: flex; align-items: center; gap: 8px; color: var(--tenue); }
+.raggio input { width: 120px; padding: 0; accent-color: var(--fiamma); }
+.mappa-box { position: relative; margin-top: 14px; aspect-ratio: 16 / 11; border-radius: 8px; overflow: hidden; border: 1px solid var(--bordo); box-shadow: 0 0 0 1px #000, 0 30px 60px -20px #000, inset 0 0 60px #000; background: #0c0d10; }
+.mappa-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.mappa-box.master canvas { cursor: crosshair; touch-action: none; }
+
+/* campagna */
+.campagna { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 10px; }
+.pg-scheda { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--bordo); background: rgba(0,0,0,.35); color: var(--pergamena); text-decoration: none; }
+.pg-scheda:hover, .pg-scheda.attuale { border-color: var(--fiamma); }
+.pg-scheda b { font-family: var(--titoli); font-weight: 400; font-size: 1.25rem; color: var(--fiamma); }
+.pg-scheda span { color: var(--tenue); font-size: .9rem; }
+
+/* finestre, tendine, dadi: stessa luce */
+.finestra { background: rgba(16,17,20,.96); border-color: var(--bordo); border-radius: 14px; }
+.ricerca-tendina { background: rgba(16,17,20,.98); border-color: var(--bordo); }
+.dado { background: var(--pergamena); border-color: var(--oro); }
+
+@media (max-width: 760px) {
+  .primo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; }
+  .cruscotto { grid-row: 4; justify-items: stretch; max-width: none; }
+  .dete p, .cruscotto .avviso { text-align: left; }
+  .caselle, .azioni { justify-content: flex-start; }
+  .suggerimento { grid-row: 5; }
+  .schede { justify-content: flex-start; }
+  .et b { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .scena, .etichette, .primo, .schede, .foglio { display: none !important; }
+  body { background: #fff; color: #222; font-size: 11pt; }
+  .titolo-stampa { color: #222; font-size: 22pt; margin-bottom: 8mm; }
+}
+.titolo-stampa { display: none; }
+@media print { .titolo-stampa { display: block; } }

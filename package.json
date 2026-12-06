@@ -9,6 +9,7 @@
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
-    "scheda": "npm run dev --workspace scheda"
+    "scheda": "npm run dev --workspace scheda",
+    "prova:database": "node supabase/prova-regole.mjs"
   }
 }

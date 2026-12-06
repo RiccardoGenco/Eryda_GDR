@@ -21,7 +21,7 @@ import {
 import { useState, type ReactNode } from "react";
 import type { Ctx } from "./Scheda";
 import { immagineRidotta } from "./magazzino";
-import { ImmaginePopolo, SceltaPopolo } from "./SceltaPopolo";
+import { ImmaginePopolo, SceltaPopolo, cambiaPopolo } from "./SceltaPopolo";
 import { Ricerca, type VoceRicerca } from "./componenti/Ricerca";
 import { ColpoSubito, TiroAttacco } from "./TiroAttacco";
 
@@ -69,18 +69,10 @@ export function Personaggio({ pg, v, d, aggiorna }: Ctx) {
   const [avvisoPopolo, setAvvisoPopolo] = useState("");
   const popolo = A.popoli.find((p) => p.id === pg.popolo);
   const scegliPopolo = (id: string) => {
-    // le pose del vecchio popolo vanno tolte prima (in bozza si tolgono in Crescita)
-    const pose = pg.registro.filter((r) => r.acquisto.tipo === "posa" && A.pose.find((x) => x.id === (r.acquisto as { chiave: string }).chiave)?.popolo === pg.popolo);
-    if (pose.length) {
-      setAvvisoPopolo(pose.some((r) => r.confermata)
-        ? "Hai già confermato una posa del tuo popolo: il popolo non si può più cambiare."
-        : "Prima togli in Crescita le pose del popolo che hai in bozza.");
-      setFinestraPopolo(false);
-      return;
-    }
-    set({ popolo: id });
-    setAvvisoPopolo("");
+    const r = cambiaPopolo(pg, id);
     setFinestraPopolo(false);
+    setAvvisoPopolo(r.errore ?? "");
+    if (r.pg) set({ popolo: id });
   };
   const segno = A.segni.find((s) => s.id === pg.segno) as (typeof A.segni)[number] & { elemento?: string; modo?: string } | undefined;
 

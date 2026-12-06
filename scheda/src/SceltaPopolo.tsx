@@ -72,3 +72,11 @@ export function SceltaPopolo({ pg, onScegli, onChiudi }: { pg: Personaggio; onSc
     </div>
   );
 }
+
+/** Cambia il popolo, se si può: le pose del vecchio popolo vanno tolte prima, quelle confermate lo bloccano. */
+export function cambiaPopolo(pg: Personaggio, id: string): { pg?: Personaggio; errore?: string } {
+  const pose = pg.registro.filter((r) => r.acquisto.tipo === "posa" && A.pose.find((x) => x.id === (r.acquisto as { chiave: string }).chiave)?.popolo === pg.popolo);
+  if (pose.length)
+    return { errore: pose.some((r) => r.confermata) ? "Hai già confermato una posa del tuo popolo: il popolo non si può più cambiare." : "Prima togli in Crescita le pose del popolo che hai in bozza." };
+  return { pg: { ...pg, popolo: id } };
+}

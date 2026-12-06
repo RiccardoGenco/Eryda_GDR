@@ -13,12 +13,14 @@ Archivio delle regole, scheda del personaggio e (in futuro) sito di gioco per **
 | `regole/` | i calcoli in TypeScript: valori, derivati, costi, tetti e crescita, con i test |
 | `scheda/` | la scheda web del personaggio (React), pubblicata su GitHub Pages |
 
-In arrivo: login per giocatore e scheda PDF compilabile.
+| `supabase/` | schema del database per login, campagne e mappa con nebbia, con la prova delle regole di accesso |
+
+In arrivo: scheda PDF compilabile.
 
 ## Scheda web
 
 Ogni personaggio è un file JSON con le scelte iniziali e il **registro** delle spese: tutti i valori si ricalcolano rileggendolo, e "Annulla" toglie l'ultima voce.
-Per ora i personaggi restano nel browser; si esportano e importano come file.
+Senza login i personaggi restano nel browser; si esportano e importano come file.
 
 Punti di crescita: alla creazione 95 più i punti del livello iniziale. Dopo, il Master sceglie il ritmo:
 - **pietra miliare all'arcano**: ogni arcano porta tutti insieme i punti del livello (10, 12 dal 14°);
@@ -38,6 +40,19 @@ npm run build     # build di regole e scheda
 ```
 
 L'archivio contiene solo il materiale per i giocatori (Parti III–VI del manuale e gli incantesimi). Bestiario, Guida del Master, avventura e contraccolpi non sono qui.
+
+## Login e campagne
+
+Con il login (link via email) ogni giocatore vede solo i suoi personaggi; il Master vede tutta la campagna e scopre la mappa a pennello.
+La mappa è divisa in tasselli in un contenitore privato: un giocatore scarica solo i tasselli delle zone già scoperte, quindi ciò che non conosce non arriva mai al suo browser.
+
+Configurazione:
+1. creare un progetto Supabase ed eseguire `supabase/schema.sql` nell'editor SQL;
+2. in Authentication > URL Configuration, impostare l'indirizzo del sito come Site URL e Redirect URL;
+3. nel repository, Settings > Secrets and variables > Actions > Variables: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (solo la chiave pubblica *anon*, mai la *service_role*).
+
+Senza queste variabili la scheda funziona in modalità locale. In sviluppo si mettono in `scheda/.env.local` (non versionato).
+`npm run prova:database` controlla le regole di accesso su un Postgres in memoria.
 
 ## Archivio
 

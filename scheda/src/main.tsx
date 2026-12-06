@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./stile.css";
+import "./veglia.css";
 
 createRoot(document.getElementById("radice")!).render(
   <StrictMode>
