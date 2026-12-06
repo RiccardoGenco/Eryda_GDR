@@ -43,15 +43,16 @@ L'archivio contiene solo il materiale per i giocatori (Parti III–VI del manual
 
 ## Login e campagne
 
-Con il login (link via email) ogni giocatore vede solo i suoi personaggi; il Master vede tutta la campagna e scopre la mappa a pennello.
+Con il login (nome e password, senza email da confermare) ogni giocatore vede solo i suoi personaggi; il Master vede tutta la campagna e scopre la mappa a pennello.
+Le password le custodisce Supabase Auth (cifrate): nessuno, nemmeno il Master, le legge in chiaro; se qualcuno la dimentica si reimposta dal pannello di Supabase.
 La mappa è divisa in tasselli in un contenitore privato: un giocatore scarica solo i tasselli delle zone già scoperte, quindi ciò che non conosce non arriva mai al suo browser.
 
-Configurazione:
-1. creare un progetto Supabase ed eseguire `supabase/schema.sql` nell'editor SQL;
-2. in Authentication > URL Configuration, impostare l'indirizzo del sito come Site URL e Redirect URL;
-3. nel repository, Settings > Secrets and variables > Actions > Variables: `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (solo la chiave pubblica *anon*, mai la *service_role*).
+Configurazione (una volta sola, nel pannello Supabase):
+1. SQL Editor: eseguire `supabase/schema.sql`;
+2. Authentication > Sign In / Providers > Email: disattivare **Confirm email**.
 
-Senza queste variabili la scheda funziona in modalità locale. In sviluppo si mettono in `scheda/.env.local` (non versionato).
+Indirizzo del progetto e chiave pubblica (*publishable*) sono in `scheda/src/nuvola/client.ts`: sono pubblici per costruzione, perché ogni tabella ha le sue regole di accesso. Mai mettere nel repository la chiave segreta o la password del database.
+Con `VITE_SUPABASE_URL=locale` la scheda funziona solo nel browser.
 `npm run prova:database` controlla le regole di accesso su un Postgres in memoria.
 
 ## Archivio

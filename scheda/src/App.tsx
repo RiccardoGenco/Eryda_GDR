@@ -4,7 +4,7 @@ import { esportaFile, importaFile, magazzinoLocale, type Magazzino } from "./mag
 import { online } from "./nuvola/client";
 import { magazzinoCampagna } from "./nuvola/magazzino";
 import { fonteCampagna } from "./nuvola/mappa";
-import { campagne, creaCampagna, esci, mandaLink, membri, unisciti, useSessione, type Campagna } from "./nuvola/sessione";
+import { campagne, creaCampagna, esci, entra, membri, nomeUtente, registrati, unisciti, useSessione, type Campagna } from "./nuvola/sessione";
 import { Scheda } from "./Scheda";
 import type { InfoCampagna } from "./veglia/Campagna";
 import { fonteLocale } from "./veglia/mappa";
@@ -39,7 +39,7 @@ export function App() {
   if (sessione === undefined) return <Pagina><p className="tenue">Un momento…</p></Pagina>;
   if (!sessione) return <Accesso />;
   if (r.campagna) return <VistaCampagna id={r.campagna} pgId={r.pg} utente={sessione.user.id} />;
-  return <Campagne email={sessione.user.email ?? ""} />;
+  return <Campagne email={nomeUtente(sessione)} />;
 }
 
 // ------------------------------------------------------------------ archivio con salvataggio in coda
@@ -89,35 +89,49 @@ function Pagina({ titolo, sopra, angolo, children }: { titolo?: string; sopra?: 
 }
 
 function Accesso() {
-  const [email, setEmail] = useState("");
-  const [stato, setStato] = useState<"" | "invio" | "inviato">("");
+  const [modo, setModo] = useState<"entra" | "registrati">("entra");
+  const [nome, setNome] = useState("");
+  const [password, setPassword] = useState("");
+  const [ripeti, setRipeti] = useState("");
+  const [invio, setInvio] = useState(false);
   const [errore, setErrore] = useState("");
+  const nuovo = modo === "registrati";
   return (
-    <Pagina titolo="Entra nella veglia" sopra={<a href="#">← Personaggi</a>}>
+    <Pagina titolo="Entra nella veglia" sopra={<a href="#/locale">← Personaggi in questo browser</a>}>
       <div className="riquadro accesso">
-        <h2>Accesso</h2>
         {!online ? (
           <>
-            <p><b>Il login non è ancora attivo.</b> Il sito non è ancora collegato al database delle campagne, quindi per ora non si può entrare.</p>
-            <p className="tenue">Quando sarà attivo, qui scriverai la tua email e riceverai un link per entrare, senza password. Il giocatore vedrà i suoi personaggi da ogni dispositivo; il Master vedrà tutta la campagna e la mappa.</p>
-            <p className="tenue">Intanto la scheda funziona lo stesso: i personaggi restano salvati in questo browser.</p>
+            <h2>Accesso</h2>
+            <p><b>Il login non è attivo in questa versione.</b> I personaggi restano salvati in questo browser.</p>
           </>
-        ) : stato === "inviato" ? (
-          <p>Ti ho mandato un link a <b>{email}</b>. Aprilo da questo dispositivo per entrare. Se non arriva, guarda nella posta indesiderata.</p>
         ) : (
-          <form onSubmit={async (e) => {
-            e.preventDefault();
-            setStato("invio"); setErrore("");
-            try { await mandaLink(email.trim()); setStato("inviato"); } catch (err) { setErrore((err as Error).message); setStato(""); }
-          }}>
-            <label className="campo">La tua email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <button className="bottone sigillo" disabled={stato === "invio"} style={{ marginTop: 10 }}>{stato === "invio" ? "Invio…" : "Mandami il link per entrare"}</button>
-            <p className="tenue piccolo">Niente password: ricevi un link via email. Con l'accesso vedi i tuoi personaggi da ogni dispositivo; il Master vede quelli di tutta la campagna.</p>
-            {errore && <p className="errore piccolo">{errore}</p>}
-          </form>
+          <>
+            <div className="scelta-accesso" role="tablist">
+              <button role="tab" aria-selected={!nuovo} className={!nuovo ? "attiva" : ""} onClick={() => { setModo("entra"); setErrore(""); }}>Entra</button>
+              <button role="tab" aria-selected={nuovo} className={nuovo ? "attiva" : ""} onClick={() => { setModo("registrati"); setErrore(""); }}>Registrati</button>
+            </div>
+            <form onSubmit={async (e) => {
+              e.preventDefault();
+              setErrore("");
+              if (nuovo && password !== ripeti) { setErrore("Le due password non coincidono."); return; }
+              setInvio(true);
+              try { await (nuovo ? registrati(nome, password) : entra(nome, password)); location.hash = "#"; }
+              catch (err) { setErrore((err as Error).message); }
+              finally { setInvio(false); }
+            }}>
+              <label className="campo">Nome<input required autoComplete="username" autoCapitalize="none" value={nome} onChange={(e) => setNome(e.target.value)} /></label>
+              <label className="campo">Password<input type="password" required minLength={6} autoComplete={nuovo ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+              {nuovo && <label className="campo">Ripeti la password<input type="password" required minLength={6} autoComplete="new-password" value={ripeti} onChange={(e) => setRipeti(e.target.value)} /></label>}
+              <button className="bottone sigillo" disabled={invio} style={{ marginTop: 12 }}>{invio ? "Un momento…" : nuovo ? "Crea l'accesso" : "Entra"}</button>
+              {errore && <p className="errore piccolo">{errore}</p>}
+              <p className="tenue piccolo">{nuovo
+                ? "Scegli un nome e una password di almeno 6 caratteri: niente email da confermare. Poi crei una campagna (se sei il Master) o ti unisci con il codice che ti dà il Master."
+                : "Con l'accesso vedi i tuoi personaggi da ogni dispositivo; il Master vede quelli di tutta la campagna e scopre la mappa."}</p>
+            </form>
+          </>
         )}
       </div>
-      <p className="piccolo"><a href={online ? "#/locale" : "#"}>Usa la scheda senza accesso</a> <span className="tenue">(i personaggi restano solo in questo browser)</span></p>
+      <p className="piccolo"><a href="#/locale">Usa la scheda senza accesso</a> <span className="tenue">(i personaggi restano solo in questo browser)</span></p>
     </Pagina>
   );
 }
