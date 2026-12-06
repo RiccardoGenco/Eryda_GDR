@@ -36,7 +36,8 @@ function traduci(m: string) {
   if (/nome già preso/.test(m)) return "Questo nome è già preso: scegline un altro, o entra con la tua password.";
   if (/nome non valido/.test(m)) return "Il nome può avere al massimo 40 tra lettere, numeri, punti e trattini (spazi e accenti vanno bene, li sistemo io).";
   if (/password troppo corta/.test(m)) return "La password deve avere almeno 6 caratteri.";
-  if (/function public\.registra|Could not find the function|schema cache/i.test(m)) return "La registrazione non è ancora attiva: nel pannello Supabase va eseguito il file supabase/registrazione.sql.";
+  if (/registra/.test(m) && /Could not find|schema cache|does not exist/i.test(m)) return "La registrazione non è ancora attiva: nel pannello Supabase va eseguito il file supabase/registrazione.sql.";
+  if (/Could not find|schema cache|does not exist/i.test(m)) return "Il database delle campagne non è ancora pronto: nel pannello Supabase va eseguito il file supabase/schema.sql. (" + m + ")";
   if (/Email address .* is invalid|invalid format/i.test(m)) return "Supabase ha rifiutato questo indirizzo email: controlla che sia scritto bene.";
   if (/Email not confirmed/i.test(m)) return "L'accesso aspetta ancora la conferma via email: va disattivata in Supabase.";
   if (/Signups not allowed/i.test(m)) return "Le registrazioni sono chiuse.";
