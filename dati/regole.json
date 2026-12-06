@@ -1,0 +1,110 @@
+{
+  "fonte": "Eryda · Manuale di gioco",
+  "livelli": {
+    "min": 0,
+    "max": 21,
+    "iniziale": 1,
+    "nota": "il livello è il numero di arcani maggiori raccolti"
+  },
+  "punti": {
+    "creazione": 95,
+    "per_livello": 10,
+    "per_livello_dal_14": 12,
+    "dal_livello": 14,
+    "da_decidere": [
+      "Q_PE"
+    ]
+  },
+  "costi": {
+    "elemento": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 2
+    },
+    "modo": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 2
+    },
+    "abilita": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 1
+    },
+    "attacco": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 3
+    },
+    "difesa": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 3
+    },
+    "agilita": {
+      "tipo": "nuovo_valore_per",
+      "fattore": 3
+    },
+    "punti_vita": {
+      "tipo": "per_punto",
+      "punti_vita_per_punto": 2
+    },
+    "tempra": {
+      "tipo": "per_punto",
+      "valore_per_punto": 1,
+      "max": "livello/2"
+    },
+    "riserva": {
+      "tipo": "per_punto",
+      "valore_per_punto": 1,
+      "max": "livello/2"
+    },
+    "incantesimo": {
+      "tipo": "come_riserva",
+      "gratis": "tutti i trucchetti della tradizione e 2 incantesimi per ogni gradino di R lanciabile",
+      "da_decidere": [
+        "Q_INCANTESIMI_GRATIS",
+        "Q_R_MAX"
+      ]
+    }
+  },
+  "tetti": {
+    "abilita": "1 + floor(livello/4)",
+    "attacco_difesa_agilita": "1 + floor(livello/6)",
+    "modo": {
+      "prima": 3,
+      "dal_livello": 7,
+      "poi": 4,
+      "da_decidere": [
+        "Q_TETTI_BASE"
+      ]
+    },
+    "elemento": {
+      "prima": 6,
+      "dal_livello": 14,
+      "poi": 7,
+      "da_decidere": [
+        "Q_TETTI_BASE"
+      ]
+    },
+    "tempra_comprata": "floor(livello/2)",
+    "riserva_comprata": "floor(livello/2)"
+  },
+  "origine": {
+    "abilita_gratuite": 2,
+    "grado": 1
+  },
+  "formule": {
+    "punti_vita": "(corpo + resistenza) * 3 + punti_vita_comprati",
+    "tempra": "corpo + azione + tempra_comprata",
+    "riserva": "elemento_fonte + resistenza + riserva_comprata",
+    "movimento_m": "(corpo + azione + atletica) * 2",
+    "iniziativa": "1d6 + agilita",
+    "schermo_fisico": "abilita_difensiva + agilita",
+    "schermo_magico": "fermezza + modo",
+    "attivazione": "elemento_forma + modo_incantesimo + abilita_tradizione + controllo + malus_r",
+    "determinazione_caselle": 10,
+    "determinazione_utilizzabili": "cuore",
+    "determinazione_recupero_giorni": "10 - cuore",
+    "svenuto": 0,
+    "ferita_grave": "-corpo",
+    "morte": "-(corpo * 2)",
+    "recupero_notte_pv": "resistenza"
+  },
+  "punti_azione_round": 4
+}

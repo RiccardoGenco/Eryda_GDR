@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "tradizione": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "scuola": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "sezione": {
+        "type": "string"
+      },
+      "r": {
+        "type": "integer"
+      },
+      "solo_gruppo": {
+        "type": "boolean"
+      },
+      "tipo": {
+        "enum": [
+          "attacco",
+          "utilita",
+          "lungo",
+          "rituale"
+        ]
+      },
+      "effetto": {
+        "type": "string"
+      },
+      "dadi": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dadi_numero": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "area": {
+        "type": "boolean"
+      },
+      "modo": {
+        "enum": [
+          "azione",
+          "resistenza",
+          "percezione",
+          null
+        ]
+      },
+      "modo_nota": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ramo": {
+        "enum": [
+          "cura",
+          "crescita",
+          "oscura",
+          null
+        ]
+      },
+      "gittata": {
+        "type": "string"
+      },
+      "durata": {
+        "type": "string"
+      },
+      "concentrazione": {
+        "enum": [
+          "piena",
+          "leggera",
+          null
+        ]
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "tradizione",
+      "scuola",
+      "sezione",
+      "r",
+      "solo_gruppo",
+      "tipo",
+      "effetto",
+      "dadi",
+      "dadi_numero",
+      "area",
+      "modo",
+      "modo_nota",
+      "ramo",
+      "gittata",
+      "durata",
+      "concentrazione"
+    ],
+    "additionalProperties": false
+  }
+}

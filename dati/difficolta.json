@@ -1,0 +1,30 @@
+[
+  {
+    "nome": "Molto facile",
+    "modificatore": 4
+  },
+  {
+    "nome": "Facile",
+    "modificatore": 2
+  },
+  {
+    "nome": "Agevole",
+    "modificatore": 1
+  },
+  {
+    "nome": "Normale",
+    "modificatore": 0
+  },
+  {
+    "nome": "Arduo",
+    "modificatore": -1
+  },
+  {
+    "nome": "Difficile",
+    "modificatore": -2
+  },
+  {
+    "nome": "Molto difficile",
+    "modificatore": -4
+  }
+]

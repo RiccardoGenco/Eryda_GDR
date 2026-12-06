@@ -1,0 +1,46 @@
+[
+  {
+    "livello": 0,
+    "cosa": "una posa base del proprio popolo",
+    "livelli_posa": [
+      "base"
+    ],
+    "prezzo": "gratis"
+  },
+  {
+    "livello": 5,
+    "cosa": "una posa avanzata",
+    "livelli_posa": [
+      "avanzata"
+    ],
+    "prezzo": "1 Tempra a round"
+  },
+  {
+    "livello": 10,
+    "cosa": "una posa mortale",
+    "livelli_posa": [
+      "mortale"
+    ],
+    "prezzo": "1 punto vita a round"
+  },
+  {
+    "livello": 15,
+    "cosa": "una seconda posa avanzata o mortale",
+    "livelli_posa": [
+      "avanzata",
+      "mortale"
+    ],
+    "prezzo": "come sopra",
+    "da_decidere": [
+      "Q_POSA_15"
+    ]
+  },
+  {
+    "livello": 20,
+    "cosa": "la posa occulta del popolo",
+    "livelli_posa": [
+      "occulta"
+    ],
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro"
+  }
+]

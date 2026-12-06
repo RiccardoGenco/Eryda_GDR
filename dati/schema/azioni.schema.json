@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "azione": {
+        "type": "string"
+      },
+      "punti_azione": {
+        "type": "integer"
+      },
+      "nota": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "azione",
+      "punti_azione",
+      "nota"
+    ],
+    "additionalProperties": false
+  }
+}

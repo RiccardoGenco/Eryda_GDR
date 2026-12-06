@@ -1,0 +1,92 @@
+[
+  {
+    "r": 1,
+    "grado": 0,
+    "trucchetto": true,
+    "malus_attivazione": 0,
+    "costo_riserva": 0,
+    "costo_punti": 0,
+    "dadi_guida": 1
+  },
+  {
+    "r": 3,
+    "grado": 1,
+    "trucchetto": false,
+    "malus_attivazione": -1,
+    "costo_riserva": 2,
+    "costo_punti": 2,
+    "dadi_guida": 3
+  },
+  {
+    "r": 5,
+    "grado": 2,
+    "trucchetto": false,
+    "malus_attivazione": -2,
+    "costo_riserva": 3,
+    "costo_punti": 3,
+    "dadi_guida": 4
+  },
+  {
+    "r": 8,
+    "grado": 3,
+    "trucchetto": false,
+    "malus_attivazione": -3,
+    "costo_riserva": 4,
+    "costo_punti": 4,
+    "dadi_guida": 5
+  },
+  {
+    "r": 10,
+    "grado": 4,
+    "trucchetto": false,
+    "malus_attivazione": -4,
+    "costo_riserva": 5,
+    "costo_punti": 5,
+    "dadi_guida": 6
+  },
+  {
+    "r": 13,
+    "grado": 5,
+    "trucchetto": false,
+    "malus_attivazione": -5,
+    "costo_riserva": 6,
+    "costo_punti": 6,
+    "dadi_guida": 7
+  },
+  {
+    "r": 16,
+    "grado": 6,
+    "trucchetto": false,
+    "malus_attivazione": -6,
+    "costo_riserva": 7,
+    "costo_punti": 7,
+    "dadi_guida": 8
+  },
+  {
+    "r": 20,
+    "grado": 7,
+    "trucchetto": false,
+    "malus_attivazione": -8,
+    "costo_riserva": 8,
+    "costo_punti": 8,
+    "dadi_guida": 9
+  },
+  {
+    "r": 25,
+    "grado": 8,
+    "trucchetto": false,
+    "malus_attivazione": -9,
+    "costo_riserva": 9,
+    "costo_punti": 9,
+    "dadi_guida": 10
+  },
+  {
+    "r": 30,
+    "grado": 9,
+    "trucchetto": false,
+    "malus_attivazione": -10,
+    "costo_riserva": 10,
+    "costo_punti": 10,
+    "dadi_guida": 11
+  }
+]

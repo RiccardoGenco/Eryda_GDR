@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cuoio",
+    "nome": "Cuoio",
+    "soglia": 2,
+    "massimo": 5,
+    "punti_armatura": 6,
+    "limite": "nessuno",
+    "furtivita": 0,
+    "movimento": 0,
+    "prezzo": "1 corona"
+  },
+  {
+    "id": "maglia",
+    "nome": "Maglia",
+    "soglia": 3,
+    "massimo": 7,
+    "punti_armatura": 10,
+    "limite": "-1 alla Furtività",
+    "furtivita": -1,
+    "movimento": 0,
+    "prezzo": "5 corone"
+  },
+  {
+    "id": "piastre",
+    "nome": "Piastre",
+    "soglia": 5,
+    "massimo": 10,
+    "punti_armatura": 15,
+    "limite": "-2 alla Furtività, -2 metri di movimento",
+    "furtivita": -2,
+    "movimento": -2,
+    "prezzo": "20 corone"
+  }
+]

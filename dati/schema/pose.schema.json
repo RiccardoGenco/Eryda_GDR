@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "livello": {
+        "enum": [
+          "base",
+          "avanzata",
+          "mortale",
+          "occulta"
+        ]
+      },
+      "popolo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ruolo": {
+        "enum": [
+          "lama",
+          "scudo",
+          "passo",
+          null
+        ]
+      },
+      "effetto": {
+        "type": "string"
+      },
+      "prezzo": {
+        "type": "string"
+      },
+      "sblocco_livello": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "livello",
+      "popolo",
+      "ruolo",
+      "effetto",
+      "prezzo",
+      "sblocco_livello"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "multipla": {
+        "type": "boolean"
+      },
+      "specializzazione": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "comprende": {
+        "type": "string"
+      },
+      "test_tipico": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "elemento": {
+            "enum": [
+              "corpo",
+              "istinto",
+              "cuore",
+              "mente",
+              "forma"
+            ]
+          },
+          "modo": {
+            "enum": [
+              "azione",
+              "resistenza",
+              "percezione",
+              "incantesimo"
+            ]
+          }
+        },
+        "required": [
+          "elemento",
+          "modo"
+        ],
+        "additionalProperties": false
+      },
+      "test_tipico_testo": {
+        "type": "string"
+      },
+      "richiede_addestramento": {
+        "enum": [
+          "no",
+          "in parte",
+          "sempre"
+        ]
+      },
+      "richiede_testo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "categoria": {
+        "type": "string"
+      },
+      "difensiva": {
+        "type": "boolean"
+      },
+      "tradizione": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "min": {
+        "type": "integer"
+      },
+      "max": {
+        "type": "integer"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "multipla",
+      "specializzazione",
+      "comprende",
+      "test_tipico",
+      "test_tipico_testo",
+      "richiede_addestramento",
+      "richiede_testo",
+      "categoria",
+      "difensiva",
+      "tradizione",
+      "min",
+      "max"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "tiro": 2,
+    "nome": "Menomazione",
+    "effetto": "perdi un occhio, una mano o delle dita, a scelta del Master: per sempre"
+  },
+  {
+    "tiro": 3,
+    "nome": "Frattura grave",
+    "effetto": "un mese per guarire; -2 ai test fisici"
+  },
+  {
+    "tiro": 4,
+    "nome": "Ferita interna",
+    "effetto": "due settimane con la Resistenza a -1"
+  },
+  {
+    "tiro": 5,
+    "nome": "Costole rotte",
+    "effetto": "due settimane con -1 ai test di Corpo"
+  },
+  {
+    "tiro": 6,
+    "nome": "Ferita profonda",
+    "effetto": "una settimana con la Tempra massima dimezzata"
+  },
+  {
+    "tiro": 7,
+    "nome": "Cicatrice",
+    "effetto": "nessun effetto ai tiri, ma si vede per sempre"
+  },
+  {
+    "tiro": 8,
+    "nome": "Commozione",
+    "effetto": "tre giorni con -1 ai test di Mente"
+  },
+  {
+    "tiro": 9,
+    "nome": "Tendine",
+    "effetto": "una settimana con il movimento dimezzato"
+  },
+  {
+    "tiro": 10,
+    "nome": "Mano ferita",
+    "effetto": "due settimane con -1 ai test che usano quella mano"
+  },
+  {
+    "tiro": 11,
+    "nome": "Sfregio",
+    "effetto": "una cicatrice sul volto, per sempre: +1 a intimidire, -1 a convincere"
+  },
+  {
+    "tiro": 12,
+    "nome": "Ferita che si infetta",
+    "effetto": "serve una cura (Medicina, normale) entro un giorno, altrimenti diventa una frattura grave"
+  }
+]

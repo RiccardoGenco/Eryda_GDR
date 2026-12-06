@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "detto": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "descrizione": {
+        "type": "string"
+      },
+      "nomi_tipici": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "magia": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "giocabile": {
+        "type": "boolean"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "descrizione",
+      "giocabile"
+    ],
+    "additionalProperties": false
+  }
+}

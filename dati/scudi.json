@@ -1,0 +1,16 @@
+[
+  {
+    "id": "scudo_piccolo",
+    "nome": "Scudo piccolo",
+    "malus_attaccante": -1,
+    "limite": "occupa una mano",
+    "prezzo": "5 scudi"
+  },
+  {
+    "id": "scudo_grande",
+    "nome": "Scudo grande",
+    "malus_attaccante": -2,
+    "limite": "occupa una mano; -1 all'iniziativa",
+    "prezzo": "1 corona"
+  }
+]

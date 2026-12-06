@@ -1,0 +1,56 @@
+[
+  {
+    "id": "disarmare",
+    "nome": "Disarmare",
+    "attacco": "Istinto + Azione + Lotta",
+    "difesa": "Corpo + Resistenza + Scherma",
+    "effetto": "l'arma vola via di 1d6 metri",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  },
+  {
+    "id": "spingere",
+    "nome": "Spingere",
+    "attacco": "Corpo + Azione + Lotta",
+    "difesa": "Corpo + Resistenza + Atletica",
+    "effetto": "arretra di 2 metri; con margine 3 o più cade a terra",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  },
+  {
+    "id": "afferrare",
+    "nome": "Afferrare",
+    "attacco": "Corpo + Azione + Lotta",
+    "difesa": "Istinto + Azione + Lotta o Atletica",
+    "effetto": "non si muove; liberarsi richiede di vincere lo stesso tiro e costa 2 punti",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  },
+  {
+    "id": "sgambettare",
+    "nome": "Sgambettare",
+    "attacco": "Istinto + Azione + Lotta",
+    "difesa": "Corpo + Resistenza + Atletica",
+    "effetto": "cade a terra; rialzarsi costa 1 punto",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  },
+  {
+    "id": "finta",
+    "nome": "Finta",
+    "attacco": "Mente + Azione + Inganno",
+    "difesa": "Istinto + Percezione + Intuizione",
+    "effetto": "il prossimo attacco contro di lui, entro il round dopo, ignora il suo Schermo",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  },
+  {
+    "id": "intimidire",
+    "nome": "Intimidire",
+    "attacco": "Cuore + Azione + Comando",
+    "difesa": "Cuore + Resistenza + Fermezza",
+    "effetto": "fino al tuo turno successivo non ti attacca, oppure fugge",
+    "punti_azione": 2,
+    "conta_come_attacco": true
+  }
+]

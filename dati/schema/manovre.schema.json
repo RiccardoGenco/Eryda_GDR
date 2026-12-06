@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "attacco": {
+        "type": "string"
+      },
+      "difesa": {
+        "type": "string"
+      },
+      "effetto": {
+        "type": "string"
+      },
+      "punti_azione": {
+        "type": "integer"
+      },
+      "conta_come_attacco": {
+        "type": "boolean"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "attacco",
+      "difesa",
+      "effetto",
+      "punti_azione",
+      "conta_come_attacco"
+    ],
+    "additionalProperties": false
+  }
+}

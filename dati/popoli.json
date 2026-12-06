@@ -1,0 +1,134 @@
+[
+  {
+    "id": "umani",
+    "nome": "Umani",
+    "detto": null,
+    "descrizione": "Abitano l'Impero e la Città del Concilio; a Shiran vivono umani dalle vesti di seta a strati e dai capelli raccolti in nodi. Nomi tipici dell'impero: Livia, Serena, Marta; Aurelio, Tobia, Bastian.",
+    "nomi_tipici": [
+      "Livia",
+      "Serena",
+      "Marta",
+      "Aurelio",
+      "Tobia",
+      "Bastian"
+    ],
+    "magia": "Rispettano la magia divina, perché è quella dei Templari. Diffidano dell'occulta, perché i primi demoni erano maghi ribelli e l'impero la perseguita.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "eldhari",
+    "nome": "Eldhari",
+    "detto": "gli elfi",
+    "descrizione": "Il primo popolo ricordato. Sono i custodi della memoria: essendo i primi, ricordano in modo confuso le ere precedenti. Non sanno del ciclo, ma alcuni loro canti parlano di un impero uguale a quello di Shion. Sono alti e sottili, con la pelle venata come il legno; le venature crescono con l'età. Nomi tipici: Ylwen, Aenra, Sethiel; Kaelun, Vaerin, Ithar.",
+    "nomi_tipici": [
+      "Ylwen",
+      "Aenra",
+      "Sethiel",
+      "Kaelun",
+      "Vaerin",
+      "Ithar"
+    ],
+    "magia": "Vivono in una foresta piena di magia selvaggia: la primordiale è la loro. L'arcana impone forme alla natura, e la trovano arrogante.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "aretai",
+    "nome": "Aretai",
+    "detto": "gli umanoidi grandi",
+    "descrizione": "Imponenti, con una cultura della guerra e della filosofia. Molto saggi, ma molto attenti all'onore. L'estetica è fatta di bronzo scuro, panni drappeggiati e pietra grezza. Ogni vittoria è un anello di metallo portato addosso. Vivono ai piedi del Nido del Drago. Nomi tipici: Theonis, Phaedis; Andrakos, Lysor, Dameon. Un Aretai si presenta con il numero delle sue vittorie: \"Lysor dai sette anelli\".",
+    "nomi_tipici": [
+      "Theonis",
+      "Phaedis",
+      "Andrakos",
+      "Lysor",
+      "Dameon"
+    ],
+    "magia": "Sono filosofi, e l'arcana è la magia della mente. L'occulta \"prende\", e lasciarsi prendere qualcosa è un disonore.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "mavarani",
+    "nome": "Mavarani",
+    "detto": "il popolo della terra",
+    "descrizione": "Vicini alla natura, esperti di spiritualità, di religione animista. Gli umani li ritengono disgustosi e rozzi. Sono la razza fisicamente più simile agli uomini, e sono vari: il loro aspetto dipende dalla loro natura, e ci sono quelli piccoli e agili, quelli grossi e robusti, quelli snelli e longilinei. L'estetica è fatta di templi a gradoni di pietra coperta di rampicanti, piume, giada e pitture sul corpo. I morti rinascono negli animali della giungla, e per questo non si caccia mai senza sapere chi si sta cacciando. Per sentire gli spiriti di un luogo, gli sciamani ne assaggiano la terra. Nomi tipici: Ixmae, Tlali, Xochel; Ocotan, Yaxun, Kuetzin.",
+    "nomi_tipici": [
+      "Ixmae",
+      "Tlali",
+      "Xochel",
+      "Ocotan",
+      "Yaxun",
+      "Kuetzin"
+    ],
+    "magia": "Sono animisti e parlano con gli spiriti: primordiale e occulta sono vicine alla loro religione. Diffidano della divina, perché arriva con i predicatori dell'impero.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "nerei",
+    "nome": "Nerei",
+    "detto": "gli umanoidi acquatici",
+    "descrizione": "Possono vivere sulla terra, ma sono più affini all'acqua. Hanno la pelle liscia, piccole squame sul collo e sulle braccia, e branchie che sulla terra si chiudono. I morti si restituiscono al sovrano del mare, che un giorno li rimanderà indietro cambiati. Nomi tipici: Naira, Oshen, Lirae; Kaimo, Tavor, Ruun.",
+    "nomi_tipici": [
+      "Naira",
+      "Oshen",
+      "Lirae",
+      "Kaimo",
+      "Tavor",
+      "Ruun"
+    ],
+    "magia": "Vivono nel mare e sentono vicina la primordiale. Non temono nessuna tradizione in particolare.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "hrimir",
+    "nome": "Hrimir",
+    "detto": "il popolo dei monti",
+    "descrizione": "Dalle montagne innevate: grandi guerrieri estremamente resistenti, con il culto degli antenati. Somigliano agli umani del nord, ma sono più grandi; a distinguerli è soprattutto il modo di vestire e di portare le armi. Ogni clan ha una pietra su cui incide i nomi dei morti degni: essere cancellati dalla pietra è la condanna più grande. Nomi tipici: Hilde, Sigrun, Asta; Torvik, Eirn, Ragnvald. Il clan si dice dopo il nome: \"Hilde di Frostald\".",
+    "nomi_tipici": [
+      "Hilde",
+      "Sigrun",
+      "Asta",
+      "Torvik",
+      "Eirn",
+      "Ragnvald"
+    ],
+    "magia": "Hanno il culto degli antenati, quindi sentono vicina la divina. Alzare i morti con l'occulta, per loro, è un'offesa agli antenati.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  },
+  {
+    "id": "saahri",
+    "nome": "Saahri",
+    "detto": "i felinidi del deserto",
+    "descrizione": "Mercanti e abili oratori, con il culto del denaro e delle transazioni, come i tuareg. Ogni clan ha i suoi felini di riferimento (leoni, leopardi, gatti domestici), con le varie colorazioni. Ogni famiglia tiene un libro dei debiti, con tutto ciò che deve e che le è dovuto: un debito non pagato passa ai figli in eredità. Nomi tipici: Tazri, Imenna, Zahira; Akhdar, Tamrit, Idrak. Il padre o la madre si indicano con \"ag\": \"Akhdar ag Tamrit\".",
+    "nomi_tipici": [
+      "Tazri",
+      "Imenna",
+      "Zahira",
+      "Akhdar",
+      "Tamrit",
+      "Idrak"
+    ],
+    "magia": "Sono mercanti che vivono di contratti: l'arcana, dove \"niente nasce dal nulla\", ragiona come loro. La primordiale non si può prevedere, e a un mercante questo non piace.",
+    "giocabile": true,
+    "da_decidere": [
+      "Q_LINGUE"
+    ]
+  }
+]

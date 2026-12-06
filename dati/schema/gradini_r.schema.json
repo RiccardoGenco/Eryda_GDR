@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "r": {
+        "type": "integer"
+      },
+      "grado": {
+        "type": "integer"
+      },
+      "trucchetto": {
+        "type": "boolean"
+      },
+      "malus_attivazione": {
+        "type": "integer"
+      },
+      "costo_riserva": {
+        "type": "integer"
+      },
+      "costo_punti": {
+        "type": "integer"
+      },
+      "dadi_guida": {
+        "type": "integer"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "r",
+      "grado",
+      "trucchetto",
+      "malus_attivazione",
+      "costo_riserva",
+      "costo_punti",
+      "dadi_guida"
+    ],
+    "additionalProperties": false
+  }
+}

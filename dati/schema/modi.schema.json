@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "enum": [
+          "azione",
+          "resistenza",
+          "percezione"
+        ]
+      },
+      "nome": {
+        "type": "string"
+      },
+      "qualita": {
+        "type": "string"
+      },
+      "difesa": {
+        "type": "string"
+      },
+      "min": {
+        "type": "integer"
+      },
+      "max": {
+        "type": "integer"
+      },
+      "iniziale": {
+        "type": "integer"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "qualita",
+      "difesa",
+      "min",
+      "max",
+      "iniziale"
+    ],
+    "additionalProperties": false
+  }
+}

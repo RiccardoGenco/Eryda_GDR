@@ -1,0 +1,308 @@
+[
+  {
+    "id": "allungo",
+    "nome": "Allungo",
+    "abilita": "scherma",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "con la lancia o la spada lunga attacchi nemici a 2 metri."
+  },
+  {
+    "id": "contrattempo",
+    "nome": "Contrattempo",
+    "abilita": "scherma",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "quando un nemico ti attacca in mischia e manca, il tuo prossimo attacco contro di lui, in questo round o nel successivo, ha +2."
+  },
+  {
+    "id": "lama_ferma",
+    "nome": "Lama ferma",
+    "abilita": "scherma",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "la posa Ritorsione non ti costa Tempra."
+  },
+  {
+    "id": "disarmo_fulmineo",
+    "nome": "Disarmo fulmineo",
+    "abilita": "scherma",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "quando colpisci con margine 5 o più, puoi anche disarmare, senza manovra a parte."
+  },
+  {
+    "id": "presa_salda",
+    "nome": "Presa salda",
+    "abilita": "armi_pesanti",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "nessuno può disarmarti; Spingere e Sgambettare contro di te hanno -2."
+  },
+  {
+    "id": "terrore",
+    "nome": "Terrore",
+    "abilita": "armi_pesanti",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "quando abbatti un nemico, tutti i nemici di livello più basso del tuo che lo hanno visto fuggono (mai contro i pari)."
+  },
+  {
+    "id": "fendente_largo",
+    "nome": "Fendente largo",
+    "abilita": "armi_pesanti",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "quando abbatti un nemico, puoi colpire subito quello accanto, con -2."
+  },
+  {
+    "id": "inarrestabile",
+    "nome": "Inarrestabile",
+    "abilita": "armi_pesanti",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "in Colpi possenti e in Furia lo Schermo scende di 1 invece di 2."
+  },
+  {
+    "id": "occhio_lungo",
+    "nome": "Occhio lungo",
+    "abilita": "tiro",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "gittata doppia, Mirare dà +2."
+  },
+  {
+    "id": "tiro_in_movimento",
+    "nome": "Tiro in movimento",
+    "abilita": "tiro",
+    "variante": null,
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "ti muovi e tiri senza il -1 di Mobilità."
+  },
+  {
+    "id": "due_frecce",
+    "nome": "Due frecce",
+    "abilita": "tiro",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "una volta per round, due frecce con un solo attacco contro lo stesso bersaglio, la seconda a -2; costa 1 Tempra."
+  },
+  {
+    "id": "tiro_nel_varco",
+    "nome": "Tiro nel varco",
+    "abilita": "tiro",
+    "variante": null,
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "l'attacco mirato ignora scudo e copertura."
+  },
+  {
+    "id": "tasche_nascoste",
+    "nome": "Tasche nascoste",
+    "abilita": "armatura",
+    "variante": "leggera",
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "porti addosso, senza che si vedano, fino a tre oggetti piccoli (un pugnale, una fiala, una chiave); prenderne uno costa 0 punti azione, una volta a round"
+  },
+  {
+    "id": "ombra_leggera",
+    "nome": "Ombra leggera",
+    "abilita": "armatura",
+    "variante": "leggera",
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "in armatura leggera, +2 alla Furtività, e chi non ti ha visto ha -2 per notarti"
+  },
+  {
+    "id": "marcia",
+    "nome": "Marcia",
+    "abilita": "armatura",
+    "variante": "media",
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "in armatura media non perdi Tempra per le marce, e puoi dormirci senza svegliarti Sfinito"
+  },
+  {
+    "id": "in_sella",
+    "nome": "In sella",
+    "abilita": "armatura",
+    "variante": "media",
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "a cavallo combatti senza malus, e l'animale usa il tuo Schermo"
+  },
+  {
+    "id": "inamovibile",
+    "nome": "Inamovibile",
+    "abilita": "armatura",
+    "variante": "pesante",
+    "tradizione": null,
+    "grado": 3,
+    "effetto": "in armatura pesante non puoi essere spinto né atterrato, e non perdi i 2 metri di movimento delle piastre"
+  },
+  {
+    "id": "bastione",
+    "nome": "Bastione",
+    "abilita": "armatura",
+    "variante": "pesante",
+    "tradizione": null,
+    "grado": 6,
+    "effetto": "una volta a round, quando un alleato accanto a te viene colpito, puoi prendere tu il colpo, e lo riceve la tua armatura"
+  },
+  {
+    "id": "modellare",
+    "nome": "Modellare",
+    "abilita": "arcana",
+    "variante": null,
+    "tradizione": "arcana",
+    "grado": 3,
+    "effetto": "scegli la forma dell'area (cerchio, cono, linea) e lasci fuori un alleato."
+  },
+  {
+    "id": "lettura_arcana",
+    "nome": "Lettura arcana",
+    "abilita": "arcana",
+    "variante": null,
+    "tradizione": "arcana",
+    "grado": 3,
+    "effetto": "riconosci qualunque incantesimo fino al tuo livello +1; di quelli più potenti sai solo quanto sono potenti."
+  },
+  {
+    "id": "doppio_lancio",
+    "nome": "Doppio lancio",
+    "abilita": "arcana",
+    "variante": null,
+    "tradizione": "arcana",
+    "grado": 6,
+    "effetto": "una volta per scontro, lanci due incantesimi nello stesso round, pagandoli entrambi."
+  },
+  {
+    "id": "forma_perfetta",
+    "nome": "Forma perfetta",
+    "abilita": "arcana",
+    "variante": null,
+    "tradizione": "arcana",
+    "grado": 6,
+    "effetto": "una volta al giorno, un incantesimo arcano non può fallire, salvo il 6-6."
+  },
+  {
+    "id": "mano_che_guarisce",
+    "nome": "Mano che guarisce",
+    "abilita": "divina",
+    "variante": null,
+    "tradizione": "divina",
+    "grado": 3,
+    "effetto": "le cure tirano un dado in più."
+  },
+  {
+    "id": "senso_del_sacro",
+    "nome": "Senso del sacro",
+    "abilita": "divina",
+    "variante": null,
+    "tradizione": "divina",
+    "grado": 3,
+    "effetto": "percepisci non morti, demoni e luoghi consacrati o profanati entro 30 metri, anche nascosti o travestiti."
+  },
+  {
+    "id": "intercessione",
+    "nome": "Intercessione",
+    "abilita": "divina",
+    "variante": null,
+    "tradizione": "divina",
+    "grado": 6,
+    "effetto": "una volta al giorno il tuo dio paga un tuo incantesimo con la fede."
+  },
+  {
+    "id": "grazia",
+    "nome": "Grazia",
+    "abilita": "divina",
+    "variante": null,
+    "tradizione": "divina",
+    "grado": 6,
+    "effetto": "una volta al giorno, un tuo incantesimo di cura o di protezione vale per tutti gli alleati entro 10 metri."
+  },
+  {
+    "id": "voce_della_terra",
+    "nome": "Voce della terra",
+    "abilita": "primordiale",
+    "variante": null,
+    "tradizione": "primordiale",
+    "grado": 3,
+    "effetto": "parli con animali e spiriti del luogo, senza spendere riserva."
+  },
+  {
+    "id": "passo_selvatico",
+    "nome": "Passo selvatico",
+    "abilita": "primordiale",
+    "variante": null,
+    "tradizione": "primordiale",
+    "grado": 3,
+    "effetto": "il terreno naturale non ti rallenta e non lasci tracce."
+  },
+  {
+    "id": "la_terra_paga",
+    "nome": "La terra paga",
+    "abilita": "primordiale",
+    "variante": null,
+    "tradizione": "primordiale",
+    "grado": 6,
+    "effetto": "una volta al giorno, se tocchi terra viva, un tuo incantesimo della Primordiale non costa riserva."
+  },
+  {
+    "id": "radici_profonde",
+    "nome": "Radici profonde",
+    "abilita": "primordiale",
+    "variante": null,
+    "tradizione": "primordiale",
+    "grado": 6,
+    "effetto": "gli incantesimi della Primordiale che durano nel tempo durano il doppio."
+  },
+  {
+    "id": "fiutare_la_menzogna",
+    "nome": "Fiutare la menzogna",
+    "abilita": "occulta",
+    "variante": null,
+    "tradizione": "occulta",
+    "grado": 3,
+    "effetto": "+2 ai test di Intuizione, e senti sempre quando un incantesimo della Mente agisce su di te."
+  },
+  {
+    "id": "presagio",
+    "nome": "Presagio",
+    "abilita": "occulta",
+    "variante": null,
+    "tradizione": "occulta",
+    "grado": 3,
+    "effetto": "una volta al giorno fai al Master una domanda sì o no su ciò che accadrà entro un giorno."
+  },
+  {
+    "id": "visto_prima",
+    "nome": "Visto prima",
+    "abilita": "occulta",
+    "variante": null,
+    "tradizione": "occulta",
+    "grado": 6,
+    "effetto": "una volta al giorno, dopo un tuo tiro, lo annulli e lo ritiri."
+  },
+  {
+    "id": "signore_dei_morti",
+    "nome": "Signore dei morti",
+    "abilita": "occulta",
+    "variante": null,
+    "tradizione": "occulta",
+    "grado": 6,
+    "effetto": "i non morti che crei non si ribellano mai, e ne controlli il doppio."
+  }
+]

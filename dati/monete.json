@@ -1,0 +1,17 @@
+[
+  {
+    "id": "corona",
+    "nome": "corona d'oro",
+    "valore_chiodi": 100
+  },
+  {
+    "id": "scudo",
+    "nome": "scudo d'argento",
+    "valore_chiodi": 10
+  },
+  {
+    "id": "chiodo",
+    "nome": "chiodo di rame",
+    "valore_chiodi": 1
+  }
+]

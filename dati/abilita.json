@@ -1,0 +1,607 @@
+[
+  {
+    "id": "atletica",
+    "nome": "Atletica",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Scalare, nuotare, saltare, correre e inseguire",
+    "test_tipico": {
+      "elemento": "corpo",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Corpo + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "fisica",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "lotta",
+    "nome": "Lotta",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Afferrare, immobilizzare, spingere, disarmare",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Istinto + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "sopportazione",
+    "nome": "Sopportazione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Fame, freddo, fatica, veleni",
+    "test_tipico": {
+      "elemento": "corpo",
+      "modo": "resistenza"
+    },
+    "test_tipico_testo": "Corpo + Resistenza",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "fisica",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "furtivita",
+    "nome": "Furtività",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Muoversi senza farsi sentire, nascondersi, borseggiare, scassinare",
+    "test_tipico": {
+      "elemento": "corpo",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Corpo + Azione",
+    "richiede_addestramento": "in parte",
+    "richiede_testo": "Per scassinare",
+    "categoria": "fisica",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "artigianato",
+    "nome": "Artigianato",
+    "multipla": true,
+    "specializzazione": "mestiere",
+    "comprende": "Forgiare, intagliare, tessere",
+    "test_tipico": {
+      "elemento": "corpo",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Corpo + Percezione",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "mestiere",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "medicina",
+    "nome": "Medicina",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Curare ferite e malattie, conoscere erbe e veleni",
+    "test_tipico": {
+      "elemento": "corpo",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Corpo + Percezione",
+    "richiede_addestramento": "in parte",
+    "richiede_testo": "Per operare",
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "scherma",
+    "nome": "Scherma",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Spade, coltelli, lance; parata",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Istinto + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": true,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "armi_pesanti",
+    "nome": "Armi pesanti",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Asce, mazze, armi a due mani, alabarde; parata",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Istinto + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": true,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "tiro",
+    "nome": "Tiro",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Archi, balestre, armi da lancio",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Istinto + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "schivata",
+    "nome": "Schivata",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Evitare i colpi",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Istinto + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": true,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "animali",
+    "nome": "Animali",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Cavalcare, combattere in sella, calmare e addestrare bestie",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Istinto + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "fisica",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "sopravvivenza",
+    "nome": "Sopravvivenza",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Seguire tracce, cacciare, orientarsi, trovare cibo e riparo, piante e clima",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Istinto + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "allerta",
+    "nome": "Allerta",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Notare un pericolo, un'imboscata",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Istinto + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "percezione",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "investigare",
+    "nome": "Investigare",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Trovare indizi, ricostruire un fatto",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Mente + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "conoscenza_arcana",
+    "nome": "Conoscenza arcana",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Riconoscere incantesimi, sigilli, creature magiche",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Mente + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "erudizione",
+    "nome": "Erudizione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Storia, leggende, ere passate, i Dodici, i culti, i Templari",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Mente + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "lingue",
+    "nome": "Lingue",
+    "multipla": true,
+    "specializzazione": "lingua",
+    "comprende": "Parlare, leggere; la lingua antica",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Mente + Percezione",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "navigazione",
+    "nome": "Navigazione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Condurre una nave, leggere le stelle",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Mente + Azione",
+    "richiede_addestramento": "in parte",
+    "richiede_testo": "In mare aperto",
+    "categoria": "conoscenza",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "persuasione",
+    "nome": "Persuasione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Convincere, contrattare, stringere patti, muoversi a corte e tra le gilde",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Cuore + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "sociale",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "inganno",
+    "nome": "Inganno",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Mentire, travestirsi",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Mente + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "sociale",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "comando",
+    "nome": "Comando",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Guidare, ispirare, intimidire",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Cuore + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "sociale",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "intuizione",
+    "nome": "Intuizione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Capire cosa prova o nasconde qualcuno",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Cuore + Percezione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "sociale",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "esibizione",
+    "nome": "Esibizione",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Cantare, recitare, raccontare",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "azione"
+    },
+    "test_tipico_testo": "Cuore + Azione",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "sociale",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "fermezza",
+    "nome": "Fermezza",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Resistere a paura, tentazione, illusioni e manipolazioni; difendersi dalla magia (Schermo magico)",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "resistenza"
+    },
+    "test_tipico_testo": "Cuore + Resistenza",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "volonta",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "arcana",
+    "nome": "Arcana",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Lanciare incantesimi di Elementi, Illusione, Spazio, Trasmutazione",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "incantesimo"
+    },
+    "test_tipico_testo": "Mente + il Modo dell'incantesimo",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": "arcana",
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "divina",
+    "nome": "Divina",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Lanciare incantesimi di Sacro e Vita (cura)",
+    "test_tipico": {
+      "elemento": "cuore",
+      "modo": "incantesimo"
+    },
+    "test_tipico_testo": "Cuore + il Modo dell'incantesimo",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": "divina",
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "primordiale",
+    "nome": "Primordiale",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Lanciare incantesimi di Natura e Vita (crescita)",
+    "test_tipico": {
+      "elemento": "istinto",
+      "modo": "incantesimo"
+    },
+    "test_tipico_testo": "Istinto + il Modo dell'incantesimo",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": "primordiale",
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "occulta",
+    "nome": "Occulta",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Lanciare incantesimi di Mente, Divinazione, Vita oscura",
+    "test_tipico": {
+      "elemento": "mente",
+      "modo": "incantesimo"
+    },
+    "test_tipico_testo": "Mente + il Modo dell'incantesimo",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": "occulta",
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "punta_arcana",
+    "nome": "Punta arcana",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Lanciare incantesimi in gruppo, guidarli o aiutare (capitolo 42)",
+    "test_tipico": {
+      "elemento": "forma",
+      "modo": "incantesimo"
+    },
+    "test_tipico_testo": "come la propria tradizione",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "trono",
+    "nome": "Trono",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Il canto degli angeli",
+    "test_tipico": null,
+    "test_tipico_testo": "Dipende",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì, rarissimo",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "sigilli",
+    "nome": "Sigilli",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Incidere e leggere rune",
+    "test_tipico": {
+      "elemento": "forma",
+      "modo": "percezione"
+    },
+    "test_tipico_testo": "Elemento della forma + Percezione",
+    "richiede_addestramento": "sempre",
+    "richiede_testo": "Sì",
+    "categoria": "magia",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6
+  },
+  {
+    "id": "armatura",
+    "nome": "Armatura",
+    "multipla": false,
+    "specializzazione": null,
+    "comprende": "Portare l'armatura; tecniche per armatura leggera, media e pesante (cap. 31)",
+    "test_tipico": null,
+    "test_tipico_testo": "—",
+    "richiede_addestramento": "no",
+    "richiede_testo": null,
+    "categoria": "combattimento",
+    "difensiva": false,
+    "tradizione": null,
+    "min": 0,
+    "max": 6,
+    "da_decidere": [
+      "Q_ARMATURA"
+    ]
+  }
+]

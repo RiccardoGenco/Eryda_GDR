@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "tiro": {
+        "type": "integer"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "effetto": {
+        "type": "string"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "tiro",
+      "nome",
+      "effetto"
+    ],
+    "additionalProperties": false
+  }
+}

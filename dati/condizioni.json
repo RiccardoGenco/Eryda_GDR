@@ -1,0 +1,62 @@
+[
+  {
+    "id": "a_terra",
+    "nome": "A terra",
+    "effetto": "-2 allo Schermo contro chi ti è accanto; +1 contro chi tira da lontano",
+    "fine": "rialzarsi costa 1 punto"
+  },
+  {
+    "id": "afferrato",
+    "nome": "Afferrato",
+    "effetto": "non ti muovi",
+    "fine": "vincere il tiro di Afferrare, al costo di 2 punti"
+  },
+  {
+    "id": "stordito",
+    "nome": "Stordito",
+    "effetto": "hai solo 2 punti azione",
+    "fine": "alla fine del tuo round successivo"
+  },
+  {
+    "id": "accecato",
+    "nome": "Accecato",
+    "effetto": "-4 a colpire e allo Schermo; non puoi mirare né lanciare su ciò che non vedi",
+    "fine": "quando torni a vedere"
+  },
+  {
+    "id": "spaventato",
+    "nome": "Spaventato",
+    "effetto": "non puoi avvicinarti alla fonte della paura; -1 a colpirla",
+    "fine": "un tiro di Fermezza a ogni tuo turno, o quando la fonte sparisce"
+  },
+  {
+    "id": "avvelenato",
+    "nome": "Avvelenato",
+    "effetto": "perdi 1d6 punti vita all'inizio di ogni round (all'ora per i veleni lenti)",
+    "fine": "un tiro di Sopportazione, o un antidoto"
+  },
+  {
+    "id": "sanguinante",
+    "nome": "Sanguinante",
+    "effetto": "perdi 1 punto vita all'inizio di ogni round",
+    "fine": "fasciare con Medicina, al costo di 2 punti"
+  },
+  {
+    "id": "sfinito",
+    "nome": "Sfinito (Tempra a 0)",
+    "effetto": "niente pose avanzate; le fatiche costano punti vita",
+    "fine": "recuperare almeno 1 Tempra"
+  },
+  {
+    "id": "svenuto",
+    "nome": "Svenuto",
+    "effetto": "non agisci; chi ti attacca accanto ti colpisce senza tirare, con margine 0",
+    "fine": "dopo 1d6 minuti, o se qualcuno ti soccorre"
+  },
+  {
+    "id": "posseduto",
+    "nome": "Posseduto",
+    "effetto": "agisci come vuole chi ti possiede; il narratore descrive",
+    "fine": "secondo l'entità: Fermezza, esorcismo o patto"
+  }
+]

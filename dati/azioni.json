@@ -1,0 +1,56 @@
+[
+  {
+    "id": "attaccare_con_un_arma",
+    "azione": "Attaccare con un'arma",
+    "punti_azione": 2,
+    "nota": "al massimo un attacco a round, con l'arma o con la magia"
+  },
+  {
+    "id": "incantesimo_di_attacco",
+    "azione": "Incantesimo di attacco",
+    "punti_azione": 2,
+    "nota": "conta come l'attacco del round"
+  },
+  {
+    "id": "incantesimo_di_utilita",
+    "azione": "Incantesimo di utilità",
+    "punti_azione": 2,
+    "nota": null
+  },
+  {
+    "id": "incantesimo_lungo",
+    "azione": "Incantesimo lungo",
+    "punti_azione": 3,
+    "nota": null
+  },
+  {
+    "id": "manovra",
+    "azione": "Manovra (capitolo 31)",
+    "punti_azione": 2,
+    "nota": "conta come l'attacco del round"
+  },
+  {
+    "id": "mirare_aiutare_disimpegnarsi",
+    "azione": "Mirare, Aiutare, Disimpegnarsi (capitolo 31)",
+    "punti_azione": 1,
+    "nota": "non contano come attacco"
+  },
+  {
+    "id": "muoversi_fino_al_proprio_movimento",
+    "azione": "Muoversi fino al proprio movimento",
+    "punti_azione": 1,
+    "nota": null
+  },
+  {
+    "id": "cambiare_posa",
+    "azione": "Cambiare posa",
+    "punti_azione": 1,
+    "nota": null
+  },
+  {
+    "id": "estrarre_raccogliere_usare_un_oggetto",
+    "azione": "Estrarre, raccogliere, usare un oggetto",
+    "punti_azione": 1,
+    "nota": null
+  }
+]

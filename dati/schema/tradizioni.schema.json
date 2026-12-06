@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "abilita": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "scuole": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        }
+      },
+      "scuole_testo": {
+        "type": "string"
+      },
+      "forma": {
+        "enum": [
+          "corpo",
+          "istinto",
+          "cuore",
+          "mente"
+        ]
+      },
+      "forma_motivo": {
+        "type": "string"
+      },
+      "fonte": {
+        "enum": [
+          "corpo",
+          "istinto",
+          "cuore",
+          "mente"
+        ]
+      },
+      "fonte_motivo": {
+        "type": "string"
+      },
+      "modo_dominante": {
+        "enum": [
+          "azione",
+          "resistenza",
+          "percezione"
+        ]
+      },
+      "praticanti": {
+        "type": "string"
+      },
+      "segno": {
+        "type": "string"
+      },
+      "legge": {
+        "type": "string"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "abilita",
+      "scuole",
+      "scuole_testo",
+      "forma",
+      "forma_motivo",
+      "fonte",
+      "fonte_motivo",
+      "modo_dominante",
+      "praticanti",
+      "segno",
+      "legge"
+    ],
+    "additionalProperties": false
+  }
+}

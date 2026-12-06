@@ -1,0 +1,38 @@
+[
+  {
+    "id": "promessa",
+    "nome": "Promessa",
+    "impegna": "Una sola azione",
+    "esempio": "Non la toccherai"
+  },
+  {
+    "id": "giuramento",
+    "nome": "Giuramento",
+    "impegna": "Un obiettivo lungo",
+    "esempio": "Libererò mio fratello dalle prigioni di El"
+  },
+  {
+    "id": "voto",
+    "nome": "Voto",
+    "impegna": "Tutta la vita",
+    "esempio": "Non mentirò mai"
+  },
+  {
+    "id": "patto",
+    "nome": "Patto",
+    "impegna": "Una promessa a un altro essere che presta potere",
+    "esempio": "Rompendolo si tradisce anche chi ha prestato"
+  },
+  {
+    "id": "giuramento_di_gruppo",
+    "nome": "Giuramento di gruppo",
+    "impegna": "Più personaggi per lo stesso obiettivo",
+    "esempio": "Il party che in ogni era riprova"
+  },
+  {
+    "id": "promessa_a_un_morto",
+    "nome": "Promessa a un morto",
+    "impegna": "A qualcuno che non c'è più",
+    "esempio": "Non si può sciogliere chiedendo il permesso"
+  }
+]

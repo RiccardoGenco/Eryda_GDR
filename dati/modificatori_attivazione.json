@@ -1,0 +1,26 @@
+[
+  {
+    "situazione": "In combattimento, sotto minaccia",
+    "modificatore": "-1"
+  },
+  {
+    "situazione": "Ferito, nel dolore, distratto",
+    "modificatore": "-1 o -2"
+  },
+  {
+    "situazione": "Ti concentri un round in più",
+    "modificatore": "+1"
+  },
+  {
+    "situazione": "Rituale di un minuto o più",
+    "modificatore": "+2"
+  },
+  {
+    "situazione": "Conosci il nome vero del bersaglio",
+    "modificatore": "+2 (vale per tutti i test)"
+  },
+  {
+    "situazione": "Primordiale: terra selvaggia / campagna / città / terra maledetta",
+    "modificatore": "+1 / 0 / -1 / -2"
+  }
+]

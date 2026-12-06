@@ -1,0 +1,57 @@
+[
+  {
+    "tiro": 2,
+    "nome": "Il sogno aperto",
+    "effetto": "vedi il sogno da dentro: -2 a tutti i test, ma una volta a sessione il Master ti dice una cosa vera che nessuno sa"
+  },
+  {
+    "tiro": 3,
+    "nome": "Un altro dentro",
+    "effetto": "un'altra voce parla con la tua bocca; il Master la interpreta quando sei sotto pressione"
+  },
+  {
+    "tiro": 4,
+    "nome": "Ossessione",
+    "effetto": "impegni una casella di determinazione su un'idea fissa che decide il Master"
+  },
+  {
+    "tiro": 5,
+    "nome": "Paranoia",
+    "effetto": "non ti fidi di nessuno: -2 ai test con gli altri, anche con i compagni"
+  },
+  {
+    "tiro": 6,
+    "nome": "Terrore",
+    "effetto": "sei spaventato da una cosa precisa (il fuoco, il buio, l'acqua) ogni volta che la vedi"
+  },
+  {
+    "tiro": 7,
+    "nome": "Il vuoto",
+    "effetto": "non provi più niente: -2 a Persuasione e Intuizione, ma la paura non ti tocca"
+  },
+  {
+    "tiro": 8,
+    "nome": "Ira",
+    "effetto": "quando vieni ferito devi attaccare chi ti ha colpito, se puoi"
+  },
+  {
+    "tiro": 9,
+    "nome": "Il buco",
+    "effetto": "dimentichi una cosa importante, scelta dal Master"
+  },
+  {
+    "tiro": 10,
+    "nome": "Convinzione falsa",
+    "effetto": "credi una cosa falsa, e il Master te la sussurra"
+  },
+  {
+    "tiro": 11,
+    "nome": "Insonnia",
+    "effetto": "dormi male: recuperi solo metà della riserva e dei punti vita"
+  },
+  {
+    "tiro": 12,
+    "nome": "La voce del coro",
+    "effetto": "senti il canto degli angeli a ogni silenzio: -1 a tutti i test, ma sai sempre quando una magia grande si lancia vicino a te"
+  }
+]

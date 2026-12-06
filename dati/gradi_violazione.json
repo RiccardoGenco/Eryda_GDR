@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sfiorata",
+    "grado": "Sfiorata",
+    "significato": "mantenuta in ritardo, a metà, o con una scusa vera",
+    "grave_se_cifra_minore_di": 0,
+    "esempio": "un mercenario promette di arrivare all'alba e arriva a mezzogiorno, perché il ponte era crollato"
+  },
+  {
+    "id": "mancata",
+    "grado": "Mancata",
+    "significato": "non mantenuta per debolezza o negligenza, senza danno a nessuno",
+    "grave_se_cifra_minore_di": 2,
+    "esempio": "un mago promette di pagare la tassa all'entità entro la luna piena, e se ne dimentica"
+  },
+  {
+    "id": "rotta",
+    "grado": "Rotta",
+    "significato": "non mantenuta di proposito, o con un danno a chi ci contava",
+    "grave_se_cifra_minore_di": 5,
+    "esempio": "un paladino ha giurato di affrontare il nemico, ma fugge e lascia i compagni"
+  },
+  {
+    "id": "tradita",
+    "grado": "Tradita",
+    "significato": "hai fatto apposta il contrario di quello che avevi promesso",
+    "grave_se_cifra_minore_di": 8,
+    "esempio": "una guardia ha giurato di proteggere il principe, e apre le porte ai suoi assassini"
+  },
+  {
+    "id": "profanata",
+    "grado": "Profanata",
+    "significato": "hai tradito chi ti aveva dato il potere, o una promessa fatta a un morto",
+    "grave_se_cifra_minore_di": 10,
+    "esempio": "un sacerdote rinnega il suo dio; un figlio distrugge ciò che aveva promesso al padre morente di custodire"
+  }
+]

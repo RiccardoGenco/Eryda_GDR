@@ -1,0 +1,52 @@
+[
+  {
+    "id": "vita",
+    "nome": "Vita",
+    "plasma": "Corpo, sangue, ferite, crescita; nella sua parte oscura, la negromanzia"
+  },
+  {
+    "id": "natura",
+    "nome": "Natura",
+    "plasma": "Piante, animali, clima, gli spiriti dei luoghi"
+  },
+  {
+    "id": "elementi",
+    "nome": "Elementi",
+    "plasma": "Fuoco, fulmine, terra, vento, acqua"
+  },
+  {
+    "id": "mente",
+    "nome": "Mente",
+    "plasma": "Pensieri, emozioni, ricordi, la volontà degli altri"
+  },
+  {
+    "id": "illusione",
+    "nome": "Illusione",
+    "plasma": "Il sogno: illusioni, visioni, il viaggio nei sogni"
+  },
+  {
+    "id": "sacro",
+    "nome": "Sacro",
+    "plasma": "Consacrare, benedire, proteggere, scacciare demoni e non morti"
+  },
+  {
+    "id": "divinazione",
+    "nome": "Divinazione",
+    "plasma": "Il tempo e il futuro: profezie, tarocchi, presagi"
+  },
+  {
+    "id": "trono",
+    "nome": "Trono",
+    "plasma": "Il canto stesso del cosmo; leggendaria, quasi nessuno sa che esista"
+  },
+  {
+    "id": "trasmutazione",
+    "nome": "Trasmutazione",
+    "plasma": "La forma della materia e dei corpi"
+  },
+  {
+    "id": "spazio",
+    "nome": "Spazio",
+    "plasma": "Teletrasporto, porte, richiami da lontano"
+  }
+]

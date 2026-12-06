@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "dadi": {
+        "type": "integer"
+      },
+      "mani": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "abilita": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "proprieta": {
+        "type": "string"
+      },
+      "prezzo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "distanza": {
+        "type": "boolean"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "dadi",
+      "mani",
+      "abilita",
+      "proprieta",
+      "prezzo",
+      "distanza"
+    ],
+    "additionalProperties": false
+  }
+}

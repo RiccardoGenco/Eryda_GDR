@@ -1,0 +1,22 @@
+[
+  {
+    "situazione": "Un test (saltare l'abisso, convincere il re)",
+    "effetto": "+2 al test, prima di tirare"
+  },
+  {
+    "situazione": "Un colpo",
+    "effetto": "i dadi dell'arma contano di nuovo, come in Promessa di morte"
+  },
+  {
+    "situazione": "Resistere (al dolore, alla morte, a un incantesimo)",
+    "effetto": "punti vita temporanei pari al proprio Corpo, oppure +2 allo Schermo magico"
+  },
+  {
+    "situazione": "Un incantesimo sopra il proprio livello",
+    "effetto": "un gradino di R in più (capitolo 38)"
+  },
+  {
+    "situazione": "Una scena intera (difendere il ponte finché arrivano i rinforzi)",
+    "effetto": "l'effetto vale per tutta la scena, a ogni tiro legato al giuramento"
+  }
+]

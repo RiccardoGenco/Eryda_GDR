@@ -1,0 +1,45 @@
+[
+  {
+    "grado": 1,
+    "testo": "un dado in più agli incantesimi",
+    "effetti": {
+      "dadi_incantesimi": 1
+    }
+  },
+  {
+    "grado": 2,
+    "testo": "Controllo: +1 ai tiri di attivazione",
+    "effetti": {
+      "attivazione": 1
+    }
+  },
+  {
+    "grado": 3,
+    "testo": "una tecnica della tradizione, a scelta",
+    "effetti": {
+      "tecnica": 3
+    }
+  },
+  {
+    "grado": 4,
+    "testo": "un altro dado agli incantesimi",
+    "effetti": {
+      "dadi_incantesimi": 1
+    }
+  },
+  {
+    "grado": 5,
+    "testo": "Controllo +1 (totale +2) e +1 al danno",
+    "effetti": {
+      "attivazione": 1,
+      "danno": 1
+    }
+  },
+  {
+    "grado": 6,
+    "testo": "una tecnica magistrale, a scelta",
+    "effetti": {
+      "tecnica": 6
+    }
+  }
+]

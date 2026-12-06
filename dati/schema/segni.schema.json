@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "titolo": {
+        "type": "string"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "domini": {
+        "type": "string"
+      },
+      "dove_forte": {
+        "type": "string"
+      },
+      "con_impero": {
+        "type": "string"
+      },
+      "elemento": {
+        "enum": [
+          "corpo",
+          "istinto",
+          "cuore",
+          "mente",
+          null
+        ]
+      },
+      "modo": {
+        "enum": [
+          "azione",
+          "resistenza",
+          "percezione",
+          null
+        ]
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "titolo",
+      "nome",
+      "domini",
+      "dove_forte",
+      "con_impero",
+      "elemento",
+      "modo"
+    ],
+    "additionalProperties": false
+  }
+}

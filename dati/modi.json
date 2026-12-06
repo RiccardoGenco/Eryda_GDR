@@ -1,0 +1,29 @@
+[
+  {
+    "id": "azione",
+    "nome": "Azione",
+    "qualita": "cardinale",
+    "difesa": "sfuggire (fulmini, fuoco, proiettili)",
+    "min": 0,
+    "max": 4,
+    "iniziale": 0
+  },
+  {
+    "id": "resistenza",
+    "nome": "Resistenza",
+    "qualita": "fisso",
+    "difesa": "sopportare (veleni, malattie, gelo, maledizioni, negromanzia)",
+    "min": 0,
+    "max": 4,
+    "iniziale": 0
+  },
+  {
+    "id": "percezione",
+    "nome": "Percezione",
+    "qualita": "mutevole",
+    "difesa": "vedere l'inganno (illusioni, charme, sonno, dominio)",
+    "min": 0,
+    "max": 4,
+    "iniziale": 0
+  }
+]

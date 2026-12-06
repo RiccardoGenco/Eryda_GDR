@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Q_PE",
+    "titolo": "Punti esperienza",
+    "testo": "Il manuale non ha punti esperienza: il livello è il numero di arcani raccolti e ogni livello dà 10 punti (12 dal 14°). La scheda usa un saldo di punti di crescita.",
+    "capitoli": [
+      36
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_R_MAX",
+    "titolo": "Gradino R massimo per livello",
+    "testo": "\"Gli incantesimi fino al proprio livello\": non è scritto come il livello (0-21) diventa un gradino R. Hilde al livello 1 lancia R 3. I gradi ordinali (R 3 = 1°, R 30 = 9°) non bastano a coprire 21 livelli.",
+    "capitoli": [
+      36,
+      38,
+      44
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_ARMATURA",
+    "titolo": "Abilità Armatura",
+    "testo": "Hilde compra \"Armatura +1\" e il cap. 31 dà tecniche per armatura leggera, media e pesante, ma l'abilità non è nella lista del cap. 22. Una sola abilità o tre?",
+    "capitoli": [
+      22,
+      26,
+      31
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_TALENTI_ARMI",
+    "titolo": "Talenti delle abilità d'arma",
+    "testo": "Il colpo di mazza di Hilde ha \"+1 dado del talento\" con Armi pesanti +1, e il cap. 31 rimanda al cap. 22 per i talenti, che però non li descrive. Cosa danno i gradi +1, +2, +4, +5 delle abilità non magiche?",
+    "capitoli": [
+      22,
+      26,
+      31
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_TETTI_BASE",
+    "titolo": "Tetti di Modi ed Elementi prima dei livelli 7 e 14",
+    "testo": "\"Modo 4 dal livello 7; Elemento 7 dal livello 14\": se ne deduce Modo massimo 3 ed Elemento massimo 6 prima. Va confermato.",
+    "capitoli": [
+      21,
+      36
+    ],
+    "stato": "dedotta"
+  },
+  {
+    "id": "Q_NOME_DETERMINAZIONE",
+    "titolo": "Determinazione o Giuramento",
+    "testo": "\"Determinazione (nome provvisorio: Giuramento)\": quale nome usa la scheda?",
+    "capitoli": [
+      24,
+      29
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_DODICI",
+    "titolo": "I Dodici sulla griglia Elemento × Modo",
+    "testo": "Ogni incrocio Elemento × Modo corrisponde a uno dei Dodici, ma la corrispondenza non è scritta.",
+    "capitoli": [
+      9,
+      21
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_POSA_15",
+    "titolo": "Seconda posa del popolo al livello 15",
+    "testo": "Al livello 15 si sceglie \"una seconda posa avanzata o mortale\": va scelta tra le tre del proprio popolo dello stesso livello? Non è scritto.",
+    "capitoli": [
+      19
+    ],
+    "stato": "aperta"
+  },
+  {
+    "id": "Q_INCANTESIMI_GRATIS",
+    "titolo": "Incantesimi gratuiti a ogni gradino",
+    "testo": "\"2 incantesimi per ogni gradino di R che puoi lanciare sono gratis\": dipende da Q_R_MAX; i gradini già raggiunti danno i 2 gratis una volta sola.",
+    "capitoli": [
+      18,
+      36
+    ],
+    "stato": "dedotta"
+  },
+  {
+    "id": "Q_LINGUE",
+    "titolo": "Lingue dei popoli",
+    "testo": "Il manuale dice \"Da scrivere: le lingue di ogni popolo\".",
+    "capitoli": [
+      13
+    ],
+    "stato": "aperta"
+  }
+]

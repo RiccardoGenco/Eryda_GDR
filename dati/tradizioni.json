@@ -1,0 +1,77 @@
+[
+  {
+    "id": "arcana",
+    "nome": "Arcana",
+    "abilita": "arcana",
+    "scuole": [
+      "elementi",
+      "illusione",
+      "spazio",
+      "trasmutazione"
+    ],
+    "scuole_testo": "Elementi, Illusione, Spazio, Trasmutazione",
+    "forma": "mente",
+    "forma_motivo": "la forma si studia",
+    "fonte": "cuore",
+    "fonte_motivo": "serve volontà per reggerla",
+    "modo_dominante": "azione",
+    "praticanti": "il mago di studio",
+    "segno": "La forma si vede: linee e geometrie di luce attorno alle mani. Negli Elementi bruciano come braci; nell'Illusione si vedono solo con la coda dell'occhio; nello Spazio piegano la luce come l'acqua; nella Trasmutazione si incidono nella materia e restano un giorno come venature.",
+    "legge": "Niente nasce dal nulla. Il fuoco prende il calore dall'aria, che si copre di brina; la pietra viene da sotto i piedi; chi sparisce lascia un vuoto e un tuono; le illusioni sono fatte dei sogni del mago, che la notte dopo non sogna."
+  },
+  {
+    "id": "divina",
+    "nome": "Divina",
+    "abilita": "divina",
+    "scuole": [
+      "sacro",
+      "vita"
+    ],
+    "scuole_testo": "Sacro, Vita (cura)",
+    "forma": "cuore",
+    "forma_motivo": "la fede",
+    "fonte": "corpo",
+    "fonte_motivo": "il male si sposta sul proprio corpo",
+    "modo_dominante": "resistenza",
+    "praticanti": "il sacerdote, il paladino",
+    "segno": "Odore di cera calda, un'eco lontana del coro, una luce bianca che non fa ombra. I non morti la sentono a cento passi.",
+    "legge": "Sposta, non crea. Il sacerdote non cancella il male: lo prende su di sé, attenuato, o con un rituale lo passa in un recipiente (un oggetto consacrato, un animale, l'acqua che scorre), dove resta."
+  },
+  {
+    "id": "primordiale",
+    "nome": "Primordiale",
+    "abilita": "primordiale",
+    "scuole": [
+      "natura",
+      "vita"
+    ],
+    "scuole_testo": "Natura, Vita (crescita)",
+    "forma": "istinto",
+    "forma_motivo": "la natura si sente",
+    "fonte": "corpo",
+    "fonte_motivo": "la terra è il corpo",
+    "modo_dominante": "percezione",
+    "praticanti": "il druido, lo sciamano",
+    "segno": "Il mondo risponde: l'erba si piega verso il druido e gli animali tacciono. E il druido cambia: gli restano addosso foglie, odore di terra o di pioggia, per un'ora, un giorno o una settimana secondo l'incantesimo.",
+    "legge": "La natura risponde, non obbedisce, meglio dove è viva (capitolo 38). E tutto torna: quello che il druido prende, la natura lo rimette in equilibrio, il più delle volte con uno scambio, a volte con un dono."
+  },
+  {
+    "id": "occulta",
+    "nome": "Occulta",
+    "abilita": "occulta",
+    "scuole": [
+      "mente",
+      "divinazione",
+      "vita"
+    ],
+    "scuole_testo": "Mente, Divinazione, Vita oscura",
+    "forma": "mente",
+    "forma_motivo": "i segreti",
+    "fonte": "istinto",
+    "fonte_motivo": "la fame di prendere",
+    "modo_dominante": "percezione",
+    "praticanti": "lo stregone, il veggente",
+    "segno": "Qualcosa ascolta: i presenti si sentono osservati per un istante. Nella Mente un ronzio d'insetti e le falene; nella Divinazione le ombre che si allungano; nella Vita oscura il sangue di chi lancia che si fa nero, e le mosche.",
+    "legge": "L'Occulta prende: la vita da un vivo, un ricordo da una mente, un segreto da chi lo custodisce. E quello che l'occultista scopre, lo scopre anche ciò che ascolta."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^Q_"
+      },
+      "titolo": {
+        "type": "string"
+      },
+      "testo": {
+        "type": "string"
+      },
+      "capitoli": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "stato": {
+        "enum": [
+          "aperta",
+          "dedotta",
+          "decisa"
+        ]
+      },
+      "decisione": {
+        "type": "string"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "titolo",
+      "testo",
+      "capitoli",
+      "stato"
+    ],
+    "additionalProperties": false
+  }
+}

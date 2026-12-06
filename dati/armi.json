@@ -1,0 +1,162 @@
+[
+  {
+    "id": "pugni",
+    "nome": "Pugni",
+    "dadi": 1,
+    "mani": null,
+    "abilita": "lotta",
+    "proprieta": "si usano anche quando sei afferrato",
+    "prezzo": null,
+    "distanza": false
+  },
+  {
+    "id": "pugnale",
+    "nome": "Pugnale",
+    "dadi": 1,
+    "mani": "1",
+    "abilita": "scherma",
+    "proprieta": "si nasconde; si lancia a 10 metri",
+    "prezzo": "3 scudi",
+    "distanza": true
+  },
+  {
+    "id": "spada_corta",
+    "nome": "Spada corta",
+    "dadi": 1,
+    "mani": "1",
+    "abilita": "scherma",
+    "proprieta": "+1 all'iniziativa",
+    "prezzo": "6 scudi",
+    "distanza": false
+  },
+  {
+    "id": "spada",
+    "nome": "Spada",
+    "dadi": 2,
+    "mani": "1",
+    "abilita": "scherma",
+    "proprieta": "a due mani, +1 allo Schermo",
+    "prezzo": "1 corona",
+    "distanza": false
+  },
+  {
+    "id": "sciabola",
+    "nome": "Sciabola",
+    "dadi": 2,
+    "mani": "1",
+    "abilita": "scherma",
+    "proprieta": "in posa Mobilità niente -1 a colpire",
+    "prezzo": "1 corona",
+    "distanza": false
+  },
+  {
+    "id": "lancia",
+    "nome": "Lancia",
+    "dadi": 2,
+    "mani": "1 o 2",
+    "abilita": "scherma",
+    "proprieta": "colpisce a 2 metri; -1 contro chi ti è accanto",
+    "prezzo": "5 scudi",
+    "distanza": false
+  },
+  {
+    "id": "mazza",
+    "nome": "Mazza",
+    "dadi": 2,
+    "mani": "1",
+    "abilita": "armi_pesanti",
+    "proprieta": "contro un'armatura le toglie 1 punto in più",
+    "prezzo": "6 scudi",
+    "distanza": false
+  },
+  {
+    "id": "ascia",
+    "nome": "Ascia",
+    "dadi": 2,
+    "mani": "1",
+    "abilita": "armi_pesanti",
+    "proprieta": "si lancia a 10 metri",
+    "prezzo": "6 scudi",
+    "distanza": true
+  },
+  {
+    "id": "ascia_a_due_mani",
+    "nome": "Ascia a due mani",
+    "dadi": 3,
+    "mani": "2",
+    "abilita": "armi_pesanti",
+    "proprieta": "-1 all'iniziativa",
+    "prezzo": "2 corone",
+    "distanza": false
+  },
+  {
+    "id": "spadone",
+    "nome": "Spadone",
+    "dadi": 3,
+    "mani": "2",
+    "abilita": "armi_pesanti",
+    "proprieta": "-1 all'iniziativa",
+    "prezzo": "3 corone",
+    "distanza": false
+  },
+  {
+    "id": "alabarda",
+    "nome": "Alabarda",
+    "dadi": 3,
+    "mani": "2",
+    "abilita": "armi_pesanti",
+    "proprieta": "colpisce a 2 metri; -1 contro chi ti è accanto; -1 all'iniziativa",
+    "prezzo": "2 corone",
+    "distanza": false
+  },
+  {
+    "id": "fionda",
+    "nome": "Fionda",
+    "dadi": 1,
+    "mani": "1",
+    "abilita": "tiro",
+    "proprieta": "30 metri; i sassi si trovano ovunque",
+    "prezzo": "2 chiodi",
+    "distanza": true
+  },
+  {
+    "id": "coltelli_da_lancio",
+    "nome": "Coltelli da lancio",
+    "dadi": 1,
+    "mani": "1",
+    "abilita": "tiro",
+    "proprieta": "10 metri; due lanci contano come un solo attacco",
+    "prezzo": "4 scudi",
+    "distanza": true
+  },
+  {
+    "id": "arco_corto",
+    "nome": "Arco corto",
+    "dadi": 2,
+    "mani": "2",
+    "abilita": "tiro",
+    "proprieta": "30 metri",
+    "prezzo": "3 scudi",
+    "distanza": true
+  },
+  {
+    "id": "arco_lungo",
+    "nome": "Arco lungo",
+    "dadi": 2,
+    "mani": "2",
+    "abilita": "tiro",
+    "proprieta": "60 metri; serve Corpo 5",
+    "prezzo": "1 corona",
+    "distanza": true
+  },
+  {
+    "id": "balestra",
+    "nome": "Balestra",
+    "dadi": 3,
+    "mani": "2",
+    "abilita": "tiro",
+    "proprieta": "30 metri; ricaricare costa 2 punti azione",
+    "prezzo": "3 corone",
+    "distanza": true
+  }
+]

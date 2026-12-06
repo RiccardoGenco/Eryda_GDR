@@ -1,0 +1,158 @@
+[
+  {
+    "id": "il_primo_passo",
+    "titolo": "Il Primo Passo",
+    "nome": "Aketh",
+    "domini": "Fuoco, Coraggio",
+    "dove_forte": "Zal Khar: giovani guerrieri, mercenari, avventurieri",
+    "con_impero": "Sorvegliato: ispira le rivolte",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "la_radice",
+    "titolo": "La Radice",
+    "nome": "Thorun",
+    "domini": "Terra, Abbondanza",
+    "dove_forte": "Le campagne di Elyria: contadini, proprietari",
+    "con_impero": "Tollerato: predica l'obbedienza paziente",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "il_giullare",
+    "titolo": "Il Giullare",
+    "nome": "Ysmer",
+    "domini": "Parola, Inganno",
+    "dove_forte": "Lymara: mercanti, gilde, bardi, spie",
+    "con_impero": "Usato dalle spie del re, temuto dai suoi funzionari",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "la_signora_della_casa",
+    "titolo": "La Signora della Casa",
+    "nome": "Meiala",
+    "domini": "Famiglia, Memoria",
+    "dove_forte": "Ovunque nelle case; forte in Mavari e Hrimvald",
+    "con_impero": "Ignorata: il culto più umile",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "il_sovrano_ardente",
+    "titolo": "Il Sovrano Ardente",
+    "nome": "El Dhar",
+    "domini": "Luce, Gloria",
+    "dove_forte": "Shiran, la vecchia nobiltà",
+    "con_impero": "Proibito: la gloria spetta solo al re",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "la_musa",
+    "titolo": "La Musa",
+    "nome": "Sennae",
+    "domini": "Bellezza, Arte",
+    "dove_forte": "(da rivedere)",
+    "con_impero": "(da rivedere)",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "la_bilancia_dei_patti",
+    "titolo": "La Bilancia dei Patti",
+    "nome": "Dartha",
+    "domini": "Giuramento, Giustizia",
+    "dove_forte": "Dro'mar, i giudici di Lymara",
+    "con_impero": "Ambigua: il re pretende per sé ogni giuramento",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "il_custode_dei_segreti",
+    "titolo": "Il Custode dei Segreti",
+    "nome": "Niktha",
+    "domini": "Sangue, Ombra",
+    "dove_forte": "Le faide di Hrimvald, i margini di Mor Thal, le gilde di ladri",
+    "con_impero": "Clandestino",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "l_arciere",
+    "titolo": "L'Arciere",
+    "nome": "Tavar",
+    "domini": "Caccia, Viaggio",
+    "dove_forte": "Zal Khar, i marinai di Skerra, i pellegrini",
+    "con_impero": "Tollerato fuori dalle città",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "il_custode_delle_cime",
+    "titolo": "Il Custode delle Cime",
+    "nome": "Ikthar",
+    "domini": "Tempo, Pietra",
+    "dove_forte": "Hrimvald (il Tumulo di Ikthar), soldati, vecchi",
+    "con_impero": "Rispettato dall'esercito",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "l_eremita",
+    "titolo": "L'Eremita",
+    "nome": "Lymiar",
+    "domini": "Conoscenza, Cambiamento",
+    "dove_forte": "Lymara, studiosi e maghi liberi",
+    "con_impero": "Nemico: il dio della rivolta",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  },
+  {
+    "id": "la_madre_misericordiosa",
+    "titolo": "La Madre Misericordiosa",
+    "nome": "Ilya",
+    "domini": "Lucidità mentale, Pietà",
+    "dove_forte": "Aelmyr, i poveri e i malati di El",
+    "con_impero": "Disprezzata: la fede degli sconfitti",
+    "elemento": null,
+    "modo": null,
+    "da_decidere": [
+      "Q_DODICI"
+    ]
+  }
+]

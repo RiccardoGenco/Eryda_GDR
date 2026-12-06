@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "nome": {
+        "type": "string"
+      },
+      "soglia": {
+        "type": "integer"
+      },
+      "massimo": {
+        "type": "integer"
+      },
+      "punti_armatura": {
+        "type": "integer"
+      },
+      "limite": {
+        "type": "string"
+      },
+      "furtivita": {
+        "type": "integer"
+      },
+      "movimento": {
+        "type": "integer"
+      },
+      "prezzo": {
+        "type": "string"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "nome",
+      "soglia",
+      "massimo",
+      "punti_armatura",
+      "limite",
+      "furtivita",
+      "movimento",
+      "prezzo"
+    ],
+    "additionalProperties": false
+  }
+}

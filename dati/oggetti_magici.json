@@ -1,0 +1,20 @@
+[
+  {
+    "id": "catalizzatore",
+    "tipo": "Catalizzatore",
+    "cosa": "il martello del fabbro, il simbolo del paladino, il bastone del druido",
+    "al_tavolo": "+1 all'attivazione di una sola tradizione, se è adatto a chi lo usa"
+  },
+  {
+    "id": "oggetto_sigillato",
+    "tipo": "Oggetto sigillato",
+    "cosa": "un incantesimo inciso con i sigilli (capitolo 43) su una spada, un anello, una porta",
+    "al_tavolo": "fa l'effetto del suo incantesimo; dura e decade come un sigillo di dimensione \"un oggetto\""
+  },
+  {
+    "id": "reliquia",
+    "tipo": "Reliquia",
+    "cosa": "un oggetto unico di un'era passata, di un dio o di un eroe",
+    "al_tavolo": "un potere unico scritto dal Master, e spesso un patto o un prezzo per usarlo"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "paga_di_un_bracciante_al_giorno",
+    "nome": "Paga di un bracciante, al giorno",
+    "prezzo": "1 scudo"
+  },
+  {
+    "id": "un_pasto",
+    "nome": "Un pasto",
+    "prezzo": "2 chiodi"
+  },
+  {
+    "id": "una_notte_in_locanda",
+    "nome": "Una notte in locanda",
+    "prezzo": "5 chiodi"
+  },
+  {
+    "id": "un_cavallo",
+    "nome": "Un cavallo",
+    "prezzo": "5 corone"
+  },
+  {
+    "id": "un_incantesimo_pagato_a_un_mago",
+    "nome": "Un incantesimo pagato a un mago",
+    "prezzo": "da 1 corona in su"
+  }
+]

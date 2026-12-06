@@ -1,0 +1,23 @@
+name: Valida archivio
+
+on:
+  push:
+    paths: ["dati/**", "strumenti/**"]
+  pull_request:
+    paths: ["dati/**", "strumenti/**"]
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema openpyxl
+      - run: python strumenti/schemi.py valida
+      - run: python strumenti/esporta.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archivio-sqlite-excel
+          path: export/

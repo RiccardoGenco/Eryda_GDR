@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "grado": {
+        "type": "string"
+      },
+      "significato": {
+        "type": "string"
+      },
+      "grave_se_cifra_minore_di": {
+        "type": "integer"
+      },
+      "esempio": {
+        "type": "string"
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "grado",
+      "significato",
+      "grave_se_cifra_minore_di",
+      "esempio"
+    ],
+    "additionalProperties": false
+  }
+}

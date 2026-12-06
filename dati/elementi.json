@@ -1,0 +1,34 @@
+[
+  {
+    "id": "corpo",
+    "nome": "Corpo",
+    "simbolo": "terra",
+    "min": 3,
+    "max": 7,
+    "iniziale": 3
+  },
+  {
+    "id": "istinto",
+    "nome": "Istinto",
+    "simbolo": "fuoco",
+    "min": 3,
+    "max": 7,
+    "iniziale": 3
+  },
+  {
+    "id": "cuore",
+    "nome": "Cuore",
+    "simbolo": "acqua",
+    "min": 3,
+    "max": 7,
+    "iniziale": 3
+  },
+  {
+    "id": "mente",
+    "nome": "Mente",
+    "simbolo": "aria",
+    "min": 3,
+    "max": 7,
+    "iniziale": 3
+  }
+]

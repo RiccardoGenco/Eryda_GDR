@@ -1,0 +1,922 @@
+[
+  {
+    "id": "neutra",
+    "nome": "Neutra",
+    "livello": "base",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "nessuno",
+    "prezzo": "nessuno",
+    "sblocco_livello": null
+  },
+  {
+    "id": "guardia",
+    "nome": "Guardia",
+    "livello": "base",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "il primo attacco contro di te nel round diventa un tiro contrastato",
+    "prezzo": "-2 allo Schermo contro gli attacchi successivi",
+    "sblocco_livello": null
+  },
+  {
+    "id": "colpi_possenti",
+    "nome": "Colpi possenti",
+    "livello": "base",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "+1 dado di danno",
+    "prezzo": "-2 allo Schermo",
+    "sblocco_livello": null
+  },
+  {
+    "id": "difesa_totale",
+    "nome": "Difesa totale",
+    "livello": "base",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "tutti gli attacchi contro di te diventano contrastati",
+    "prezzo": "non puoi attaccare",
+    "sblocco_livello": null
+  },
+  {
+    "id": "mobilita",
+    "nome": "Mobilità",
+    "livello": "base",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "movimento doppio per 1 punto, +1 allo Schermo contro gli attacchi a distanza",
+    "prezzo": "-1 a colpire",
+    "sblocco_livello": null
+  },
+  {
+    "id": "assalto",
+    "nome": "Assalto",
+    "livello": "avanzata",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Tutti gli attacchi, anche il primo, costano 1 punto azione; ogni attacco dopo il primo ha un malus cumulato di -2 (-2, -4, -6).",
+    "prezzo": "1 Tempra a ogni round in cui tieni la posa",
+    "sblocco_livello": null
+  },
+  {
+    "id": "ritorsione",
+    "nome": "Ritorsione",
+    "livello": "avanzata",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Quando un nemico ti manca in mischia, se ti restano 2 punti azione lo contrattacchi subito, anche fuori dal tuo turno. Il contrattacco non conta come attacco del round.",
+    "prezzo": "1 Tempra a ogni round in cui tieni la posa",
+    "sblocco_livello": null
+  },
+  {
+    "id": "muro",
+    "nome": "Muro",
+    "livello": "avanzata",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Con lo scudo: gli alleati vicini godono del malus del tuo scudo; chi vuole passarti accanto deve fermarsi se non supera un test (Corpo + Azione + Atletica) contro il tuo Schermo.",
+    "prezzo": "1 Tempra a ogni round in cui tieni la posa",
+    "sblocco_livello": null
+  },
+  {
+    "id": "danza",
+    "nome": "Danza",
+    "livello": "avanzata",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Se in questo round ti sei mosso almeno una volta, hai +1 allo Schermo (non si cumula) fino al tuo turno successivo; passi tra i nemici senza fermarti.",
+    "prezzo": "1 Tempra a ogni round in cui tieni la posa",
+    "sblocco_livello": null
+  },
+  {
+    "id": "affondo",
+    "nome": "Affondo",
+    "livello": "avanzata",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Ti muovi fino al doppio del tuo movimento e attacchi, tutto per 3 punti, con +1 dado.",
+    "prezzo": "1 Tempra a ogni round in cui tieni la posa",
+    "sblocco_livello": null
+  },
+  {
+    "id": "furia",
+    "nome": "Furia",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "+2 dadi di danno, il dolore non ti dà malus; -2 allo Schermo.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "punto_vitale",
+    "nome": "Punto vitale",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "L'attacco ignora la soglia dell'armatura.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "difensore",
+    "nome": "Difensore",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Prendi tu il colpo diretto a un alleato accanto a te.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "sangue_freddo",
+    "nome": "Sangue freddo",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Fino al tuo turno successivo, ferite e condizioni non ti danno malus.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "muro_di_carne",
+    "nome": "Muro di carne",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Come Muro, e chi prova a superarti e fallisce cade a terra.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "ritorsione_di_sangue",
+    "nome": "Ritorsione di sangue",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Come Ritorsione, ma puoi contrattaccare anche senza punti azione rimasti, una volta a round.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "danza_della_morte",
+    "nome": "Danza della morte",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Come Danza, ma +2 allo Schermo invece di +1, e passi tra i nemici senza subire Ritorsione.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "guardia_di_ferro",
+    "nome": "Guardia di ferro",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Come Guardia, ma i primi due attacchi del round contro di te diventano tiri contrastati.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "lama_nel_varco",
+    "nome": "Lama nel varco",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Quando un nemico entro 2 metri si allontana da te o lancia un incantesimo, puoi attaccarlo subito, una volta a round; non conta come attacco del round.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "furia_di_lame",
+    "nome": "Furia di lame",
+    "livello": "mortale",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Come Assalto, con +1 a colpire e +1 al danno su ogni attacco. Contro un pari vale circa il 35–45% in più di Assalto; contro le armature pesanti Furia resta più utile, perché i colpi grossi superano la soglia.",
+    "prezzo": "1 punto vita",
+    "sblocco_livello": null
+  },
+  {
+    "id": "determinazione_d_acciaio",
+    "nome": "Determinazione d'acciaio",
+    "livello": "occulta",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Finché tieni la posa, non scendi sotto 1 punto vita e nessuno ti fa arretrare.",
+    "prezzo": "caselle di determinazione",
+    "sblocco_livello": null
+  },
+  {
+    "id": "promessa_di_morte",
+    "nome": "Promessa di morte",
+    "livello": "occulta",
+    "popolo": null,
+    "ruolo": null,
+    "effetto": "Un solo attacco: ogni casella impegnata aggiunge di nuovo tutti i dadi dell'attacco (3 dadi di spada: 6 con 1 casella, 9 con 2, 12 con 3).",
+    "prezzo": "caselle di determinazione",
+    "sblocco_livello": null
+  },
+  {
+    "id": "testa_bassa",
+    "nome": "Testa bassa",
+    "livello": "base",
+    "popolo": "umani",
+    "ruolo": "lama",
+    "effetto": "il dolore e la paura non ti danno malus; -1 a colpire",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "spalla_a_spalla",
+    "nome": "Spalla a spalla",
+    "livello": "base",
+    "popolo": "umani",
+    "ruolo": "scudo",
+    "effetto": "+1 allo Schermo per ogni alleato accanto, al massimo +2; -1 dado di danno",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "in_mezzo_alla_folla",
+    "nome": "In mezzo alla folla",
+    "livello": "base",
+    "popolo": "umani",
+    "ruolo": "passo",
+    "effetto": "se hai almeno due creature accanto, gli attacchi a distanza contro di te hanno -2; -1 a colpire",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "mira_paziente",
+    "nome": "Mira paziente",
+    "livello": "base",
+    "popolo": "eldhari",
+    "ruolo": "lama",
+    "effetto": "Mirare non ti costa punti azione, una volta a round; -1 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "come_foglia",
+    "nome": "Come foglia",
+    "livello": "base",
+    "popolo": "eldhari",
+    "ruolo": "scudo",
+    "effetto": "il primo attacco a distanza del round contro di te ha -2; -1 allo Schermo in mischia",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "passo_del_vento",
+    "nome": "Passo del vento",
+    "livello": "base",
+    "popolo": "eldhari",
+    "ruolo": "passo",
+    "effetto": "+4 metri di movimento, il terreno difficile non ti rallenta; -1 dado di danno",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "colpo_che_spazza",
+    "nome": "Colpo che spazza",
+    "livello": "base",
+    "popolo": "aretai",
+    "ruolo": "lama",
+    "effetto": "un attacco colpisce due nemici a non più di 2 metri l'uno dall'altro, con un dado in meno ciascuno; -2 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "il_muro_vivo",
+    "nome": "Il muro vivo",
+    "livello": "base",
+    "popolo": "aretai",
+    "ruolo": "scudo",
+    "effetto": "chi ti passa accanto deve fermarsi; non puoi muoverti",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "passo_pesante",
+    "nome": "Passo pesante",
+    "livello": "base",
+    "popolo": "aretai",
+    "ruolo": "passo",
+    "effetto": "muovendoti sfondi porte leggere, staccionate, tavoli senza fermarti; -2 metri di movimento",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "occhi_della_bestia",
+    "nome": "Occhi della bestia",
+    "livello": "base",
+    "popolo": "mavarani",
+    "ruolo": "lama",
+    "effetto": "+1 a colpire un nemico sotto metà dei suoi punti vita; -1 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "radicato",
+    "nome": "Radicato",
+    "livello": "base",
+    "popolo": "mavarani",
+    "ruolo": "scudo",
+    "effetto": "non puoi essere spinto, sgambettato o afferrato; movimento dimezzato",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "tra_le_radici",
+    "nome": "Tra le radici",
+    "livello": "base",
+    "popolo": "mavarani",
+    "ruolo": "passo",
+    "effetto": "in terreno naturale, se resti fermo o ti muovi di metà movimento, chi non ti ha già visto non ti nota; movimento dimezzato",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "ritmo_della_marea",
+    "nome": "Ritmo della marea",
+    "livello": "base",
+    "popolo": "nerei",
+    "ruolo": "lama",
+    "effetto": "un round +1 dado ai tuoi attacchi, il round dopo -1 dado, e così via",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "pelle_scivolosa",
+    "nome": "Pelle scivolosa",
+    "livello": "base",
+    "popolo": "nerei",
+    "ruolo": "scudo",
+    "effetto": "per afferrarti bisogna vincere con margine 3 o più; -1 dado di danno",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "la_corrente",
+    "nome": "La corrente",
+    "livello": "base",
+    "popolo": "nerei",
+    "ruolo": "passo",
+    "effetto": "una volta a round ti disimpegni senza spendere punti azione; non puoi usare Assalto",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "valanga",
+    "nome": "Valanga",
+    "livello": "base",
+    "popolo": "hrimir",
+    "ruolo": "lama",
+    "effetto": "se ti muovi in linea retta di almeno 4 metri verso il bersaglio prima di attaccare, +1 dado; fino al tuo turno successivo -2 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "scudo_degli_avi",
+    "nome": "Scudo degli avi",
+    "livello": "base",
+    "popolo": "hrimir",
+    "ruolo": "scudo",
+    "effetto": "un alleato accanto ha +1 allo Schermo; tu -1",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "passo_di_montagna",
+    "nome": "Passo di montagna",
+    "livello": "base",
+    "popolo": "hrimir",
+    "ruolo": "passo",
+    "effetto": "arrampicarti e muoverti su pendii e rocce non ti costa movimento in più; -1 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "agguato",
+    "nome": "Agguato",
+    "livello": "base",
+    "popolo": "saahri",
+    "ruolo": "lama",
+    "effetto": "+1 dado contro un nemico che non ti ha visto o che hai superato all'iniziativa; -1 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "riflessi_del_gatto",
+    "nome": "Riflessi del gatto",
+    "livello": "base",
+    "popolo": "saahri",
+    "ruolo": "scudo",
+    "effetto": "dimezzi il danno della prima caduta o del primo attacco ad area del round; -1 dado di danno",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "colpisci_e_sparisci",
+    "nome": "Colpisci e sparisci",
+    "livello": "base",
+    "popolo": "saahri",
+    "ruolo": "passo",
+    "effetto": "dopo un attacco ti sposti di 2 metri senza spendere punti azione, e se arrivi dietro una copertura sei nascosto; -1 allo Schermo",
+    "prezzo": "gratis",
+    "sblocco_livello": 0
+  },
+  {
+    "id": "non_da_solo",
+    "nome": "Non da solo",
+    "livello": "avanzata",
+    "popolo": "umani",
+    "ruolo": "lama",
+    "effetto": "se un alleato ha attaccato il tuo stesso nemico in questo round, i tuoi attacchi contro di lui hanno +1 dado",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "muro_di_uomini",
+    "nome": "Muro di uomini",
+    "livello": "avanzata",
+    "popolo": "umani",
+    "ruolo": "scudo",
+    "effetto": "tu e gli alleati accanto a te avete +1 allo Schermo",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "si_apre_un_varco",
+    "nome": "Si apre un varco",
+    "livello": "avanzata",
+    "popolo": "umani",
+    "ruolo": "passo",
+    "effetto": "una volta a round un alleato accanto si sposta di 2 metri attraverso la mischia, senza che Ritorsione o Muro lo colpiscano",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "il_colpo_atteso",
+    "nome": "Il colpo atteso",
+    "livello": "avanzata",
+    "popolo": "eldhari",
+    "ruolo": "lama",
+    "effetto": "se in un round non attacchi, il tuo primo attacco del round dopo ignora lo Schermo",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "danza_delle_foglie",
+    "nome": "Danza delle foglie",
+    "livello": "avanzata",
+    "popolo": "eldhari",
+    "ruolo": "scudo",
+    "effetto": "-2 a chi ti attacca a distanza, -1 a chi ti attacca in mischia",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "vento_tra_i_rami",
+    "nome": "Vento tra i rami",
+    "livello": "avanzata",
+    "popolo": "eldhari",
+    "ruolo": "passo",
+    "effetto": "dopo un'azione puoi muoverti ancora di metà movimento, gratis",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "la_tempesta",
+    "nome": "La tempesta",
+    "livello": "avanzata",
+    "popolo": "aretai",
+    "ruolo": "lama",
+    "effetto": "come Colpo che spazza, ma su tutti i nemici accanto a te, con un dado in meno ciascuno",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "il_bastione",
+    "nome": "Il bastione",
+    "livello": "avanzata",
+    "popolo": "aretai",
+    "ruolo": "scudo",
+    "effetto": "chi attacca un alleato accanto a te ha -2",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "carica_che_travolge",
+    "nome": "Carica che travolge",
+    "livello": "avanzata",
+    "popolo": "aretai",
+    "ruolo": "passo",
+    "effetto": "come Passo pesante, e chi ti sbarra la strada cade a terra se non vince Corpo + Resistenza + Atletica contro il tuo Corpo + Azione + Atletica",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "fiutare_il_sangue",
+    "nome": "Fiutare il sangue",
+    "livello": "avanzata",
+    "popolo": "mavarani",
+    "ruolo": "lama",
+    "effetto": "+1 dado contro i nemici sotto metà dei loro punti vita",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "le_radici_tengono",
+    "nome": "Le radici tengono",
+    "livello": "avanzata",
+    "popolo": "mavarani",
+    "ruolo": "scudo",
+    "effetto": "come Radicato, e chi ti attacca in mischia e manca resta Afferrato da te",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "lo_spirito_del_luogo",
+    "nome": "Lo spirito del luogo",
+    "livello": "avanzata",
+    "popolo": "mavarani",
+    "ruolo": "passo",
+    "effetto": "come Tra le radici, ma anche muovendoti a pieno movimento; quando vieni scoperto ti sposti di 2 metri gratis",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "risacca",
+    "nome": "Risacca",
+    "livello": "avanzata",
+    "popolo": "nerei",
+    "ruolo": "lama",
+    "effetto": "quando un nemico ti manca, il tuo prossimo attacco contro di lui ha +1 dado",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "il_vortice",
+    "nome": "Il vortice",
+    "livello": "avanzata",
+    "popolo": "nerei",
+    "ruolo": "scudo",
+    "effetto": "chi entra in mischia con te viene spinto via di 1 metro, senza danno",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "ritorno_dell_onda",
+    "nome": "Ritorno dell'onda",
+    "livello": "avanzata",
+    "popolo": "nerei",
+    "ruolo": "passo",
+    "effetto": "quando un nemico ti manca in mischia, ti ritiri di 4 metri gratis",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "la_frana",
+    "nome": "La frana",
+    "livello": "avanzata",
+    "popolo": "hrimir",
+    "ruolo": "lama",
+    "effetto": "come Valanga, e se il colpo fa almeno 5 danni il nemico cade a terra",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "la_montagna_non_cede",
+    "nome": "La montagna non cede",
+    "livello": "avanzata",
+    "popolo": "hrimir",
+    "ruolo": "scudo",
+    "effetto": "gli alleati accanto a te hanno +1 allo Schermo, e tu non puoi essere spinto né atterrato",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "il_sentiero_delle_capre",
+    "nome": "Il sentiero delle capre",
+    "livello": "avanzata",
+    "popolo": "hrimir",
+    "ruolo": "passo",
+    "effetto": "salti e ti arrampichi alla velocità del tuo movimento, e da un'altura hai +1 a colpire chi sta sotto",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "il_morso_alle_spalle",
+    "nome": "Il morso alle spalle",
+    "livello": "avanzata",
+    "popolo": "saahri",
+    "ruolo": "lama",
+    "effetto": "contro un nemico impegnato con un tuo alleato, il tuo attacco ignora la soglia dell'armatura",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "pelo_ritto",
+    "nome": "Pelo ritto",
+    "livello": "avanzata",
+    "popolo": "saahri",
+    "ruolo": "scudo",
+    "effetto": "+1 allo Schermo, e chi ti manca in mischia ha -1 al suo attacco successivo",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "ombra_fra_le_dune",
+    "nome": "Ombra fra le dune",
+    "livello": "avanzata",
+    "popolo": "saahri",
+    "ruolo": "passo",
+    "effetto": "dopo ogni tua azione ti sposti di 2 metri, e se arrivi dietro una copertura sei nascosto",
+    "prezzo": "1 Tempra a round",
+    "sblocco_livello": 5
+  },
+  {
+    "id": "per_chi_resta",
+    "nome": "Per chi resta",
+    "livello": "mortale",
+    "popolo": "umani",
+    "ruolo": "lama",
+    "effetto": "finché un alleato è a terra o svenuto, i tuoi attacchi hanno +2 dadi e il dolore non ti dà malus",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "io_resto",
+    "nome": "Io resto",
+    "livello": "mortale",
+    "popolo": "umani",
+    "ruolo": "scudo",
+    "effetto": "prendi tu tutti i colpi diretti agli alleati accanto a te, e ogni colpo che prendi così perde un dado",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "tutti_fuori",
+    "nome": "Tutti fuori",
+    "livello": "mortale",
+    "popolo": "umani",
+    "ruolo": "passo",
+    "effetto": "una volta a round, ogni alleato entro 6 metri si sposta di metà del suo movimento, gratis e senza che Ritorsione o Muro lo colpiscano",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_freccia_che_non_manca",
+    "nome": "La freccia che non manca",
+    "livello": "mortale",
+    "popolo": "eldhari",
+    "ruolo": "lama",
+    "effetto": "il tuo primo attacco del round ignora Schermo e copertura",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "piu_leggero_dell_aria",
+    "nome": "Più leggero dell'aria",
+    "livello": "mortale",
+    "popolo": "eldhari",
+    "ruolo": "scudo",
+    "effetto": "gli attacchi a distanza contro di te hanno -3",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "il_vento_ti_porta",
+    "nome": "Il vento ti porta",
+    "livello": "mortale",
+    "popolo": "eldhari",
+    "ruolo": "passo",
+    "effetto": "il tuo movimento raddoppia, puoi muoverti sopra l'acqua e sui rami, e il terreno non ti ferma mai",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "l_ira_dei_padri",
+    "nome": "L'ira dei padri",
+    "livello": "mortale",
+    "popolo": "aretai",
+    "ruolo": "lama",
+    "effetto": "colpisci tutti i nemici accanto a te senza perdere dadi; -2 allo Schermo",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_fortezza",
+    "nome": "La fortezza",
+    "livello": "mortale",
+    "popolo": "aretai",
+    "ruolo": "scudo",
+    "effetto": "chi attacca in mischia un alleato accanto a te ha -3",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "niente_mi_ferma",
+    "nome": "Niente mi ferma",
+    "livello": "mortale",
+    "popolo": "aretai",
+    "ruolo": "passo",
+    "effetto": "passi attraverso muri sottili, porte e nemici, che cadono a terra se non ti battono in un tiro contrastato",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_bestia_si_sveglia",
+    "nome": "La bestia si sveglia",
+    "livello": "mortale",
+    "popolo": "mavarani",
+    "ruolo": "lama",
+    "effetto": "+2 dadi contro chi è sotto metà dei suoi punti vita, e se lo abbatti recuperi 1d6 punti vita",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "il_ceppo",
+    "nome": "Il ceppo",
+    "livello": "mortale",
+    "popolo": "mavarani",
+    "ruolo": "scudo",
+    "effetto": "finché resti fermo, ogni colpo in mischia contro di te perde 2 dadi",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "tornare_alla_terra",
+    "nome": "Tornare alla terra",
+    "livello": "mortale",
+    "popolo": "mavarani",
+    "ruolo": "passo",
+    "effetto": "sprofondi nel terreno naturale e riemergi fino a 10 metri più in là, una volta a round",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "l_onda_che_spezza",
+    "nome": "L'onda che spezza",
+    "livello": "mortale",
+    "popolo": "nerei",
+    "ruolo": "lama",
+    "effetto": "se hai cambiato posto in questo round, il tuo attacco ha +2 dadi e il bersaglio viene spinto di 2 metri",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "inafferrabile",
+    "nome": "Inafferrabile",
+    "livello": "mortale",
+    "popolo": "nerei",
+    "ruolo": "scudo",
+    "effetto": "nessuno può afferrarti, spingerti o atterrarti, e il primo attacco in mischia del round contro di te ha -2",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "come_l_acqua",
+    "nome": "Come l'acqua",
+    "livello": "mortale",
+    "popolo": "nerei",
+    "ruolo": "passo",
+    "effetto": "passi tra i nemici e sotto le porte socchiuse, e nessuno può fermarti né colpirti di Ritorsione",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_montagna_cade",
+    "nome": "La montagna cade",
+    "livello": "mortale",
+    "popolo": "hrimir",
+    "ruolo": "lama",
+    "effetto": "come La frana, con +2 dadi, e tutti i nemici entro 2 metri dal bersaglio cadono a terra",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "il_giuramento_degli_avi",
+    "nome": "Il giuramento degli avi",
+    "livello": "mortale",
+    "popolo": "hrimir",
+    "ruolo": "scudo",
+    "effetto": "una volta per scontro, quando un alleato accanto scenderebbe a 0 punti vita resta a 1, e il danno che manca lo prendi tu",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "sopra_le_nuvole",
+    "nome": "Sopra le nuvole",
+    "livello": "mortale",
+    "popolo": "hrimir",
+    "ruolo": "passo",
+    "effetto": "ti arrampichi su qualsiasi parete come se camminassi, e dall'alto hai +2 a colpire",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_gola",
+    "nome": "La gola",
+    "livello": "mortale",
+    "popolo": "saahri",
+    "ruolo": "lama",
+    "effetto": "contro un nemico che non ti ha visto o impegnato con un alleato, il tuo attacco ha +2 dadi e ignora la soglia dell'armatura",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "nove_vite",
+    "nome": "Nove vite",
+    "livello": "mortale",
+    "popolo": "saahri",
+    "ruolo": "scudo",
+    "effetto": "la prima volta per scontro che scenderesti a 0 punti vita resti a 1",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "senza_ombra",
+    "nome": "Senza ombra",
+    "livello": "mortale",
+    "popolo": "saahri",
+    "ruolo": "passo",
+    "effetto": "sei nascosto anche in piena vista finché ti muovi tra le ombre, e chi ti cerca ha -2",
+    "prezzo": "1 punto vita a round",
+    "sblocco_livello": 10
+  },
+  {
+    "id": "la_scintilla",
+    "nome": "La scintilla",
+    "livello": "occulta",
+    "popolo": "umani",
+    "ruolo": null,
+    "effetto": "finché tieni la posa, ogni alleato che ti vede combattere può impegnare una sua casella di determinazione come se fosse tua",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "il_ricordo_delle_ere",
+    "nome": "Il ricordo delle ere",
+    "livello": "occulta",
+    "popolo": "eldhari",
+    "ruolo": null,
+    "effetto": "per un round agisci come la tua vita in un'era passata: il narratore ti dà una capacità che avevi allora",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "il_duello_degli_antichi",
+    "nome": "Il duello degli antichi",
+    "livello": "occulta",
+    "popolo": "aretai",
+    "ruolo": null,
+    "effetto": "sfidi un nemico; finché dura, nessun altro può colpire né lui né te, e chi perde muore",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "la_terra_risponde",
+    "nome": "La terra risponde",
+    "livello": "occulta",
+    "popolo": "mavarani",
+    "ruolo": null,
+    "effetto": "il luogo combatte con te: radici, sassi e spiriti attaccano i tuoi nemici a ogni round",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "la_marea",
+    "nome": "La marea",
+    "livello": "occulta",
+    "popolo": "nerei",
+    "ruolo": null,
+    "effetto": "tutti i nemici entro 10 metri vengono spinti, a ogni round, dove vuoi tu",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "sangue_del_nord",
+    "nome": "Sangue del nord",
+    "livello": "occulta",
+    "popolo": "hrimir",
+    "ruolo": null,
+    "effetto": "da 1 a 3 caselle. Non puoi essere stordito, atterrato, afferrato, disarmato, spinto né spaventato; ogni colpo contro di te perde 1 dado per casella impegnata, e i tuoi colpi ne hanno 1 in più per casella. Quando la posa finisce sei Sfinito",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  },
+  {
+    "id": "il_contratto_della_carovana",
+    "nome": "Il contratto della carovana",
+    "livello": "occulta",
+    "popolo": "saahri",
+    "ruolo": null,
+    "effetto": "da 1 a 3 caselle. Firmano con te gli alleati che vuoi, purché d'accordo e in vista. A ogni round fai tanti scambi quante caselle hai impegnato, senza spendere punti azione, tra due firmatari (te compreso): il posto; i dadi di Attacco; le pose (ognuno tiene quella dell'altro e ne paga il prezzo); punti vita o Tempra, 1 a 1, senza superare il massimo di nessuno né portare nessuno sotto 1; il posto nell'ordine del round",
+    "prezzo": "caselle di determinazione, impegnate una volta per scontro",
+    "sblocco_livello": 20
+  }
+]
