@@ -1,6 +1,6 @@
 // Hilde, il personaggio d'esempio del capitolo 26: ogni numero qui viene dal manuale.
 import { describe, expect, it } from "vitest";
-import { acquista, costoAcquisto, derivati, nuovoPersonaggio, opzioni, postiGratuiti, valori, type Acquisto, type Personaggio } from "../src";
+import { acquista, annullaUltimo, bozza, conferma, costoAcquisto, togli, togliUltima, derivati, nuovoPersonaggio, opzioni, postiGratuiti, valori, type Acquisto, type Personaggio } from "../src";
 
 function hilde(): Personaggio {
   let pg = nuovoPersonaggio({ id: "hilde", nome: "Hilde di Frostald", popolo: "hrimir" });
@@ -121,5 +121,24 @@ describe("crescita", () => {
 
   it("non si tolgono punti già spesi", () => {
     expect(costoAcquisto(hilde(), { tipo: "punti", quantita: -1 })).toMatchObject({ ammesso: false });
+  });
+
+  it("le scelte in bozza si tolgono e i costi si ricalcolano; quelle confermate no", () => {
+    let pg = conferma(hilde());
+    expect(bozza(pg)).toHaveLength(0);
+    const n = pg.registro.length;
+    pg = acquista(pg, { tipo: "livello" }); // +10
+    pg = acquista(pg, { tipo: "elemento", chiave: "mente" }); // 4 -> 5: 10 punti
+    pg = acquista(pg, { tipo: "punti", quantita: 3 });
+    pg = acquista(pg, { tipo: "abilita", chiave: "atletica" }); // 1 punto
+    expect(bozza(pg)).toHaveLength(4);
+    // senza l'arcano non ci sono i punti per la Mente
+    expect(() => togli(pg, n)).toThrow(/prima togli/);
+    pg = togliUltima(pg, { tipo: "elemento", chiave: "mente" });
+    expect(valori(pg).elementi.mente).toBe(4);
+    expect(valori(pg).abilita.atletica).toBe(1);
+    expect(derivati(pg).puntiDisponibili).toBe(12);
+    expect(() => togli(pg, 0)).toThrow(/confermata/);
+    expect(annullaUltimo(conferma(pg)).registro).toHaveLength(pg.registro.length);
   });
 });

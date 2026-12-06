@@ -30,6 +30,8 @@ export interface VoceRegistro {
   costo: number;
   quando: string;
   nota?: string;
+  /** Confermata: non si può più togliere. Le voci non confermate sono la bozza. */
+  confermata?: boolean;
 }
 
 export interface Promessa {

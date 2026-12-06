@@ -118,6 +118,16 @@ export interface Scudo {
   malus_attaccante: number;
   limite: string;
 }
+export interface Popolo {
+  id: string;
+  nome: string;
+  detto: string | null;
+  descrizione: string;
+  nomi_tipici: string[];
+  magia: string | null;
+  giocabile: boolean;
+}
+
 export interface Regole {
   livelli: { min: number; max: number; iniziale: number };
   punti: {
@@ -153,7 +163,7 @@ export interface Archivio {
   pose: Posa[];
   sblocchiPose: typeof sblocchiPose;
   tecniche: Tecnica[];
-  popoli: { id: string; nome: string }[];
+  popoli: Popolo[];
   segni: { id: string; titolo: string; nome: string }[];
   armi: Arma[];
   armature: Armatura[];

@@ -1,6 +1,10 @@
 import {
   acquista,
-  annullaUltimo,
+  bozza,
+  conferma,
+  stessoAcquisto,
+  togli,
+  togliUltima,
   archivio as A,
   chiaveAbilita,
   ELEMENTI,
@@ -8,7 +12,6 @@ import {
   MODI,
   opzioni,
   postiGratuiti,
-  talenti,
   type Acquisto,
   type ModoId,
   type Personaggio as PG,
@@ -17,6 +20,7 @@ import {
 import { useState, type ReactNode } from "react";
 import type { Ctx } from "./Scheda";
 import { immagineRidotta } from "./magazzino";
+import { ImmaginePopolo, SceltaPopolo } from "./SceltaPopolo";
 
 const nomeEl = (id: string) => A.elementi.find((e) => e.id === id)?.nome ?? id;
 const nomeModo = (id: string) => A.modi.find((m) => m.id === id)?.nome ?? id;
@@ -58,6 +62,23 @@ function SimboloElemento({ id }: { id: string }) {
 export function Personaggio({ pg, v, d, aggiorna }: Ctx) {
   const set = (patch: Partial<PG>) => aggiorna((p) => ({ ...p, ...patch }));
   const setStato = (patch: Partial<PG["stato"]>) => aggiorna((p) => ({ ...p, stato: { ...p.stato, ...patch } }));
+  const [finestraPopolo, setFinestraPopolo] = useState(false);
+  const [avvisoPopolo, setAvvisoPopolo] = useState("");
+  const popolo = A.popoli.find((p) => p.id === pg.popolo);
+  const scegliPopolo = (id: string) => {
+    // le pose del vecchio popolo vanno tolte prima (in bozza si tolgono in Crescita)
+    const pose = pg.registro.filter((r) => r.acquisto.tipo === "posa" && A.pose.find((x) => x.id === (r.acquisto as { chiave: string }).chiave)?.popolo === pg.popolo);
+    if (pose.length) {
+      setAvvisoPopolo(pose.some((r) => r.confermata)
+        ? "Hai già confermato una posa del tuo popolo: il popolo non si può più cambiare."
+        : "Prima togli in Crescita le pose del popolo che hai in bozza.");
+      setFinestraPopolo(false);
+      return;
+    }
+    set({ popolo: id });
+    setAvvisoPopolo("");
+    setFinestraPopolo(false);
+  };
   const segno = A.segni.find((s) => s.id === pg.segno) as (typeof A.segni)[number] & { elemento?: string; modo?: string } | undefined;
 
   return (
@@ -68,11 +89,13 @@ export function Personaggio({ pg, v, d, aggiorna }: Ctx) {
           <div className="griglia g2" style={{ gap: 10 }}>
             <label className="campo">Nome<input type="text" value={pg.nome} onChange={(e) => set({ nome: e.target.value })} /></label>
             <label className="campo">Giocatore<input type="text" value={pg.giocatore ?? ""} onChange={(e) => set({ giocatore: e.target.value })} /></label>
-            <label className="campo">Popolo
-              <select value={pg.popolo} onChange={(e) => set({ popolo: e.target.value })}>
-                {A.popoli.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
-              </select>
-            </label>
+            <div className="campo">
+              <span className="tenue piccolo">Popolo</span>
+              <button className="bottone scelta-popolo" title="Apri la scheda dei popoli" onClick={() => setFinestraPopolo(true)}>
+                {popolo && <ImmaginePopolo popolo={popolo} />}
+                <span>{popolo?.nome ?? "scegli"}<br /><span className="tenue piccolo">cambia o leggi i popoli</span></span>
+              </button>
+            </div>
             <label className="campo">Segno (uno dei Dodici)
               <select value={pg.segno ?? ""} onChange={(e) => set({ segno: e.target.value || undefined })}>
                 <option value="">—</option>
@@ -80,6 +103,8 @@ export function Personaggio({ pg, v, d, aggiorna }: Ctx) {
               </select>
             </label>
           </div>
+          {avvisoPopolo && <p className="errore piccolo">{avvisoPopolo}</p>}
+          {finestraPopolo && <SceltaPopolo pg={pg} onScegli={scegliPopolo} onChiudi={() => setFinestraPopolo(false)} />}
           <label className="campo" style={{ marginTop: 10 }}>Origine: chi era prima del prologo
             <input type="text" value={pg.origine ?? ""} onChange={(e) => set({ origine: e.target.value })} />
           </label>
@@ -558,26 +583,61 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
   const [errore, setErrore] = useState("");
   const [lingua, setLingua] = useState("");
   const [cerca, setCerca] = useState("");
-  const compra = (q: Acquisto) => {
-    try { aggiorna((p) => acquista(p, q)); setErrore(""); } catch (e) { setErrore((e as Error).message); }
+  const [sicuro, setSicuro] = useState(false);
+  const prova = (f: (p: PG) => PG) => {
+    try { const nuovo = f(pg); aggiorna(() => nuovo); setErrore(""); setSicuro(false); } catch (e) { setErrore((e as Error).message); }
   };
+  const compra = (q: Acquisto) => prova((p) => acquista(p, q));
   const ops = opzioni(pg);
   const gruppo = (tipi: Acquisto["tipo"][]) => ops.filter((o) => tipi.includes(o.acquisto.tipo));
   const posti = postiGratuiti(pg);
+  const inBozza = bozza(pg);
+  const speseBozza = inBozza.reduce((t, x) => t + x.voce.costo, 0);
+  const quanteInBozza = (q: Acquisto) => inBozza.filter((x) => stessoAcquisto(x.voce.acquisto, q)).length;
+
+  /** Il valore attuale accanto al nome, per capire cosa si sta alzando. */
+  const attuale = (q: Acquisto): string | null => {
+    switch (q.tipo) {
+      case "elemento": return String(v.elementi[q.chiave]);
+      case "modo": return String(v.modi[q.chiave]);
+      case "abilita": return `+${v.abilita[chiaveAbilita(q.chiave, q.specializzazione)] ?? 0}`;
+      case "attacco": return String(v.attacco);
+      case "difesa": return String(v.difesa);
+      case "agilita": return String(v.agilita);
+      case "punti_vita": return String(d.puntiVita);
+      case "tempra": return String(d.tempra);
+      case "riserva": return d.riserva === null ? null : String(d.riserva);
+      default: return null;
+    }
+  };
+  const etichetta = (o: (typeof ops)[number]) => {
+    const unico = ["tradizione", "incantesimo", "tecnica", "posa"].includes(o.acquisto.tipo);
+    const prezzo = o.esito.gratis || o.esito.costo === 0 ? "gratis" : `${o.esito.costo} ${o.esito.costo === 1 ? "punto" : "punti"}`;
+    return unico ? `Scegli · ${prezzo}` : `${o.acquisto.tipo === "punti_vita" ? "+2" : "+1"} · ${prezzo}`;
+  };
 
   const Lista = ({ voci }: { voci: typeof ops }) => (
     <div>
-      {voci.map((o, i) => (
-        <div key={i} className="acquisto" title={o.esito.motivo}>
-          <span>{o.nome}{o.esito.motivo && o.esito.ammesso && <span className="avviso piccolo"> · {o.esito.motivo}</span>}{!o.esito.ammesso && <span className="tenue piccolo"> · {o.esito.motivo}</span>}</span>
-          <span className="costo">{o.esito.gratis ? "gratis" : o.esito.costo}</span>
-          <button className="bottone piccolo" disabled={!o.esito.ammesso} onClick={() => compra(o.acquisto)}>Prendi</button>
-        </div>
-      ))}
+      {voci.map((o, i) => {
+        const n = quanteInBozza(o.acquisto);
+        const ora = attuale(o.acquisto);
+        return (
+          <div key={i} className={`acquisto${n ? " in-bozza" : ""}`} title={o.esito.motivo}>
+            <span>
+              {o.nome}
+              {ora !== null && <span className="tenue piccolo"> · ora {ora}</span>}
+              {n > 0 && <span className="avviso piccolo"> · {n} in bozza</span>}
+              {o.esito.motivo && <span className={`${o.esito.ammesso ? "avviso" : "tenue"} piccolo`}> · {o.esito.motivo}</span>}
+            </span>
+            <button className="bottone piccolo" disabled={!n} title="Togli l'ultima scelta di questo tipo ancora in bozza"
+              onClick={() => prova((p) => togliUltima(p, o.acquisto))}>−</button>
+            <button className="bottone piccolo" disabled={!o.esito.ammesso} onClick={() => compra(o.acquisto)}>{etichetta(o)}</button>
+          </div>
+        );
+      })}
     </div>
   );
 
-  const ultimo = pg.registro.at(-1);
   return (
     <div className="griglia">
       <Riquadro titolo="Punti di crescita">
@@ -589,14 +649,48 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
             {v.puntiDonati ? ` + ${v.puntiDonati} dal Master` : ""}) · spesi {v.puntiSpesi}
           </div>
           <div className="spazio" />
-          <button className="bottone sigillo" onClick={() => compra({ tipo: "livello" })} disabled={v.livello >= 21}>Nuovo arcano: livello {v.livello + 1}</button>
-          <button className="bottone" disabled={!ultimo} onClick={() => aggiorna(annullaUltimo)}>Annulla l'ultima scelta</button>
+          <button className="bottone" onClick={() => compra({ tipo: "livello" })} disabled={v.livello >= 21}>Nuovo arcano: livello {v.livello + 1}</button>
         </div>
+        <p className="tenue piccolo">
+          Come funziona: ogni pulsante <b>+1</b> o <b>Scegli</b> spende i punti indicati e mette la scelta in <b>bozza</b>.
+          Finché è in bozza la puoi togliere con <b>−</b> o con la × qui sotto. Quando sei sicuro, <b>Conferma le scelte</b>:
+          entrano nel registro e non si cambiano più.
+        </p>
         <p className="tenue piccolo">
           Tetti al livello {v.livello}: abilità +{d.tetti.abilita}; Attacco, Difesa e Agilità {d.tetti.attaccoDifesaAgilita}; Modi {d.tetti.modo}; Elementi {d.tetti.elemento};
           Tempra e riserva comprate {d.tetti.tempraComprata}.
         </p>
         {errore && <p className="errore">{errore}</p>}
+      </Riquadro>
+
+      <Riquadro titolo={`Scelte in bozza${inBozza.length ? ` · ${inBozza.length}` : ""}`}>
+        {inBozza.length === 0 ? (
+          <p className="tenue piccolo">Nessuna scelta da confermare.</p>
+        ) : (
+          <>
+            {inBozza.map(({ voce, indice }) => (
+              <div key={indice} className="acquisto">
+                <span>{descrivi(voce.acquisto)}</span>
+                <span className="costo">{voce.costo ? `${voce.costo} ${voce.costo === 1 ? "punto" : "punti"}` : ""}</span>
+                <button className="bottone piccolo" title="Togli questa scelta" onClick={() => prova((p) => togli(p, indice))}>×</button>
+              </div>
+            ))}
+            <div style={{ display: "flex", gap: 8, marginTop: 10, alignItems: "center", flexWrap: "wrap" }}>
+              <span className="piccolo">In tutto {speseBozza} punti.</span>
+              <div className="spazio" />
+              <button className="bottone" onClick={() => prova((p) => ({ ...p, registro: p.registro.filter((r) => r.confermata) }))}>Togli tutto</button>
+              {!sicuro ? (
+                <button className="bottone sigillo" onClick={() => setSicuro(true)}>Conferma le scelte</button>
+              ) : (
+                <>
+                  <span className="avviso piccolo">Dopo non si potranno più togliere.</span>
+                  <button className="bottone" onClick={() => setSicuro(false)}>Aspetta</button>
+                  <button className="bottone sigillo" onClick={() => prova(conferma)}>Sì, conferma</button>
+                </>
+              )}
+            </div>
+          </>
+        )}
       </Riquadro>
 
       <DonoDelMaster pg={pg} v={v} d={d} aggiorna={aggiorna} compra={compra} />

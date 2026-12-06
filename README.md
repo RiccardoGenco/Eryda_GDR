@@ -26,6 +26,10 @@ Punti di crescita: alla creazione 95 più i punti del livello iniziale. Dopo, il
 
 In entrambi i casi il Master può aggiungere premi dalla scheda Crescita.
 
+Ogni spesa resta **in bozza** finché non si preme "Conferma le scelte": prima si può togliere (con "−" o "×"), e le scelte successive si ricalcolano. Dopo la conferma entra nel registro e non si cambia più.
+
+Immagini dei popoli: un file per popolo in `scheda/public/popoli/<id>.webp` (`umani.webp`, `eldhari.webp`, `aretai.webp`, `mavarani.webp`, `nerei.webp`, `hrimir.webp`, `saahri.webp`), in verticale (circa 2:3). Se manca, la scheda mostra una carta con l'iniziale.
+
 ```sh
 npm install
 npm test          # test delle regole

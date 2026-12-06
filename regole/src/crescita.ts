@@ -132,9 +132,53 @@ export function acquista(pg: Personaggio, q: Acquisto, a: Archivio = A, quando =
   return { ...pg, registro: [...pg.registro, { acquisto: q, livello: v.livello, costo: e.costo, quando }] };
 }
 
-/** Annulla l'ultima voce del registro. */
+/** Annulla l'ultima voce del registro, se non è confermata. */
 export function annullaUltimo(pg: Personaggio): Personaggio {
+  if (pg.registro.at(-1)?.confermata) return pg;
   return { ...pg, registro: pg.registro.slice(0, -1) };
+}
+
+/** Le scelte non ancora confermate. */
+export function bozza(pg: Personaggio) {
+  return pg.registro.map((voce, indice) => ({ voce, indice })).filter((x) => !x.voce.confermata);
+}
+
+/** Conferma tutte le scelte in bozza: da qui in poi non si possono togliere. */
+export function conferma(pg: Personaggio): Personaggio {
+  return { ...pg, registro: pg.registro.map((v) => (v.confermata ? v : { ...v, confermata: true })) };
+}
+
+export const stessoAcquisto = (x: Acquisto, y: Acquisto) =>
+  x.tipo === y.tipo &&
+  ("chiave" in x ? x.chiave : undefined) === ("chiave" in y ? y.chiave : undefined) &&
+  ("specializzazione" in x ? x.specializzazione?.trim().toLowerCase() : undefined) ===
+    ("specializzazione" in y ? y.specializzazione?.trim().toLowerCase() : undefined);
+
+const descrizioneBreve = (q: Acquisto) => ("chiave" in q ? `${q.tipo} ${q.chiave}` : q.tipo);
+
+/**
+ * Toglie una scelta in bozza. Le scelte successive vengono riapplicate e ricalcolate
+ * (i costi possono cambiare); se una di esse non sta più in piedi, si rifiuta e dice quale togliere prima.
+ */
+export function togli(pg: Personaggio, indice: number, a: Archivio = A): Personaggio {
+  const voce = pg.registro[indice];
+  if (!voce) throw new Error("scelta inesistente");
+  if (voce.confermata) throw new Error("scelta già confermata: non si può togliere");
+  let nuovo: Personaggio = { ...pg, registro: pg.registro.slice(0, indice) };
+  for (const dopo of pg.registro.slice(indice + 1)) {
+    const e = costoAcquisto(nuovo, dopo.acquisto, a);
+    if (!e.ammesso) throw new Error(`prima togli la scelta successiva che dipende da questa (${descrizioneBreve(dopo.acquisto)}: ${e.motivo})`);
+    const lv = valori(nuovo, a).livello;
+    nuovo = { ...nuovo, registro: [...nuovo.registro, { ...dopo, livello: lv, costo: e.costo }] };
+  }
+  return nuovo;
+}
+
+/** Toglie l'ultima scelta in bozza uguale a questa (il "−" accanto a "+1"). */
+export function togliUltima(pg: Personaggio, q: Acquisto, a: Archivio = A): Personaggio {
+  const b = bozza(pg).filter((x) => stessoAcquisto(x.voce.acquisto, q));
+  if (!b.length) throw new Error("niente da togliere: nessuna scelta in bozza di questo tipo");
+  return togli(pg, b[b.length - 1].indice, a);
 }
 
 /** Tutto ciò che si può comprare adesso, con costo e motivo se non è ammesso. */
