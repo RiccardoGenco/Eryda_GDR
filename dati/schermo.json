@@ -1,0 +1,125 @@
+[
+  {
+    "id": "tiro",
+    "titolo": "Il tiro",
+    "capitoli": [
+      27,
+      28
+    ],
+    "testo": [
+      "2d6 sotto il valore: Elemento + Modo + abilità + difficoltà. Se il risultato è minore del valore, riesce. Margine = valore − tiro.",
+      "Si tira solo se fallire cambia qualcosa: con tempo, calma e nessuno contro, si riesce senza tirare.",
+      "Tiri contrastati: tirano entrambi, vince il margine più alto; in pareggio vince la difesa.",
+      "I doppi contano solo nei tiri di determinazione. In combattimento 1-1 è critico e 6-6 fallisce sempre."
+    ],
+    "tabelle": [
+      "difficolta"
+    ]
+  },
+  {
+    "id": "determinazione",
+    "titolo": "Determinazione e promesse",
+    "capitoli": [
+      29
+    ],
+    "testo": [
+      "Prima del tiro si possono impegnare caselle di determinazione legate a una promessa. Ogni casella: un test +2; un colpo, i dadi dell'arma contano di nuovo; resistere, punti vita temporanei pari al Corpo oppure +2 allo Schermo magico; un incantesimo sopra il proprio livello, un gradino di R in più; una scena intera, l'effetto vale per tutta la scena.",
+      "Il Cuore è il limite: chi impegna più caselle del proprio Cuore va in ossessione. Le caselle si recuperano al ritmo di 1 ogni (10 − Cuore) giorni.",
+      "Nei tiri di determinazione, un doppio fa vacillare il sogno."
+    ],
+    "tabelle": [
+      "livelli_promessa"
+    ]
+  },
+  {
+    "id": "round",
+    "titolo": "Il round",
+    "capitoli": [
+      30
+    ],
+    "testo": [
+      "Iniziativa: 1d6 + Agilità a ogni round, chi fa più alto inizia.",
+      "4 punti azione a round per tutti. Il turno si può spezzare: spendi qualche punto, lasci agire gli altri, poi riprendi. Quando tutti passano, il round finisce.",
+      "Un solo attacco a round, con l'arma o con la magia, salvo la posa Assalto.",
+      "Concentrazione piena: finché la mantieni non fai nient'altro. Leggera: costa 2 punti azione a round. Se vieni ferito, test di concentrazione (Mente + Resistenza + Fermezza) con il danno subito come malus."
+    ],
+    "tabelle": [
+      "azioni"
+    ]
+  },
+  {
+    "id": "colpire",
+    "titolo": "Colpire e ferire",
+    "capitoli": [
+      30
+    ],
+    "testo": [
+      "Per colpire: valore dell'arma − Schermo del bersaglio (abilità difensiva + Agilità).",
+      "Danno = margine + dadi dell'arma + dadi dell'Attacco − dadi della Difesa del bersaglio.",
+      "Armatura: sotto la soglia para tutto; tra soglia e massimo l'eccedenza toglie punti armatura; oltre il massimo il resto passa ai punti vita. Finiti i punti armatura, si rompe.",
+      "Scudo: un malus a chi ti attacca."
+    ]
+  },
+  {
+    "id": "pose",
+    "titolo": "Pose e manovre",
+    "capitoli": [
+      31
+    ],
+    "testo": [
+      "Una sola posa alla volta; cambiarla costa 1 punto azione.",
+      "Base, gratis: Neutra, Guardia, Colpi possenti, Difesa totale, Mobilità. Avanzate: 1 Tempra a round (finita la Tempra, 1 punto vita): Assalto, Ritorsione, Muro, Danza, Affondo. Mortali: 1 punto vita a round. Occulte: con la determinazione.",
+      "Le manovre costano 2 punti azione, contano come l'attacco del round e sono tiri contrastati."
+    ],
+    "tabelle": [
+      "manovre"
+    ]
+  },
+  {
+    "id": "ferite",
+    "titolo": "Ferite, condizioni, recupero",
+    "capitoli": [
+      32,
+      33
+    ],
+    "testo": [
+      "A 0 punti vita si sviene; a −Corpo si subisce una ferita grave (2d6: solo il 2 resta per sempre); a −(Corpo × 2) si muore.",
+      "Una notte di riposo: Resistenza in punti vita. Tempra: 1 all'ora, solo a riposo.",
+      "Le cure magiche restituiscono punti vita ma non guariscono le ferite gravi."
+    ],
+    "tabelle": [
+      "condizioni",
+      "ferite_gravi"
+    ]
+  },
+  {
+    "id": "magia",
+    "titolo": "Magia",
+    "capitoli": [
+      38,
+      39
+    ],
+    "testo": [
+      "Attivazione: Elemento della forma + Modo dell'incantesimo + abilità della tradizione + malus del gradino R. Gli incantesimi senza Modo usano il Modo dominante della tradizione.",
+      "Il margine del danno si conta sul valore senza il malus, meno lo Schermo magico del bersaglio (Fermezza + Modo). Azione per sfuggire, Resistenza per sopportare, Percezione per vedere l'inganno.",
+      "Danno = margine + dadi dell'incantesimo + dadi dell'Attacco − dadi della Difesa. Gli incantesimi non fanno critico; il 6-6 fallisce sempre e l'attivazione fallita dà un contraccolpo.",
+      "Costo: grado + 1 in riserva. Finita la riserva si paga in Tempra, poi in punti vita. I trucchetti (R 1) sono gratis e illimitati. La riserva si ricarica con una notte di sonno."
+    ],
+    "tabelle": [
+      "gradini_r",
+      "modificatori_attivazione"
+    ]
+  },
+  {
+    "id": "intrighi",
+    "titolo": "Intrighi e viaggio",
+    "capitoli": [
+      34,
+      35
+    ],
+    "testo": [
+      "Persuasione o Inganno contro Intuizione o Fermezza; un buon argomento +1 o +2; una leva scoperta (cosa vuole, teme o nasconde) +2.",
+      "Un giorno in un luogo estremo senza scorte: 1d6 Tempra."
+    ]
+  }
+]

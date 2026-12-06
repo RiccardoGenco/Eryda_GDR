@@ -21,6 +21,7 @@ import { useState, type ReactNode } from "react";
 import type { Ctx } from "./Scheda";
 import { immagineRidotta } from "./magazzino";
 import { ImmaginePopolo, SceltaPopolo } from "./SceltaPopolo";
+import { Ricerca, type VoceRicerca } from "./componenti/Ricerca";
 
 const nomeEl = (id: string) => A.elementi.find((e) => e.id === id)?.nome ?? id;
 const nomeModo = (id: string) => A.modi.find((m) => m.id === id)?.nome ?? id;
@@ -318,10 +319,13 @@ export function Combattimento({ pg, v, d, aggiorna }: Ctx) {
             ))}
           </tbody>
         </table>
-        <select className="non-stampare" value="" onChange={(e) => e.target.value && setEq({ armi: [...eq.armi, e.target.value] })} style={{ marginTop: 8 }}>
-          <option value="">+ aggiungi un'arma</option>
-          {A.armi.map((w) => <option key={w.id} value={w.id}>{w.nome} ({w.dadi}d6, {w.prezzo ?? "—"})</option>)}
-        </select>
+        <div className="non-stampare">
+          <Ricerca segnaposto="aggiungi un'arma: cerca per nome, abilità, proprietà…" onScegli={(id) => setEq({ armi: [...eq.armi, id] })}
+            voci={A.armi.map((w) => {
+              const ab = A.abilita.find((a) => a.id === w.abilita)?.nome ?? w.abilita;
+              return { id: w.id, testo: w.nome, gruppo: ab, dettaglio: [`${w.dadi}d6`, w.mani && `${w.mani} mano/i`, w.proprieta].filter(Boolean).join(" · "), destra: w.prezzo ?? "" };
+            }).sort((a, b) => a.gruppo.localeCompare(b.gruppo))} />
+        </div>
         <p className="tenue piccolo">Valore = Istinto + Azione (Percezione per Tiro) + abilità + talenti. Dadi = arma + Attacco + talenti; danno = margine + dadi.</p>
       </Riquadro>
 
@@ -546,7 +550,10 @@ export function Promesse({ pg, aggiorna }: Ctx) {
 export function Equipaggiamento({ pg, aggiorna }: Ctx) {
   const eq = pg.equipaggiamento;
   const setEq = (patch: Partial<PG["equipaggiamento"]>) => aggiorna((p) => ({ ...p, equipaggiamento: { ...p.equipaggiamento, ...patch } }));
-  const [nuovo, setNuovo] = useState("");
+  const aggiungi = (nome: string) => {
+    const i = eq.oggetti.findIndex((o) => o.nome.toLowerCase() === nome.toLowerCase());
+    setEq({ oggetti: i >= 0 ? eq.oggetti.map((o, j) => (j === i ? { ...o, quantita: o.quantita + 1 } : o)) : [...eq.oggetti, { nome, quantita: 1 }] });
+  };
   const tot = eq.monete.corone * 100 + eq.monete.scudi * 10 + eq.monete.chiodi;
   return (
     <div className="griglia g2">
@@ -569,9 +576,13 @@ export function Equipaggiamento({ pg, aggiorna }: Ctx) {
             <button className="bottone piccolo non-stampare" onClick={() => setEq({ oggetti: eq.oggetti.filter((_, j) => j !== i) })}>×</button>
           </div>
         ))}
-        <div className="non-stampare" style={{ display: "flex", gap: 6 }}>
-          <input type="text" value={nuovo} placeholder="corda, torce, il simbolo del tuo dio..." style={{ flex: 1 }} onChange={(e) => setNuovo(e.target.value)} />
-          <button className="bottone piccolo" disabled={!nuovo.trim()} onClick={() => { setEq({ oggetti: [...eq.oggetti, { nome: nuovo.trim(), quantita: 1 }] }); setNuovo(""); }}>Aggiungi</button>
+        <div className="non-stampare">
+          <Ricerca segnaposto="cerca nell'archivio o scrivi un oggetto (corda, torce…)" libera={aggiungi}
+            onScegli={(id) => aggiungi([...A.oggetti.map((o) => ({ id: o.id, nome: o.nome })), ...A.oggettiMagici.map((o) => ({ id: o.id, nome: o.tipo }))].find((o) => o.id === id)!.nome)}
+            voci={[
+              ...A.oggetti.map((o) => ({ id: o.id, testo: o.nome, gruppo: "Oggetti e servizi", destra: o.prezzo })),
+              ...A.oggettiMagici.map((o) => ({ id: o.id, testo: o.tipo, gruppo: "Oggetti magici", dettaglio: `${o.cosa}. ${o.al_tavolo}` })),
+            ]} />
         </div>
       </Riquadro>
     </div>
@@ -582,7 +593,6 @@ export function Equipaggiamento({ pg, aggiorna }: Ctx) {
 export function Crescita({ pg, v, d, aggiorna }: Ctx) {
   const [errore, setErrore] = useState("");
   const [lingua, setLingua] = useState("");
-  const [cerca, setCerca] = useState("");
   const [sicuro, setSicuro] = useState(false);
   const prova = (f: (p: PG) => PG) => {
     try { const nuovo = f(pg); aggiorna(() => nuovo); setErrore(""); setSicuro(false); } catch (e) { setErrore((e as Error).message); }
@@ -614,6 +624,47 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
     const unico = ["tradizione", "incantesimo", "tecnica", "posa"].includes(o.acquisto.tipo);
     const prezzo = o.esito.gratis || o.esito.costo === 0 ? "gratis" : `${o.esito.costo} ${o.esito.costo === 1 ? "punto" : "punti"}`;
     return unico ? `Scegli · ${prezzo}` : `${o.acquisto.tipo === "punti_vita" ? "+2" : "+1"} · ${prezzo}`;
+  };
+
+  type Unico = "posa" | "tecnica" | "incantesimo";
+  const prezzo = (o: (typeof ops)[number]) => (o.esito.gratis || o.esito.costo === 0 ? "gratis" : `${o.esito.costo} ${o.esito.costo === 1 ? "punto" : "punti"}`);
+  /** Le voci dell'archivio per il menu a tendina, con costo e motivo se non si possono prendere. */
+  const vociRicerca = (tipo: Unico): VoceRicerca[] =>
+    gruppo([tipo]).map((o) => {
+      const id = (o.acquisto as { chiave: string }).chiave;
+      const base = { id, destra: prezzo(o), disabilitata: !o.esito.ammesso, motivo: o.esito.ammesso ? undefined : o.esito.motivo };
+      if (tipo === "incantesimo") {
+        const i = A.incantesimi.find((x) => x.id === id)!;
+        return { ...base, testo: i.nome, gruppo: `R ${i.r}`, dettaglio: `${i.tipo}${i.dadi ? ` · ${i.dadi}` : ""} · ${i.effetto}`, chiavi: `${i.scuola} ${i.sezione}`, r: i.r };
+      }
+      if (tipo === "posa") {
+        const p = A.pose.find((x) => x.id === id)!;
+        return { ...base, testo: p.nome, gruppo: p.livello, dettaglio: p.effetto };
+      }
+      const t = A.tecniche.find((x) => x.id === id)!;
+      const ab = A.abilita.find((a) => a.id === t.abilita)?.nome ?? t.abilita;
+      return { ...base, testo: t.nome, gruppo: `${ab} +${t.grado}`, dettaglio: t.effetto };
+    }).sort((a, b) => ((a as { r?: number }).r ?? 0) - ((b as { r?: number }).r ?? 0));
+  const compraDaRicerca = (tipo: Unico, chiave: string) => compra({ tipo, chiave } as Acquisto);
+
+  /** Ciò che è già stato preso, con la × per togliere quello ancora in bozza. */
+  const Prese = ({ tipo }: { tipo: Unico }) => {
+    const voci = pg.registro.map((r, indice) => ({ r, indice })).filter((x) => x.r.acquisto.tipo === tipo);
+    if (!voci.length) return null;
+    const nome = (id: string) =>
+      tipo === "incantesimo" ? A.incantesimi.find((x) => x.id === id)?.nome
+      : tipo === "posa" ? A.pose.find((x) => x.id === id)?.nome
+      : A.tecniche.find((x) => x.id === id)?.nome;
+    return (
+      <div className="prese">
+        {voci.map(({ r, indice }) => (
+          <span key={indice} className={`presa${r.confermata ? "" : " in-bozza"}`}>
+            {nome((r.acquisto as { chiave: string }).chiave)}
+            {!r.confermata && <button className="bottone piccolo" title="Togli (è ancora in bozza)" onClick={() => prova((p) => togli(p, indice))}>×</button>}
+          </span>
+        ))}
+      </div>
+    );
   };
 
   const Lista = ({ voci }: { voci: typeof ops }) => (
@@ -710,9 +761,15 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
       </Riquadro>
 
       <div className="griglia g2">
-        <Riquadro titolo="Pose del popolo"><Lista voci={gruppo(["posa"])} /></Riquadro>
+        <Riquadro titolo="Pose del popolo">
+          <Prese tipo="posa" />
+          <Ricerca segnaposto="cerca una posa del tuo popolo…" voci={vociRicerca("posa")} onScegli={(id) => compraDaRicerca("posa", id)} />
+        </Riquadro>
         <Riquadro titolo="Tecniche (gradi +3 e +6)">
-          {gruppo(["tecnica"]).length ? <Lista voci={gruppo(["tecnica"])} /> : <p className="tenue piccolo">Si sbloccano con un'abilità d'arma, l'Armatura o una tradizione a +3.</p>}
+          <Prese tipo="tecnica" />
+          {gruppo(["tecnica"]).length
+            ? <Ricerca segnaposto="cerca una tecnica…" voci={vociRicerca("tecnica")} onScegli={(id) => compraDaRicerca("tecnica", id)} />
+            : <p className="tenue piccolo">Si sbloccano con un'abilità d'arma, l'Armatura o una tradizione a +3.</p>}
         </Riquadro>
       </div>
 
@@ -723,8 +780,9 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
               Gradino massimo R {d.magia?.rMassimo}. Posti gratuiti:{" "}
               {Object.entries(posti).map(([r, p]) => `R ${r}: ${p.totali - p.usati}`).join(" · ") || "nessuno"}. I trucchetti sono sempre gratis.
             </p>
-            <input type="text" placeholder="cerca un incantesimo" value={cerca} onChange={(e) => setCerca(e.target.value)} style={{ marginBottom: 8 }} />
-            <Lista voci={gruppo(["incantesimo"]).filter((o) => o.nome.toLowerCase().includes(cerca.toLowerCase())).sort((a, b) => Number(b.esito.ammesso) - Number(a.esito.ammesso))} />
+            <Prese tipo="incantesimo" />
+            <Ricerca segnaposto="cerca un incantesimo per nome, effetto, scuola…" nascondiDisabilitate
+              voci={vociRicerca("incantesimo")} onScegli={(id) => compraDaRicerca("incantesimo", id)} />
           </>
         )}
       </Riquadro>

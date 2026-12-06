@@ -1,6 +1,7 @@
 import { archivio, derivati, valori, type Derivati, type Personaggio, type Valori } from "@eryda/regole";
 import { useMemo, useState } from "react";
 import { esportaFile } from "./magazzino";
+import { Schermo } from "./Schermo";
 import { Abilita, Combattimento, Crescita, Equipaggiamento, Magia, Personaggio as SezPersonaggio, Promesse } from "./sezioni";
 
 export interface Ctx {
@@ -17,6 +18,7 @@ const SCHEDE = [
   ["magia", "Magia"],
   ["promesse", "Promesse"],
   ["equipaggiamento", "Equipaggiamento"],
+  ["schermo", "Schermo rapido"],
   ["crescita", "Crescita"],
 ] as const;
 type Id = (typeof SCHEDE)[number][0];
@@ -37,6 +39,7 @@ export function Scheda({ pg, salva }: { pg: Personaggio; salva: (pg: Personaggio
       case "magia": return <Magia {...ctx} />;
       case "promesse": return <Promesse {...ctx} />;
       case "equipaggiamento": return <Equipaggiamento {...ctx} />;
+      case "schermo": return <Schermo {...ctx} />;
       case "crescita": return <Crescita {...ctx} />;
     }
   };
@@ -71,7 +74,7 @@ export function Scheda({ pg, salva }: { pg: Personaggio; salva: (pg: Personaggio
 
       {/* in stampa escono tutte le sezioni, una dopo l'altra */}
       <div className="solo-stampa">
-        {SCHEDE.filter(([id]) => id !== "crescita").map(([id]) => (
+        {SCHEDE.filter(([id]) => id !== "crescita" && id !== "schermo").map(([id]) => (
           <div key={id} className={id === "personaggio" ? "" : "sezione-stampa"}>{sezione(id)}</div>
         ))}
       </div>

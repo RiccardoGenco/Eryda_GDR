@@ -23,7 +23,7 @@ FK = {
 ORDINE = ["questioni_aperte", "elementi", "modi", "abilita", "tecniche", "tradizioni", "scuole", "talenti_tradizione",
           "gradini_r", "incantesimi", "popoli", "pose", "sblocchi_pose_popolo", "manovre", "azioni", "armi", "armature",
           "scudi", "oggetti", "oggetti_magici", "monete", "condizioni", "ferite_gravi", "follie", "livelli_promessa",
-          "effetti_casella", "gradi_violazione", "difficolta", "modificatori_attivazione", "segni", "lingue", "talenti_abilita"]
+          "effetti_casella", "gradi_violazione", "difficolta", "modificatori_attivazione", "segni", "lingue", "talenti_abilita", "schermo"]
 
 
 def piatto(v):
@@ -60,7 +60,7 @@ def sqlite(tabs):
     crea = ["questioni_aperte", "elementi", "modi", "scuole", "popoli", "abilita", "tradizioni", "tecniche",
             "talenti_tradizione", "gradini_r", "incantesimi", "pose", "sblocchi_pose_popolo", "manovre", "azioni",
             "armi", "armature", "scudi", "oggetti", "oggetti_magici", "monete", "condizioni", "ferite_gravi", "follie",
-            "livelli_promessa", "effetti_casella", "gradi_violazione", "difficolta", "modificatori_attivazione", "segni", "lingue", "talenti_abilita"]
+            "livelli_promessa", "effetti_casella", "gradi_violazione", "difficolta", "modificatori_attivazione", "segni", "lingue", "talenti_abilita", "schermo"]
     for nome in crea:
         cols, rows = tabs[nome]
         defs = []

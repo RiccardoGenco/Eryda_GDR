@@ -93,6 +93,9 @@ SCHEMI = {
                         "gittata": S, "durata": S, "concentrazione": {"enum": ["piena", "leggera", None]}}),
     "lingue": tab({"id": ID, "nome": S, "di": S, "gratuita": SN}),
     "talenti_abilita": tab({"abilita": ID, "grado": I, "testo": S, "effetti": {"type": "object", "additionalProperties": I}}),
+    "schermo": tab({"id": ID, "titolo": S, "capitoli": {"type": "array", "items": I},
+                    "testo": {"type": "array", "items": S}, "tabelle": {"type": "array", "items": ID}},
+                   ["id", "titolo", "capitoli", "testo"]),
     "regole": {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
                "required": ["livelli", "punti", "costi", "tetti", "formule"]},
 }

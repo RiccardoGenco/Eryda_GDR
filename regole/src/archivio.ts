@@ -20,6 +20,14 @@ import talentiTradizione from "../../dati/talenti_tradizione.json";
 import lingue from "../../dati/lingue.json";
 import tecniche from "../../dati/tecniche.json";
 import tradizioni from "../../dati/tradizioni.json";
+import schermo from "../../dati/schermo.json";
+import difficolta from "../../dati/difficolta.json";
+import azioni from "../../dati/azioni.json";
+import manovre from "../../dati/manovre.json";
+import feriteGravi from "../../dati/ferite_gravi.json";
+import modificatoriAttivazione from "../../dati/modificatori_attivazione.json";
+import oggetti from "../../dati/oggetti.json";
+import oggettiMagici from "../../dati/oggetti_magici.json";
 
 export type ElementoId = "corpo" | "istinto" | "cuore" | "mente";
 export type ModoId = "azione" | "resistenza" | "percezione";
@@ -63,6 +71,8 @@ export interface Incantesimo {
   nome: string;
   tradizione: string;
   scuola: string;
+  sezione: string;
+  area: boolean;
   r: number;
   solo_gruppo: boolean;
   tipo: string;
@@ -172,6 +182,15 @@ export interface Archivio {
   livelliPromessa: typeof livelliPromessa;
   questioni: typeof questioni;
   regole: Regole;
+  /** Lo schermo rapido: le regole che servono al tavolo. */
+  schermo: { id: string; titolo: string; capitoli: number[]; testo: string[]; tabelle?: string[] }[];
+  difficolta: typeof difficolta;
+  azioni: typeof azioni;
+  manovre: typeof manovre;
+  feriteGravi: typeof feriteGravi;
+  modificatoriAttivazione: typeof modificatoriAttivazione;
+  oggetti: typeof oggetti;
+  oggettiMagici: typeof oggettiMagici;
 }
 
 export const archivio: Archivio = {
@@ -196,6 +215,14 @@ export const archivio: Archivio = {
   livelliPromessa,
   questioni,
   regole: regole as unknown as Regole,
+  schermo,
+  difficolta,
+  azioni,
+  manovre,
+  feriteGravi,
+  modificatoriAttivazione,
+  oggetti,
+  oggettiMagici,
 };
 
 /** Cerca una voce per id; lancia un errore chiaro se manca. */

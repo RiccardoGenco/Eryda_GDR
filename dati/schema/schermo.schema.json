@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "titolo": {
+        "type": "string"
+      },
+      "capitoli": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "testo": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "tabelle": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        }
+      },
+      "da_decidere": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q_[A-Z0-9_]+$"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "titolo",
+      "capitoli",
+      "testo"
+    ],
+    "additionalProperties": false
+  }
+}
