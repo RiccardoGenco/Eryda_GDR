@@ -151,3 +151,8 @@ input, select, textarea { background: rgba(0,0,0,.45); border: 1px solid rgba(25
 }
 .titolo-stampa { display: none; }
 @media print { .titolo-stampa { display: block; } }
+
+/* pulsante Accedi sempre visibile in alto a destra */
+.testata { justify-content: space-between; }
+.testata .angolo { margin-left: auto; }
+a.bottone.accedi { display: inline-flex; align-items: center; text-decoration: none; padding: 8px 20px; font-size: 1rem; box-shadow: 0 0 18px rgba(140,29,34,.45); }

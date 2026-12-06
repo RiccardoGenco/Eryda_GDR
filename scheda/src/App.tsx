@@ -25,6 +25,7 @@ function percorso(h: string) {
   if (p[0] === "c" && p[1]) return { campagna: p[1], pg: p[2] === "pg" ? p[3] : undefined };
   if (p[0] === "pg" && p[1]) return { locale: true, pg: p[1] };
   if (p[0] === "locale") return { locale: true };
+  if (p[0] === "accesso") return { accesso: true };
   return {};
 }
 
@@ -33,6 +34,7 @@ export function App() {
   const sessione = useSessione();
   const r = percorso(hash);
 
+  if (r.accesso && (!online || !sessione)) return <Accesso />;
   if (!online || r.locale) return <Personaggi magazzino={magazzinoLocale} pgId={r.pg} base="#/pg/" indietro={online ? "#" : "#"} />;
   if (sessione === undefined) return <Pagina><p className="tenue">Un momento…</p></Pagina>;
   if (!sessione) return <Accesso />;
@@ -62,7 +64,7 @@ function Personaggi({ magazzino, pgId, base, indietro }: { magazzino: Magazzino;
   const pg = pgId ? pgs.find((x) => x.id === pgId) : undefined;
   if (pg) return <Scheda pg={pg} salva={salva} ruolo="locale" campagna={null} personaggi={pgs} fonteMappa={fonteLocale} indietro={online ? "#/locale" : "#"} errore={errore} />;
   return (
-    <Pagina titolo="I personaggi" sopra={online ? <a href={indietro}>← Campagne e accesso</a> : undefined}>
+    <Pagina titolo="I personaggi" angolo={<a className="bottone sigillo accedi" href={online ? indietro : "#/accesso"}>{online ? "Accedi · campagne" : "Accedi"}</a>}>
       <Elenco pgs={pgs} salva={salva} elimina={elimina} base={base} />
       <p className="tenue piccolo">I personaggi sono salvati in questo browser. Esportali in un file per non perderli o per spostarli su un altro dispositivo.</p>
     </Pagina>
@@ -70,7 +72,7 @@ function Personaggi({ magazzino, pgId, base, indietro }: { magazzino: Magazzino;
 }
 
 // ------------------------------------------------------------------ pagine semplici
-function Pagina({ titolo, sopra, children }: { titolo?: string; sopra?: React.ReactNode; children: React.ReactNode }) {
+function Pagina({ titolo, sopra, angolo, children }: { titolo?: string; sopra?: React.ReactNode; angolo?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="pagina">
       <header className="testata">
@@ -79,6 +81,7 @@ function Pagina({ titolo, sopra, children }: { titolo?: string; sopra?: React.Re
           <div className="marchio">ERYDA</div>
           {titolo && <h1>{titolo}</h1>}
         </div>
+        {angolo && <div className="angolo">{angolo}</div>}
       </header>
       {children}
     </div>
@@ -90,10 +93,16 @@ function Accesso() {
   const [stato, setStato] = useState<"" | "invio" | "inviato">("");
   const [errore, setErrore] = useState("");
   return (
-    <Pagina titolo="Entra nella veglia">
+    <Pagina titolo="Entra nella veglia" sopra={<a href="#">← Personaggi</a>}>
       <div className="riquadro accesso">
         <h2>Accesso</h2>
-        {stato === "inviato" ? (
+        {!online ? (
+          <>
+            <p><b>Il login non è ancora attivo.</b> Il sito non è ancora collegato al database delle campagne, quindi per ora non si può entrare.</p>
+            <p className="tenue">Quando sarà attivo, qui scriverai la tua email e riceverai un link per entrare, senza password. Il giocatore vedrà i suoi personaggi da ogni dispositivo; il Master vedrà tutta la campagna e la mappa.</p>
+            <p className="tenue">Intanto la scheda funziona lo stesso: i personaggi restano salvati in questo browser.</p>
+          </>
+        ) : stato === "inviato" ? (
           <p>Ti ho mandato un link a <b>{email}</b>. Aprilo da questo dispositivo per entrare. Se non arriva, guarda nella posta indesiderata.</p>
         ) : (
           <form onSubmit={async (e) => {
@@ -108,7 +117,7 @@ function Accesso() {
           </form>
         )}
       </div>
-      <p className="piccolo"><a href="#/locale">Usa la scheda senza accesso</a> <span className="tenue">(i personaggi restano solo in questo browser)</span></p>
+      <p className="piccolo"><a href={online ? "#/locale" : "#"}>Usa la scheda senza accesso</a> <span className="tenue">(i personaggi restano solo in questo browser)</span></p>
     </Pagina>
   );
 }

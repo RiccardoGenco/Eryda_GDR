@@ -239,23 +239,76 @@ function posaArcani(livello: number) {
 }
 
 // ------------------------------------------------------------------ fumo
-const N_FUMO = 240;
+// Fumo dalle candele spente: particelle libere, ognuna con la sua velocità, che salgono sottili,
+// si torcono nella turbolenza, si allargano e svaniscono. Il vento del mouse spinge solo quelle già in aria.
+const N_FUMO = 420;
 const fumoGeo = new THREE.BufferGeometry();
 const fumoPos = new Float32Array(N_FUMO * 3);
-const fumoVita = new Float32Array(N_FUMO).map(() => Math.random());
+const fumoVel = new Float32Array(N_FUMO * 3);
+const fumoDim = new Float32Array(N_FUMO);
+const fumoAlfa = new Float32Array(N_FUMO);
+const fumoRot = new Float32Array(N_FUMO).map(() => Math.random() * 6.28);
+const fumoGiro = new Float32Array(N_FUMO).map(() => (Math.random() - 0.5) * 1.2);
+const fumoEta = new Float32Array(N_FUMO).fill(1);
+const fumoDurata = new Float32Array(N_FUMO).fill(1);
+const fumoSeme = new Float32Array(N_FUMO).map(() => Math.random() * 100);
 const fumoDa = new Int8Array(N_FUMO).fill(-1);
+let fumoProssimo = 0, fumoAccumulo = 0;
 fumoGeo.setAttribute("position", new THREE.BufferAttribute(fumoPos, 3));
-const puntino = (() => {
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
+fumoGeo.setAttribute("aDim", new THREE.BufferAttribute(fumoDim, 1));
+fumoGeo.setAttribute("aAlfa", new THREE.BufferAttribute(fumoAlfa, 1));
+fumoGeo.setAttribute("aRot", new THREE.BufferAttribute(fumoRot, 1));
+// tessitura: tanti sbuffi sfumati sovrapposti, così ogni particella è una nuvoletta irregolare e senza bordi
+const sbuffo = (() => {
+  const n = 128, c = document.createElement("canvas");
+  c.width = c.height = n;
   const x = c.getContext("2d")!;
-  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, "rgba(255,255,255,0.6)"); g.addColorStop(1, "rgba(255,255,255,0)");
-  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(c);
+  let r = 7;
+  const caso = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let k = 0; k < 26; k++) {
+    const a = caso() * 6.28, d = caso() * n * 0.2, cx = n / 2 + Math.cos(a) * d, cy = n / 2 + Math.sin(a) * d, rr = n * (0.12 + caso() * 0.2);
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
+    g.addColorStop(0, `rgba(255,255,255,${0.10 + caso() * 0.12})`); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(0, 0, n, n);
+  }
+  // bordo sempre trasparente
+  x.globalCompositeOperation = "destination-in";
+  const m = x.createRadialGradient(n / 2, n / 2, n * 0.2, n / 2, n / 2, n / 2);
+  m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = m; x.fillRect(0, 0, n, n);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 })();
-const fumo = new THREE.Points(fumoGeo, new THREE.PointsMaterial({ size: 0.26, map: puntino, transparent: true, depthWrite: false, opacity: 0.07, color: 0xc8c0b6 }));
+const fumoMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { uMappa: { value: sbuffo }, uScala: { value: 400 }, uColore: { value: new THREE.Color(0xb9b2aa) } },
+  vertexShader: `
+    attribute float aDim; attribute float aAlfa; attribute float aRot;
+    uniform float uScala; varying float vAlfa; varying float vRot;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = aDim * uScala / -mv.z;
+      vAlfa = aAlfa; vRot = aRot;
+    }`,
+  fragmentShader: `
+    uniform sampler2D uMappa; uniform vec3 uColore; varying float vAlfa; varying float vRot;
+    void main() {
+      vec2 p = gl_PointCoord - 0.5;
+      float c = cos(vRot), s = sin(vRot);
+      p = mat2(c, -s, s, c) * p + 0.5;
+      float a = texture2D(uMappa, p).a * vAlfa;
+      if (a < 0.002) discard;
+      gl_FragColor = vec4(uColore, a);
+    }`,
+});
+const fumo = new THREE.Points(fumoGeo, fumoMat);
+fumo.frustumCulled = false;
 scena.add(fumo);
+// rumore liscio per la turbolenza (somma di seni sfasati: economico e senza scatti)
+const turb = (x: number, y: number, t: number, s: number) =>
+  Math.sin(y * 3.1 + t * 0.9 + s) * 0.6 + Math.sin(y * 7.3 - t * 1.7 + s * 2.1 + x * 4) * 0.3 + Math.sin(y * 13.7 + t * 2.3 + s * 0.7) * 0.12;
 
 // ------------------------------------------------------------------ etichette HTML sopra la scena
 etichette.innerHTML = `<div class="et" data-et="vita"></div><div class="et" data-et="cera"></div><div class="et" data-et="arcano" style="opacity:0"></div>`;
@@ -381,21 +434,52 @@ function disegna(t: number, dt: number) {
   // fumo dalle candele spente
   if (!fermo) {
     const spente = candele.map((c, i) => (c.acc === 0 ? i : -1)).filter((i) => i >= 0);
+    const passo = Math.min(dt, 0.05);
+    // nuove particelle: un filo continuo per ogni candela spenta
+    fumoAccumulo += passo * spente.length * 38;
+    while (fumoAccumulo >= 1 && spente.length) {
+      fumoAccumulo -= 1;
+      const p = fumoProssimo; fumoProssimo = (fumoProssimo + 1) % N_FUMO;
+      const ci = spente[Math.floor(Math.random() * spente.length)];
+      const c = candele[ci], w = c.gruppo.position;
+      fumoDa[p] = ci;
+      fumoPos[p * 3] = w.x + (Math.random() - 0.5) * 0.01;
+      fumoPos[p * 3 + 1] = w.y + c.hAnim + 0.03;
+      fumoPos[p * 3 + 2] = w.z + (Math.random() - 0.5) * 0.01;
+      fumoVel[p * 3] = (Math.random() - 0.5) * 0.02;
+      fumoVel[p * 3 + 1] = 0.22 + Math.random() * 0.1;
+      fumoVel[p * 3 + 2] = (Math.random() - 0.5) * 0.02;
+      fumoEta[p] = 0;
+      fumoDurata[p] = 2.6 + Math.random() * 1.8;
+      fumoSeme[p] = Math.random() * 100;
+    }
+    if (!spente.length) fumoAccumulo = 0;
     for (let p = 0; p < N_FUMO; p++) {
-      fumoVita[p] += dt * 0.35;
-      if (fumoVita[p] >= 1 || fumoDa[p] < 0) {
-        if (!spente.length) { fumoPos[p * 3 + 1] = -10; fumoDa[p] = -1; continue; }
-        fumoDa[p] = spente[p % spente.length];
-        fumoVita[p] = fumoVita[p] % 1;
-      }
-      const c = candele[fumoDa[p]];
-      const q = fumoVita[p];
-      const w = c.gruppo.position;
-      fumoPos[p * 3] = w.x + Math.sin(q * 9 + p) * q * 0.12 + vento * q * 0.3;
-      fumoPos[p * 3 + 1] = w.y + c.hAnim + 0.05 + q * 1.1;
-      fumoPos[p * 3 + 2] = w.z + Math.cos(q * 7 + p) * q * 0.08;
+      if (fumoEta[p] >= 1) { fumoAlfa[p] = 0; fumoDim[p] = 0; continue; }
+      fumoEta[p] += passo / fumoDurata[p];
+      const q = Math.min(1, fumoEta[p]);
+      const y = fumoPos[p * 3 + 1];
+      // turbolenza: debole vicino allo stoppino (filo dritto), forte più in alto (il filo si spezza in volute)
+      const forza = 0.05 + q * q * 0.9;
+      fumoVel[p * 3] += turb(fumoPos[p * 3 + 2], y, t, fumoSeme[p]) * forza * passo + vento * 0.35 * passo;
+      fumoVel[p * 3 + 2] += turb(fumoPos[p * 3], y + 5, t, fumoSeme[p] + 3) * forza * 0.7 * passo;
+      // salita che rallenta, attrito laterale
+      fumoVel[p * 3 + 1] *= 1 - 0.35 * passo;
+      fumoVel[p * 3] *= 1 - 0.6 * passo;
+      fumoVel[p * 3 + 2] *= 1 - 0.6 * passo;
+      fumoPos[p * 3] += fumoVel[p * 3] * passo;
+      fumoPos[p * 3 + 1] += fumoVel[p * 3 + 1] * passo;
+      fumoPos[p * 3 + 2] += fumoVel[p * 3 + 2] * passo;
+      fumoRot[p] += fumoGiro[p] * passo;
+      // sottile in basso, si apre salendo; compare in fretta e svanisce lentamente
+      fumoDim[p] = 0.035 + q * 0.42;
+      fumoAlfa[p] = Math.min(1, q * 10) * Math.pow(1 - q, 1.6) * (0.42 - q * 0.2);
     }
     fumoGeo.attributes.position.needsUpdate = true;
+    fumoGeo.attributes.aDim.needsUpdate = true;
+    fumoGeo.attributes.aAlfa.needsUpdate = true;
+    fumoGeo.attributes.aRot.needsUpdate = true;
+    fumoMat.uniforms.uScala.value = (renderer?.domElement.height ?? 800) * 0.5 * camera.projectionMatrix.elements[5];
   }
   // la stanza si fa più buia con meno candele accese
   (scena.fog as THREE.FogExp2).density = 0.06 + 0.06 * (1 - luceTot / 11);

@@ -99,6 +99,7 @@ export function Scheda({ pg, salva, ruolo, campagna, personaggi, fonteMappa, ind
           <span className="spazio" />
           {ruolo !== "locale" && <span className={`ruolo-etichetta ${ruolo}`}>{master ? "Master" : "Giocatore"}</span>}
           {onEsci && <button className="link" onClick={onEsci}>Esci</button>}
+          {ruolo === "locale" && <a className="bottone sigillo accedi" href="#/accesso">Accedi</a>}
         </div>
         <div className="nome-blocco">
           <p className="marchio">Eryda · la veglia di</p>
