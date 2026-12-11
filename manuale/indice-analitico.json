@@ -1,0 +1,16 @@
+[
+ ["Abilità", [22]], ["Arcani maggiori, livelli", [36]], ["Aretai, Eldhari, Hrimir, Mavarani, Nerei, Saahri", [13, 19]],
+ ["Armature e scudi", [30, 46]], ["Armi", [45]], ["Attacco, Difesa, Agilità", [23]], ["Attivazione", [38]],
+ ["Calendario, feste", [10, 14]], ["Combattimento, round", [30]], ["Concentrazione", [30]], ["Condizioni", [33]],
+ ["Contraccolpi", [40]], ["Creazione del personaggio", [18, 26]], ["Crescita", [36]], ["Cure", [32, 38]],
+ ["Demoni", [11, 17]], ["Draghi", [12, 17]], ["Elementi e Modi", [21]], ["Equipaggiamento", [25]], ["Fazioni", [15]],
+ ["Ferite, ferita grave", [32]], ["Follia", [33]], ["Incantesimi, liste", [44, "incantesimi"]], ["Incantesimi di gruppo", [42]],
+ ["Intrighi, leve", [35]], ["Invisibili", [14]], ["Lingue, leggi, classi sociali", [14]], ["Magia: come funziona", [37]],
+ ["Manovre", [31]], ["Matto", [8]], ["Monete", [14, 25]], ["Nido del Drago", [12, 17]], ["Oggetti magici, catalizzatori", [48]],
+ ["Oggetti, servizi, prezzi", [47]], ["Ordine dei Templari", [10, 15]], ["Origine", [19]], ["Patti, voti, sangue, fede", [41]],
+ ["Pose", [31]], ["Pose dei popoli", [19]], ["Promessa, determinazione", [29]], ["Punti di creazione e di livello", [18, 36]],
+ ["Regioni", [12]], ["Re-Dio", [11, 16]], ["Ribelli, maghi liberi", [15]], ["Riserva magica", [39]],
+ ["Schermo, Schermo magico", [30, 38]], ["Segno", [20]], ["Sigilli, contromagia", [43]], ["Sovrani, i tre fratelli", [8]],
+ ["Storia", [11]], ["Tecniche", [31, 38]], ["Tempra", [24, 32]], ["Tiro, difficoltà", [27]], ["Tiri contrastati", [28]],
+ ["Tradizioni", [38]], ["Viaggio, sopravvivenza", [34]]
+]

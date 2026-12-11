@@ -3,7 +3,7 @@ name: Pubblica la scheda
 on:
   push:
     branches: [main]
-    paths: ["dati/**", "regole/**", "scheda/**", "package.json", "package-lock.json"]
+    paths: ["dati/**", "regole/**", "scheda/**", "manuale/**", "package.json", "package-lock.json"]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,7 @@ jobs:
           # solo indirizzo e chiave pubblica (anon): mai la chiave service_role
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      - run: node manuale/costruisci.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: scheda/dist

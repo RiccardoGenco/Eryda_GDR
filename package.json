@@ -8,8 +8,9 @@
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present && npm run manuale",
     "scheda": "npm run dev --workspace scheda",
-    "prova:database": "node supabase/prova-regole.mjs"
+    "prova:database": "node supabase/prova-regole.mjs",
+    "manuale": "node manuale/costruisci.mjs"
   }
 }

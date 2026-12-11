@@ -860,12 +860,12 @@
     "sblocco_livello": 20
   },
   {
-    "id": "il_ricordo_delle_ere",
-    "nome": "Il ricordo delle ere",
+    "id": "il_ricordo_piu_antico",
+    "nome": "Il ricordo più antico",
     "livello": "occulta",
     "popolo": "eldhari",
     "ruolo": null,
-    "effetto": "per un round agisci come la tua vita in un'era passata: il narratore ti dà una capacità che avevi allora",
+    "effetto": "per un round riaffiora in te una capacità dimenticata: il narratore ti dice quale",
     "prezzo": "caselle di determinazione, impegnate una volta per scontro",
     "sblocco_livello": 20
   },

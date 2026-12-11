@@ -41,6 +41,27 @@ npm run build     # build di regole e scheda
 
 L'archivio contiene solo il materiale per i giocatori (Parti III–VI del manuale e gli incantesimi). Bestiario, Guida del Master, avventura e contraccolpi non sono qui.
 
+## Manuale e popoli
+
+Il sito ha due sezioni pubbliche, senza login: **Manuale** (`/manuale/`) e **Popoli** (`/popoli/`).
+Contengono solo la parte per i giocatori: Parti I–VI, glossario, tabelle riassuntive, scheda da copiare e incantesimi. Bestiario, Guida del Master, avventura e contraccolpi non entrano mai nel repository.
+
+| File | Cosa contiene |
+| --- | --- |
+| `manuale/capitoli/*.md` | un file per capitolo: è il testo pubblicato |
+| `manuale/indice.json` | parti e capitoli, nell'ordine dell'indice laterale |
+| `manuale/indice-analitico.json` | le voci dell'indice analitico, solo verso capitoli pubblici |
+| `manuale/costruisci.mjs` | genera le pagine in `scheda/dist` (dopo la build della scheda) |
+| `manuale/guardia.json` | impronte delle frasi riservate al Master: se una pagina le contiene, la build si ferma |
+
+Le pagine dei popoli si generano da `dati/popoli.json`, `dati/pose.json`, `dati/lingue.json` e dalle schede delle regioni del capitolo 12; il ritratto è `scheda/public/popoli/<id>.webp` (se manca, una carta con l'iniziale).
+Per aggiornare i capitoli dal documento di lavoro: esportarlo in Markdown e lanciare `python strumenti/estrai_manuale.py`.
+
+```sh
+npm run build     # scheda, poi manuale e popoli in scheda/dist
+npx vite preview --outDir scheda/dist   # oppure qualsiasi server statico su scheda/dist
+```
+
 ## Login e campagne
 
 Con il login (nome e password, senza email da confermare) ogni giocatore vede solo i suoi personaggi; il Master vede tutta la campagna e scopre la mappa a pennello.

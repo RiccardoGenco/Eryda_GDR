@@ -1,0 +1,358 @@
+{
+  "parti": [
+    {
+      "numero": "Parte I",
+      "titolo": "Introduzione",
+      "capitoli": [
+        {
+          "numero": 1,
+          "titolo": "Benvenuti a Eryda",
+          "file": "01-benvenuti-a-eryda",
+          "bozza": false
+        },
+        {
+          "numero": 2,
+          "titolo": "I quattro pilastri",
+          "file": "02-i-quattro-pilastri",
+          "bozza": false
+        },
+        {
+          "numero": 3,
+          "titolo": "Cos'è un gioco di ruolo",
+          "file": "03-cos-e-un-gioco-di-ruolo",
+          "bozza": true
+        },
+        {
+          "numero": 4,
+          "titolo": "Come usare questo libro",
+          "file": "04-come-usare-questo-libro",
+          "bozza": false
+        },
+        {
+          "numero": 5,
+          "titolo": "Tono e ispirazioni",
+          "file": "05-tono-e-ispirazioni",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": "Parte II",
+      "titolo": "Il mondo",
+      "capitoli": [
+        {
+          "numero": 6,
+          "titolo": "Il Sogno e i Tre Cerchi",
+          "file": "06-il-sogno-e-i-tre-cerchi",
+          "bozza": false
+        },
+        {
+          "numero": 7,
+          "titolo": "La volontà e il prezzo",
+          "file": "07-la-volonta-e-il-prezzo",
+          "bozza": false
+        },
+        {
+          "numero": 8,
+          "titolo": "Gli Antichi e il Matto",
+          "file": "08-gli-antichi-e-il-matto",
+          "bozza": false
+        },
+        {
+          "numero": 9,
+          "titolo": "I Dodici e la Tredicesima",
+          "file": "09-i-dodici-e-la-tredicesima",
+          "bozza": false
+        },
+        {
+          "numero": 10,
+          "titolo": "L'Ordine dei Templari e la religione quotidiana",
+          "file": "10-l-ordine-dei-templari-e-la-religione-quotidiana",
+          "bozza": false
+        },
+        {
+          "numero": 11,
+          "titolo": "Storia e cronologia",
+          "file": "11-storia-e-cronologia",
+          "bozza": true
+        },
+        {
+          "numero": 12,
+          "titolo": "Le terre di Eryda",
+          "file": "12-le-terre-di-eryda",
+          "bozza": false
+        },
+        {
+          "numero": 13,
+          "titolo": "I popoli",
+          "file": "13-i-popoli",
+          "bozza": true
+        },
+        {
+          "numero": 14,
+          "titolo": "La società",
+          "file": "14-la-societa",
+          "bozza": false
+        },
+        {
+          "numero": 15,
+          "titolo": "Fazioni e poteri",
+          "file": "15-fazioni-e-poteri",
+          "bozza": false
+        },
+        {
+          "numero": 16,
+          "titolo": "Il Re-Dio",
+          "file": "16-il-re-dio",
+          "bozza": false
+        },
+        {
+          "numero": 17,
+          "titolo": "Creature e presenze",
+          "file": "17-creature-e-presenze",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": "Parte III",
+      "titolo": "Il personaggio",
+      "capitoli": [
+        {
+          "numero": 18,
+          "titolo": "Creare un personaggio, passo per passo",
+          "file": "18-creare-un-personaggio-passo-per-passo",
+          "bozza": true
+        },
+        {
+          "numero": 19,
+          "titolo": "Popolo e origine",
+          "file": "19-popolo-e-origine",
+          "bozza": false
+        },
+        {
+          "numero": 20,
+          "titolo": "Il segno",
+          "file": "20-il-segno",
+          "bozza": false
+        },
+        {
+          "numero": 21,
+          "titolo": "Elementi e Modi",
+          "file": "21-elementi-e-modi",
+          "bozza": false
+        },
+        {
+          "numero": 22,
+          "titolo": "Le abilità",
+          "file": "22-le-abilita",
+          "bozza": false
+        },
+        {
+          "numero": 23,
+          "titolo": "Attacco, Difesa e Agilità",
+          "file": "23-attacco-difesa-e-agilita",
+          "bozza": false
+        },
+        {
+          "numero": 24,
+          "titolo": "Punti vita, Tempra, determinazione",
+          "file": "24-punti-vita-tempra-determinazione",
+          "bozza": false
+        },
+        {
+          "numero": 25,
+          "titolo": "Equipaggiamento iniziale",
+          "file": "25-equipaggiamento-iniziale",
+          "bozza": false
+        },
+        {
+          "numero": 26,
+          "titolo": "Un personaggio d'esempio",
+          "file": "26-un-personaggio-d-esempio",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": "Parte IV",
+      "titolo": "Le regole",
+      "capitoli": [
+        {
+          "numero": 27,
+          "titolo": "Il tiro",
+          "file": "27-il-tiro",
+          "bozza": false
+        },
+        {
+          "numero": 28,
+          "titolo": "Tiri contrastati",
+          "file": "28-tiri-contrastati",
+          "bozza": false
+        },
+        {
+          "numero": 29,
+          "titolo": "La promessa e il Giuramento",
+          "file": "29-la-promessa-e-il-giuramento",
+          "bozza": false
+        },
+        {
+          "numero": 30,
+          "titolo": "Il combattimento",
+          "file": "30-il-combattimento",
+          "bozza": false
+        },
+        {
+          "numero": 31,
+          "titolo": "Pose, manovre e tecniche",
+          "file": "31-pose-manovre-e-tecniche",
+          "bozza": false
+        },
+        {
+          "numero": 32,
+          "titolo": "Ferite, fatica e guarigione",
+          "file": "32-ferite-fatica-e-guarigione",
+          "bozza": false
+        },
+        {
+          "numero": 33,
+          "titolo": "Condizioni",
+          "file": "33-condizioni",
+          "bozza": false
+        },
+        {
+          "numero": 34,
+          "titolo": "Esplorazione e viaggio",
+          "file": "34-esplorazione-e-viaggio",
+          "bozza": false
+        },
+        {
+          "numero": 35,
+          "titolo": "Intrighi e rapporti",
+          "file": "35-intrighi-e-rapporti",
+          "bozza": false
+        },
+        {
+          "numero": 36,
+          "titolo": "Crescita",
+          "file": "36-crescita",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": "Parte V",
+      "titolo": "La magia",
+      "capitoli": [
+        {
+          "numero": 37,
+          "titolo": "Come funziona la magia",
+          "file": "37-come-funziona-la-magia",
+          "bozza": false
+        },
+        {
+          "numero": 38,
+          "titolo": "Lanciare un incantesimo al tavolo",
+          "file": "38-lanciare-un-incantesimo-al-tavolo",
+          "bozza": false
+        },
+        {
+          "numero": 39,
+          "titolo": "La riserva e il prezzo",
+          "file": "39-la-riserva-e-il-prezzo",
+          "bozza": false
+        },
+        {
+          "numero": 40,
+          "titolo": "I contraccolpi",
+          "file": "40-i-contraccolpi",
+          "bozza": false
+        },
+        {
+          "numero": 41,
+          "titolo": "Patti, voti, sangue e fede",
+          "file": "41-patti-voti-sangue-e-fede",
+          "bozza": false
+        },
+        {
+          "numero": 42,
+          "titolo": "Incantesimi di gruppo",
+          "file": "42-incantesimi-di-gruppo",
+          "bozza": false
+        },
+        {
+          "numero": 43,
+          "titolo": "Sigilli e contromagia",
+          "file": "43-sigilli-e-contromagia",
+          "bozza": false
+        },
+        {
+          "numero": 44,
+          "titolo": "Gli incantesimi",
+          "file": "44-gli-incantesimi",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": "Parte VI",
+      "titolo": "Equipaggiamento",
+      "capitoli": [
+        {
+          "numero": 45,
+          "titolo": "Armi",
+          "file": "45-armi",
+          "bozza": false
+        },
+        {
+          "numero": 46,
+          "titolo": "Armature e scudi",
+          "file": "46-armature-e-scudi",
+          "bozza": false
+        },
+        {
+          "numero": 47,
+          "titolo": "Oggetti, servizi e prezzi",
+          "file": "47-oggetti-servizi-e-prezzi",
+          "bozza": false
+        },
+        {
+          "numero": 48,
+          "titolo": "Oggetti magici e catalizzatori",
+          "file": "48-oggetti-magici-e-catalizzatori",
+          "bozza": false
+        }
+      ]
+    },
+    {
+      "numero": null,
+      "titolo": "Appendici",
+      "capitoli": [
+        {
+          "numero": null,
+          "titolo": "Glossario",
+          "file": "glossario",
+          "bozza": false
+        },
+        {
+          "numero": null,
+          "titolo": "Incantesimi",
+          "file": "incantesimi",
+          "bozza": true
+        },
+        {
+          "numero": null,
+          "titolo": "Tabelle riassuntive",
+          "file": "tabelle",
+          "bozza": false
+        },
+        {
+          "numero": null,
+          "titolo": "Scheda del personaggio",
+          "file": "scheda",
+          "bozza": true
+        }
+      ]
+    }
+  ]
+}

@@ -78,7 +78,7 @@ function Pagina({ titolo, sopra, angolo, children }: { titolo?: string; sopra?: 
       <header className="testata">
         <div>
           {sopra && <div className="piccolo">{sopra}</div>}
-          <div className="marchio">ERYDA</div>
+          <div className="marchio">ERYDA <nav className="sito-nav"><a href="manuale/">Manuale</a><a href="popoli/">Popoli</a></nav></div>
           {titolo && <h1>{titolo}</h1>}
         </div>
         {angolo && <div className="angolo">{angolo}</div>}

@@ -12,7 +12,7 @@
       "Tobia",
       "Bastian"
     ],
-    "magia": "Rispettano la magia divina, perché è quella dei Templari. Diffidano dell'occulta, perché i primi demoni erano maghi ribelli e l'impero la perseguita.",
+    "magia": "Rispettano la magia divina, perché è quella dei Templari. Diffidano dell'occulta, perché l'impero la perseguita.",
     "giocabile": true,
     "da_decidere": [
       "Q_LINGUE"
@@ -22,7 +22,7 @@
     "id": "eldhari",
     "nome": "Eldhari",
     "detto": "gli elfi",
-    "descrizione": "Il primo popolo ricordato. Sono i custodi della memoria: essendo i primi, ricordano in modo confuso le ere precedenti. Non sanno del ciclo, ma alcuni loro canti parlano di un impero uguale a quello di Shion. Sono alti e sottili, con la pelle venata come il legno; le venature crescono con l'età. Nomi tipici: Ylwen, Aenra, Sethiel; Kaelun, Vaerin, Ithar.",
+    "descrizione": "Il primo popolo ricordato. Sono i custodi della memoria: essendo i primi, ricordano in modo confuso i tempi più antichi. Sono alti e sottili, con la pelle venata come il legno; le venature crescono con l'età. Nomi tipici: Ylwen, Aenra, Sethiel; Kaelun, Vaerin, Ithar.",
     "nomi_tipici": [
       "Ylwen",
       "Aenra",
