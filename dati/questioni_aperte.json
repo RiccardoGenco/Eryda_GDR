@@ -123,9 +123,10 @@
       27,
       30
     ],
-    "stato": "proposta",
+    "stato": "decisa",
     "proposta": "Il critico colpisce sempre, anche contro uno Schermo altissimo, e i dadi di danno si tirano due volte: è lo stesso effetto di una casella di determinazione su un colpo (cap. 29), così resta nella scala che il manuale già usa. Il margine si conta normalmente. Gli incantesimi non fanno critico.",
-    "alternativa": "Il critico aggiunge solo +1 dado: più prudente, ma con 1 probabilità su 36 si sentirebbe poco."
+    "alternativa": "Il critico aggiunge solo +1 dado: più prudente, ma con 1 probabilità su 36 si sentirebbe poco.",
+    "decisione": "In combattimento 1-1 colpisce sempre, anche contro uno Schermo altissimo, e il valore dei dadi di danno raddoppia (si tirano una volta e il totale dei dadi si moltiplica per 2; margine e danno fisso non raddoppiano). Gli incantesimi non fanno critico."
   },
   {
     "id": "Q_OGGETTI",
@@ -134,7 +135,8 @@
     "capitoli": [
       47
     ],
-    "stato": "proposta",
-    "proposta": "Una lista di circa 40 voci (oggetti.json, \"proposta\": true), con prezzi tarati sui cinque del manuale: la paga di un bracciante (1 scudo al giorno) è la misura, un pasto 2 chiodi, una notte 5 chiodi, un cavallo 5 corone. Gli effetti al tavolo usano solo le regole che esistono (difficoltà, abilità, Tempra nei luoghi estremi), e mai più di +1 o −2."
+    "stato": "decisa",
+    "proposta": "Una lista di circa 40 voci (oggetti.json, \"proposta\": true), con prezzi tarati sui cinque del manuale: la paga di un bracciante (1 scudo al giorno) è la misura, un pasto 2 chiodi, una notte 5 chiodi, un cavallo 5 corone. Gli effetti al tavolo usano solo le regole che esistono (difficoltà, abilità, Tempra nei luoghi estremi), e mai più di +1 o −2.",
+    "decisione": "Approvata la lista proposta di oggetti d'avventura, viaggi, cavalcature, alloggi e servizi, con i prezzi tarati sulla paga di un bracciante (1 scudo al giorno)."
   }
 ]

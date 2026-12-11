@@ -27,4 +27,4 @@ Le difficoltà variano in base all'azione e alle statistiche del personaggio, e 
 
 **Quando si tira.** Si tira solo se fallire cambia qualcosa. Se il personaggio ha tempo, calma e nessuno lo ostacola, riesce senza tirare: scalare un muretto, cercare in una stanza con calma, contrattare al mercato. Si tira quando c'è un rischio, una fretta, o qualcuno contro.
 
-**I doppi.** I doppi contano solo nei tiri di determinazione (capitolo 29): lì il sogno vacilla. Negli altri tiri un doppio è un tiro come un altro, salvo in combattimento, dove 1-1 è critico e 6-6 fallisce sempre.
+**I doppi.** I doppi contano solo nei tiri di determinazione (capitolo 29): lì il sogno vacilla. Negli altri tiri un doppio è un tiro come un altro, salvo in combattimento, dove 1-1 è critico (colpisce sempre e il valore dei dadi di danno raddoppia) e 6-6 fallisce sempre.

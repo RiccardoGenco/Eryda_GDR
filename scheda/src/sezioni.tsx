@@ -297,7 +297,7 @@ export function Combattimento({ pg, v, d, aggiorna }: Ctx) {
             <tr><td>Parata con Armi pesanti + Agilità</td><td className="num">{d.schermoFisico.parataArmiPesanti}</td><td>Percezione: vedere l'inganno (illusioni, charme)</td><td className="num">{d.schermoMagico.percezione}</td></tr>
           </tbody>
         </table>
-        <p className="tenue piccolo">4 punti azione a round. Attaccare 2, muoversi 1, cambiare posa 1. Si colpisce con 2d6 sotto il valore meno lo Schermo del bersaglio; 1-1 è critico, 6-6 fallisce sempre.</p>
+        <p className="tenue piccolo">4 punti azione a round. Attaccare 2, muoversi 1, cambiare posa 1. Si colpisce con 2d6 sotto il valore meno lo Schermo del bersaglio; 1-1 è critico (colpisce sempre, dadi di danno ×2), 6-6 fallisce sempre.</p>
       </Riquadro>
 
       <Riquadro titolo="Armi">
@@ -575,7 +575,7 @@ export function Equipaggiamento({ pg, aggiorna }: Ctx) {
             voci={[
               ...[...A.oggetti].sort((a, b) => a.categoria.localeCompare(b.categoria)).map((o) => ({
                 id: o.id, testo: o.nome, gruppo: o.categoria, destra: o.prezzo,
-                dettaglio: [o.effetto, o.proposta && "proposta, da confermare"].filter(Boolean).join(" · ") || undefined,
+                dettaglio: [o.effetto, false].filter(Boolean).join(" · ") || undefined,
               })),
               ...A.oggettiMagici.map((o) => ({ id: o.id, testo: o.tipo, gruppo: "Oggetti magici", dettaglio: `${o.cosa}. ${o.al_tavolo}` })),
             ]} />

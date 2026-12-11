@@ -11,12 +11,13 @@ describe("attacco", () => {
     expect(e.dadiDanno).toBe(2); // 3 − Difesa 1
     expect(e.danno).toBe(2 + 4 + 5);
   });
-  it("in pareggio manca; 6-6 fallisce sempre; 1-1 è critico e raddoppia i dadi", () => {
+  it("in pareggio manca; 6-6 fallisce sempre; 1-1 è critico e raddoppia il valore dei dadi", () => {
     expect(risolviAttacco({ valore: 9, schermo: 2, dadi: 3 }, [3, 4]).colpito).toBe(false);
     expect(risolviAttacco({ valore: 20, schermo: 0, dadi: 3 }, [6, 6]).colpito).toBe(false);
-    const c = risolviAttacco({ valore: 3, schermo: 5, dadi: 2 }, [1, 1], [1, 1, 1, 1] as Dado[]);
+    const c = risolviAttacco({ valore: 3, schermo: 5, dadi: 2, danno: 1 }, [1, 1], [3, 5] as Dado[]);
     expect(c.critico && c.colpito).toBe(true);
-    expect(c.dadiDanno).toBe(4);
+    expect(c.dadiDanno).toBe(2);
+    expect(c.danno).toBe(0 + (3 + 5) * 2 + 1); // margine 0, dadi raddoppiati, danno fisso no
   });
   it("le pose cambiano dadi e colpire; scudo e Mirare il bersaglio", () => {
     expect(risolviAttacco({ valore: 9, schermo: 2, dadi: 3, posa: "colpi_possenti" }, [1, 2]).dadiDanno).toBe(4);

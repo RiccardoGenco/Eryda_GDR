@@ -59,7 +59,7 @@ export interface EsitoAttacco {
 
 /**
  * 2d6 sotto il valore − Schermo (+ scudo, posa, modificatori). 1-1 critico, 6-6 fallisce sempre.
- * Danno = margine + dadi (arma + Attacco − Difesa) + danno fisso. Critico: i dadi si tirano due volte (proposta Q_CRITICO).
+ * Danno = margine + dadi (arma + Attacco − Difesa) + danno fisso. Critico: colpisce sempre e il valore dei dadi di danno raddoppia (Q_CRITICO).
  */
 export function risolviAttacco(at: Attacco, tiro: [Dado, Dado] = [tiraD6(), tiraD6()], dadiDanno?: Dado[]): EsitoAttacco {
   const posa = at.posa ? EFFETTI_POSA[at.posa] ?? {} : {};
@@ -76,14 +76,15 @@ export function risolviAttacco(at: Attacco, tiro: [Dado, Dado] = [tiraD6(), tira
   const colpito = partito && !fallimentoCerto && (critico || somma < bersaglio);
   const margine = colpito ? Math.max(0, bersaglio - somma) : 0;
   sp.push(`tiro ${tiro[0]}+${tiro[1]} = ${somma}${critico ? ": critico" : fallimentoCerto ? ": 6-6, fallisce sempre" : colpito ? `: colpito, margine ${margine}` : ": mancato"}`);
-  const nDadi = Math.max(0, at.dadi + (posa.dadi ?? 0) - (at.difesa ?? 0)) * (critico ? 2 : 1);
+  const nDadi = Math.max(0, at.dadi + (posa.dadi ?? 0) - (at.difesa ?? 0));
   let dadiTirati: Dado[] = [];
   let danno = 0;
   if (colpito) {
     dadiTirati = dadiDanno ? dadiDanno.slice(0, nDadi) : tiraDadi(nDadi);
     const fisso = (at.danno ?? 0) + (posa.danno ?? 0);
-    danno = margine + dadiTirati.reduce((t, d) => t + d, 0) + fisso;
-    sp.push(`danno ${margine} + ${nDadi}d6 [${dadiTirati.join(", ")}]${fisso ? ` + ${fisso}` : ""} = ${danno}${at.difesa ? ` (Difesa −${at.difesa} dadi)` : ""}`);
+    const sommaDadi = dadiTirati.reduce((t, d) => t + d, 0) * (critico ? 2 : 1);
+    danno = margine + sommaDadi + fisso;
+    sp.push(`danno ${margine} + ${nDadi}d6 [${dadiTirati.join(", ")}]${critico ? " × 2 (critico)" : ""}${fisso ? ` + ${fisso}` : ""} = ${danno}${at.difesa ? ` (Difesa −${at.difesa} dadi)` : ""}`);
   }
   return { tiro, bersaglio, colpito, partito, critico, fallimentoCerto, margine, dadiDanno: nDadi, dadiTirati, danno, spiegazione: sp };
 }

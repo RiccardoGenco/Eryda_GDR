@@ -2,7 +2,7 @@
 
 **Lo schermo del Master.** Le regole che servono al tavolo, in una pagina. I dettagli sono nei capitoli indicati.
 
-**Il tiro (27–29).** 2d6 sotto il valore: Elemento + Modo + abilità + difficoltà. Margine = valore − tiro. Si tira solo se fallire cambia qualcosa. Contrastati: vince il margine più alto, il pareggio va alla difesa. I doppi contano solo nella determinazione; in combattimento 1-1 è critico e 6-6 fallisce sempre.
+**Il tiro (27–29).** 2d6 sotto il valore: Elemento + Modo + abilità + difficoltà. Margine = valore − tiro. Si tira solo se fallire cambia qualcosa. Contrastati: vince il margine più alto, il pareggio va alla difesa. I doppi contano solo nella determinazione; in combattimento 1-1 è critico (colpisce sempre, valore dei dadi di danno ×2) e 6-6 fallisce sempre.
 
 | Molto facile | Facile | Agevole | Normale | Arduo | Difficile | Molto difficile |
 | --- | --- | --- | --- | --- | --- | --- |

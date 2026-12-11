@@ -10,7 +10,7 @@
       "2d6 sotto il valore: Elemento + Modo + abilità + difficoltà. Se il risultato è minore del valore, riesce. Margine = valore − tiro.",
       "Si tira solo se fallire cambia qualcosa: con tempo, calma e nessuno contro, si riesce senza tirare.",
       "Tiri contrastati: tirano entrambi, vince il margine più alto; in pareggio vince la difesa.",
-      "I doppi contano solo nei tiri di determinazione. In combattimento 1-1 è critico e 6-6 fallisce sempre."
+      "I doppi contano solo nei tiri di determinazione. In combattimento 1-1 è critico (colpisce sempre e il valore dei dadi di danno raddoppia) e 6-6 fallisce sempre."
     ],
     "tabelle": [
       "difficolta"
