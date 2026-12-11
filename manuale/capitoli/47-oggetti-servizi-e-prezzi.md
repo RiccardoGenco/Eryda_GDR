@@ -1,13 +1,21 @@
 # 47. Oggetti, servizi e prezzi
 
-Le monete dell'Impero: **1 corona d'oro = 10 scudi d'argento = 100 chiodi di rame**. La misura di tutto è la paga di un bracciante: 1 scudo al giorno.
+Le monete dell'Impero: **1 corona d'oro = 10 scudi d'argento = 100 chiodi di rame**.
+
+| Cosa | Prezzo (bozza) |
+| --- | --- |
+| Paga di un bracciante, al giorno | 1 scudo |
+| Un pasto | 2 chiodi |
+| Una notte in locanda | 5 chiodi |
+| Un cavallo | 5 corone |
+| Un incantesimo pagato a un mago | da 1 corona in su |
+
+La misura di tutti i prezzi è la paga di un bracciante: 1 scudo al giorno.
 
 **Vitto e alloggio**
 
 | Cosa | Prezzo | Al tavolo |
 | --- | --- | --- |
-| Un pasto | 2 chiodi | — |
-| Una notte in locanda | 5 chiodi | — |
 | Razioni da viaggio, una settimana | 3 scudi | in un luogo estremo, un giorno con le razioni non costa la Tempra (cap. 34) |
 | Una notte nella sala comune | 2 chiodi | riposo pieno, niente intimità |
 | Una stanza buona, a notte | 2 scudi | riposo pieno, una porta che si chiude |
@@ -18,8 +26,6 @@ Le monete dell'Impero: **1 corona d'oro = 10 scudi d'argento = 100 chiodi di ram
 
 | Cosa | Prezzo | Al tavolo |
 | --- | --- | --- |
-| Paga di un bracciante, al giorno | 1 scudo | — |
-| Un incantesimo pagato a un mago | da 1 corona in su | — |
 | Messaggero, in città | 2 chiodi | — |
 | Messaggero a cavallo, al giorno | 2 scudi | — |
 | Guida, al giorno | 3 scudi | nel suo territorio, Sopravvivenza o Navigazione di gruppo +1 |
@@ -31,7 +37,6 @@ Le monete dell'Impero: **1 corona d'oro = 10 scudi d'argento = 100 chiodi di ram
 
 | Cosa | Prezzo | Al tavolo |
 | --- | --- | --- |
-| Un cavallo | 5 corone | — |
 | Mulo | 2 corone | porta i bagagli di due persone |
 | Cavallo da guerra | 40 corone | non si spaventa in battaglia |
 | Sella e finimenti | 1 corona | — |
