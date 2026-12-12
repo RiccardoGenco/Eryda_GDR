@@ -13,7 +13,7 @@ Archivio delle regole, scheda del personaggio e (in futuro) sito di gioco per **
 | `regole/` | i calcoli in TypeScript: valori, derivati, costi, tetti e crescita, con i test |
 | `scheda/` | la scheda web del personaggio (React), pubblicata su GitHub Pages |
 
-| `supabase/` | schema del database per login, campagne e mappa con nebbia, con la prova delle regole di accesso |
+| `supabase/` | schema del database per login, campagne, mappa con nebbia e tavolo di gioco, con la prova delle regole di accesso |
 
 In arrivo: scheda PDF compilabile.
 
@@ -69,7 +69,7 @@ Le password le custodisce Supabase Auth (cifrate): nessuno, nemmeno il Master, l
 La mappa è divisa in tasselli in un contenitore privato: un giocatore scarica solo i tasselli delle zone già scoperte, quindi ciò che non conosce non arriva mai al suo browser.
 
 Configurazione (una volta sola, nel pannello Supabase):
-1. SQL Editor: eseguire `supabase/schema.sql`, poi `supabase/registrazione.sql`;
+1. SQL Editor: eseguire `supabase/schema.sql`, poi `supabase/registrazione.sql`, poi `supabase/tavolo.sql`;
 2. Authentication > Sign In / Providers > Email: disattivare **Confirm email** (serve solo a chi si registra con una vera email).
 
 Chi si registra con un nome riceve un indirizzo interno `nome@giocatori.eryda.it` che non riceve posta: Supabase rifiuta gli indirizzi inventati in registrazione, quindi l'utente lo crea la funzione `registra` (già confermato, password cifrata).
@@ -77,6 +77,26 @@ Chi si registra con un nome riceve un indirizzo interno `nome@giocatori.eryda.it
 Indirizzo del progetto e chiave pubblica (*publishable*) sono in `scheda/src/nuvola/client.ts`: sono pubblici per costruzione, perché ogni tabella ha le sue regole di accesso. Mai mettere nel repository la chiave segreta o la password del database.
 Con `VITE_SUPABASE_URL=locale` la scheda funziona solo nel browser.
 `npm run prova:database` controlla le regole di accesso su un Postgres in memoria.
+
+## Il tavolo di gioco
+
+Da una campagna, **Al tavolo** apre i dadi condivisi e la griglia di combattimento (`#/c/<campagna>/tavolo`). Tutto è in tempo reale.
+
+**Dadi.** Li tira il database (`tira` in `supabase/tavolo.sql`, numeri casuali crittografici), non il browser: nessuno li trucca dalla console.
+- Test: 2d6 sotto il valore più la difficoltà; con dadi in più si tengono i due più bassi (cap. 27). Il doppio viene segnalato.
+- Attacco: come il test, ma 1-1 è critico e 6-6 fallisce sempre (cap. 30).
+- Danno e libero: somma dei dadi più un fisso. Iniziativa: 1d6 + Agilità.
+- Un tiro **nascosto** lo vedono solo il Master e chi l'ha fatto ("Solo al Master" per i giocatori), finché non lo mostrano a tutti.
+
+**Griglia.** Una scena 3D vista dall'alto e di sbieco: le miniature sono sagome in piedi sulle caselle che si girano verso chi guarda; la vista ruota trascinando o a scatti di 90°, si avvicina con la rotella o con due dita, e c'è la vista dall'alto.
+- Il Master prepara la griglia, aggiunge le pedine (i personaggi della campagna in un colpo, nemici, oggetti di scena), le nasconde, copre e scopre caselle a pennello, carica uno sfondo e decide quando mostrarlo.
+- Un giocatore riceve dal database solo le pedine visibili su caselle scoperte (più la sua) e muove solo la sua: fuori dai round liberamente, nei round solo nel suo turno.
+- Round: "Nuovo round" fa tirare al database l'iniziativa di tutti (1d6 + Agilità) e ridà 4 punti azione; il turno passa in ordine, e il Master può darlo a chiunque (turno spezzato).
+- Proposte, il manuale non parla di griglie (`regole/src/griglia.ts`): **1 casella = 1 metro** (la lancia "colpisce a 2 metri, −1 contro chi ti è accanto", cap. 45, distingue 1 e 2 metri; il Master può cambiare scala); **diagonali alternate da 1 e 2** (il movimento è in metri, cap. 30, e la diagonale vale circa 1,4); **pareggi d'iniziativa** all'Agilità più alta, poi a caso.
+
+**Miniature.** Immagini PNG o WebP di una figura in piedi, meglio con lo sfondo trasparente: il sito le riduce e le salva nell'archivio privato `miniature` di Supabase, mai nel repository. Un giocatore vede solo quelle delle pedine che può vedere; può caricarne di sue e metterle sulla sua pedina. Senza miniatura una pedina è una figura incappucciata del suo colore; gli oggetti di scena prendono la sagoma dal nome (albero, roccia, cassa, muro, fuoco).
+
+Lo sfondo della griglia, quando il Master lo mostra, arriva intero ai giocatori: le caselle coperte lo nascondono a schermo, ma non nel file. Per segreti sulla mappa usare la mappa a nebbia, che è divisa in tasselli.
 
 ## Archivio
 

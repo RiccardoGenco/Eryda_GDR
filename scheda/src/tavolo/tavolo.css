@@ -1,0 +1,70 @@
+/* Il tavolo di gioco: dadi a sinistra, griglia 3D al centro. Stesse variabili della Veglia (veglia.css). */
+.tavolo-pagina { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; padding: 16px max(2vw, 12px) 48px; }
+.tavolo-testa { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.tavolo-testa .marchio { font-family: var(--sc); letter-spacing: .12em; color: var(--tenue); flex: 1; }
+.tavolo { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .tavolo { grid-template-columns: 1fr; } .tavolo .dadi { order: 2; } }
+
+/* dadi */
+.dadi { position: sticky; top: 12px; max-height: calc(100svh - 24px); display: flex; flex-direction: column; gap: 10px; }
+.dadi h2 { margin: 0; }
+.dadi-tipo { flex-wrap: wrap; gap: 4px; }
+.dadi-tipo .bottone, .dadi-tipo .bottone:first-child, .dadi-tipo .bottone:last-child { border-radius: 16px; margin: 0; }
+.dadi-campi { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.dadi-campi .largo { grid-column: 1 / -1; }
+.dadi-campi input, .dadi-campi select { width: 100%; }
+.nascondi { display: flex; gap: 6px; align-items: center; }
+.registro-tiri { list-style: none; margin: 4px 0 0; padding: 0; overflow-y: auto; display: grid; gap: 8px; flex: 1; min-height: 120px; }
+.tiro { border: 1px solid rgba(255,255,255,.08); border-left: 3px solid var(--tenue); border-radius: 8px; padding: 8px 10px; background: rgba(0,0,0,.25); }
+.tiro.riuscito { border-left-color: var(--fiamma); }
+.tiro.fallito { border-left-color: var(--cera-chiara); }
+.tiro.velato { background: repeating-linear-gradient(135deg, rgba(140,29,34,.12) 0 8px, rgba(0,0,0,.25) 8px 16px); }
+.tiro-chi b { color: var(--fiamma); font-weight: 600; }
+.tiro-facce { display: flex; gap: 6px; align-items: center; margin: 6px 0 4px; flex-wrap: wrap; }
+.tiro-facce .dado { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 7px; background: var(--pergamena); color: var(--notte);
+  font: 600 1rem var(--titoli); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.5); }
+.tiro-facce .dado.scartato { opacity: .35; filter: grayscale(1); text-decoration: line-through; }
+.tiro.nuovo .dado { animation: rotola .5s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes rotola { from { transform: translateY(-14px) rotate(-200deg) scale(.6); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tiro.nuovo .dado { animation: none; } }
+.tiro-esito-riga { font-family: var(--sc); font-size: .95rem; }
+.velo-etichetta { margin-left: 8px; font-size: .72rem; padding: 1px 8px; border-radius: 10px; background: var(--cera); color: var(--pergamena); font-family: var(--sc); }
+
+/* griglia */
+.griglia-r { display: flex; flex-direction: column; gap: 10px; }
+.griglia-testa h2 { margin: 0; }
+.griglia-strumenti { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.griglia-strumenti .segmento { margin-left: auto; }
+.griglia-box { position: relative; height: min(72svh, 760px); min-height: 360px; border-radius: 10px; overflow: hidden; border: 1px solid var(--bordo); background: #07080a; }
+.griglia-box canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.griglia-box canvas:active { cursor: grabbing; }
+.griglia-box.pennello canvas { cursor: crosshair; }
+.suggerimento-griglia { margin: 0; }
+.griglia-sotto { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.griglia-sotto h3 { margin: 0 0 6px; }
+.griglia-sotto > div { border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px; }
+
+.ordine { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.ordine li { display: flex; gap: 10px; align-items: center; padding: 4px 8px; border-radius: 6px; }
+.ordine li.di-turno { background: rgba(192,68,74,.25); }
+.ordine li.scelta { outline: 1px solid var(--fiamma); }
+.ordine li.velata { opacity: .6; }
+.ordine li > .link { flex: 1; text-align: left; text-decoration: none; color: var(--pergamena); display: flex; gap: 8px; align-items: center; }
+.pallino-colore { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.6); }
+.pa { letter-spacing: 2px; color: var(--fiamma); font-size: .8rem; }
+
+.pa-riga { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.pa-bottone { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--fiamma); background: transparent; cursor: pointer; padding: 0; }
+.pa-bottone.pieno { background: var(--fiamma); box-shadow: 0 0 8px rgba(240,180,90,.6); }
+.pa-bottone:disabled { cursor: default; opacity: .7; }
+.scegli-mini { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.mini-scelta { height: 48px; min-width: 48px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(0,0,0,.35); color: var(--tenue); cursor: pointer; padding: 2px; font-family: var(--sc); font-size: .75rem; }
+.mini-scelta img { height: 100%; width: auto; display: block; }
+.mini-scelta.attiva { border-color: var(--fiamma); box-shadow: 0 0 0 1px var(--fiamma); }
+.campo.in-riga { display: flex; gap: 6px; align-items: center; }
+
+.mini-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 8px 0; }
+.mini { margin: 0; display: grid; justify-items: center; gap: 2px; padding: 6px; border-radius: 8px; background: rgba(0,0,0,.3); }
+.mini img { height: 90px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
+.mini figcaption { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.scheda-pedina input[type="color"] { height: 40px; padding: 2px; }

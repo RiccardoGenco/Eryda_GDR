@@ -8,6 +8,7 @@ import { campagne, creaCampagna, esci, entra, membri, nomeUtente, registrati, un
 import { Scheda } from "./Scheda";
 import type { InfoCampagna } from "./veglia/Campagna";
 import { fonteLocale } from "./veglia/mappa";
+import { VistaTavolo } from "./tavolo/Tavolo";
 
 function useHash() {
   const [h, setH] = useState(location.hash);
@@ -19,10 +20,10 @@ function useHash() {
   return h;
 }
 
-/** Percorsi: #/pg/<id> (nel browser) · #/locale · #/c/<campagna> · #/c/<campagna>/pg/<id> */
+/** Percorsi: #/pg/<id> (nel browser) · #/locale · #/c/<campagna> · #/c/<campagna>/pg/<id> · #/c/<campagna>/tavolo */
 function percorso(h: string) {
   const p = h.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  if (p[0] === "c" && p[1]) return { campagna: p[1], pg: p[2] === "pg" ? p[3] : undefined };
+  if (p[0] === "c" && p[1]) return { campagna: p[1], pg: p[2] === "pg" ? p[3] : undefined, tavolo: p[2] === "tavolo" };
   if (p[0] === "pg" && p[1]) return { locale: true, pg: p[1] };
   if (p[0] === "locale") return { locale: true };
   if (p[0] === "accesso") return { accesso: true };
@@ -38,6 +39,7 @@ export function App() {
   if (!online || r.locale) return <Personaggi magazzino={magazzinoLocale} pgId={r.pg} base="#/pg/" indietro={online ? "#" : "#"} />;
   if (sessione === undefined) return <Pagina><p className="tenue">Un momento…</p></Pagina>;
   if (!sessione) return <Accesso />;
+  if (r.campagna && r.tavolo) return <VistaTavolo id={r.campagna} utente={sessione.user.id} />;
   if (r.campagna) return <VistaCampagna id={r.campagna} pgId={r.pg} utente={sessione.user.id} />;
   return <Campagne email={nomeUtente(sessione)} />;
 }
@@ -197,7 +199,8 @@ function VistaCampagna({ id, pgId, utente }: { id: string; pgId?: string; utente
   const pg = pgId ? pgs.find((x) => x.id === pgId) : undefined;
   if (pg) return <Scheda pg={pg} salva={salva} ruolo={info.ruolo} campagna={info} personaggi={pgs} fonteMappa={fonte} indietro={`#/c/${id}`} onEsci={() => void esci().then(() => (location.hash = "#"))} errore={errore} />;
   return (
-    <Pagina titolo={info.nome} sopra={<><a href="#">← Campagne</a> · <span className="tenue">{master ? `Sei il Master · codice d'invito ${info.codice}` : "Sei un giocatore"}</span></>}>
+    <Pagina titolo={info.nome} sopra={<><a href="#">← Campagne</a> · <span className="tenue">{master ? `Sei il Master · codice d'invito ${info.codice}` : "Sei un giocatore"}</span></>}
+      angolo={<a className="bottone sigillo" href={`#/c/${id}/tavolo`}>Al tavolo · dadi e griglia</a>}>
       <Elenco pgs={pgs} salva={salva} elimina={elimina} base={`#/c/${id}/pg/`} giocatore={mio?.nome} nomeDi={(p) => info.membri.find((m) => m.utente_id === (p as { proprietario?: string }).proprietario)?.nome} />
       {errore && <p className="errore piccolo">{errore}</p>}
       <PortaDaBrowser salva={salva} />
