@@ -67,7 +67,10 @@ await prova("password corta (deve fallire)", () => ospite(() => q("select regist
 
 // ------------------------------------------------------------------ il tavolo: dadi, griglia, miniature
 const righe = async (u, s, p) => (await come(u, () => q(s, p))).rows;
-const tiro = async (u, args) => (await come(u, () => q("select * from tira($1,$2,$3,$4,$5,$6,$7)", [c.id, ...args]))).rows[0];
+const tiro = async (u, args) => {
+  const segnaposti = ["$1", ...args.map((_, i) => `$${i + 2}`)].join(",");
+  return (await come(u, () => q(`select * from tira(${segnaposti})`, [c.id, ...args]))).rows[0];
+};
 await prova("giocatore tira un test 3d6 (tiene i due più bassi)", async () => {
   const t = await tiro(G, ["test", 3, 9, 0, "Atletica", false]);
   const attesi = [...t.dadi].sort((a, b) => a - b).slice(0, 2);
@@ -104,6 +107,14 @@ await prova("attacco: 1-1 critico e 6-6 fallisce", async () => {
   await q("drop function d6()"); await q("alter function d6_casuale() rename to d6");
   if (!a.critico || !a.riuscito || b.riuscito !== false || !b.doppio) errori++;
   return `1-1 contro 0: ${a.riuscito ? "colpisce" : "manca"}; 6-6 contro 99: ${b.riuscito ? "colpisce" : "manca"}`;
+});
+await prova("incantesimo: 6-6 fallisce, niente critico; danno critico raddoppia i dadi", async () => {
+  await q("alter function d6() rename to d6_casuale"); await q("create or replace function d6() returns int language sql as $$ select 1 $$");
+  const a = await tiro(G, ["incantesimo", 2, 9, -2, "Scintilla", false]);
+  const dd = await tiro(G, ["danno", 3, null, 2, "critico", false, true]);
+  await q("drop function d6()"); await q("alter function d6_casuale() rename to d6");
+  if (a.critico || !a.riuscito || a.margine !== 5 || dd.totale !== 8 || !dd.per_due) errori++;
+  return `attivazione 1-1 contro 7: margine ${a.margine}; danno 3d6 [1,1,1] × 2 + 2 = ${dd.totale}`;
 });
 
 const sc = (await righe(M, "insert into scontri (campagna_id, nome, colonne, righe) values ($1,'Ponte',10,8) returning *", [c.id]))[0];

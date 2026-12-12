@@ -29,6 +29,10 @@ create table if not exists public.tiri (
   creato timestamptz not null default now()
 );
 create index if not exists tiri_campagna on public.tiri (campagna_id, creato desc);
+-- aggiunte dopo la prima versione (si possono rieseguire): incantesimi e danno critico raddoppiato
+alter table public.tiri add column if not exists per_due boolean not null default false;
+alter table public.tiri drop constraint if exists tiri_tipo_check;
+alter table public.tiri add constraint tiri_tipo_check check (tipo in ('test', 'attacco', 'incantesimo', 'danno', 'libero', 'iniziativa'));
 
 -- Un d6 da byte casuali crittografici, scartando i valori che falserebbero la distribuzione.
 create or replace function public.d6() returns int
@@ -45,10 +49,14 @@ end $$;
 -- Tira n dadi e li interpreta con le regole del manuale (cap. 27 e 30):
 --   test: 2d6 (più eventuali dadi in più, si tengono i due più bassi) sotto valore + modificatore; margine = differenza.
 --   attacco: come il test, ma 1-1 è critico (colpisce sempre) e 6-6 fallisce sempre.
---   danno e libero: somma dei dadi + modificatore. iniziativa: 1d6 + modificatore (l'Agilità).
+--   incantesimo: l'attivazione (cap. 38): parte sotto valore + modificatore (malus del gradino R e situazione);
+--     il 6-6 fallisce sempre e non c'è critico.
+--   danno e libero: somma dei dadi + modificatore; con per_due il valore dei dadi raddoppia (critico, cap. 27).
+--   iniziativa: 1d6 + modificatore (l'Agilità).
+drop function if exists public.tira(uuid, text, int, int, int, text, boolean);
 create or replace function public.tira(
   c uuid, tipo text, n int default 2, valore int default null, modificatore int default 0,
-  etichetta text default '', nascosto boolean default false
+  etichetta text default '', nascosto boolean default false, per_due boolean default false
 ) returns public.tiri
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
@@ -59,9 +67,9 @@ declare
   i int;
 begin
   if not e_membro(c) then raise exception 'solo i membri della campagna'; end if;
-  if tipo not in ('test', 'attacco', 'danno', 'libero', 'iniziativa') then raise exception 'tipo di tiro sconosciuto'; end if;
+  if tipo not in ('test', 'attacco', 'incantesimo', 'danno', 'libero', 'iniziativa') then raise exception 'tipo di tiro sconosciuto'; end if;
   if tipo = 'iniziativa' then n := 1; end if;
-  if tipo in ('test', 'attacco') and n < 2 then n := 2; end if;
+  if tipo in ('test', 'attacco', 'incantesimo') and n < 2 then n := 2; end if;
   if n < 1 or n > 20 then raise exception 'da 1 a 20 dadi'; end if;
   for i in 1 .. n loop d := d || d6(); end loop;
 
@@ -76,7 +84,8 @@ begin
   t.critico := false;
   t.doppio := false;
 
-  if tipo in ('test', 'attacco') then
+  t.per_due := tipo = 'danno' and coalesce(per_due, false);
+  if tipo in ('test', 'attacco', 'incantesimo') then
     select array_agg(x order by x) into k from (select x from unnest(d) as x order by x limit 2) s;
     t.tenuti := k;
     t.totale := k[1] + k[2];
@@ -86,7 +95,7 @@ begin
       soglia := valore + t.modificatore;
       if tipo = 'attacco' and k[1] = 1 and k[2] = 1 then
         t.critico := true; t.riuscito := true;
-      elsif tipo = 'attacco' and k[1] = 6 and k[2] = 6 then
+      elsif tipo in ('attacco', 'incantesimo') and k[1] = 6 and k[2] = 6 then
         t.riuscito := false;
       else
         t.riuscito := t.totale < soglia;
@@ -95,11 +104,11 @@ begin
     end if;
   else
     t.tenuti := d;
-    t.totale := (select sum(x) from unnest(d) as x) + t.modificatore;
+    t.totale := (select sum(x) from unnest(d) as x) * (case when t.per_due then 2 else 1 end) + t.modificatore;
   end if;
 
-  insert into tiri (campagna_id, autore_id, autore, tipo, etichetta, dadi, tenuti, modificatore, valore, totale, riuscito, margine, critico, doppio, nascosto)
-  values (t.campagna_id, t.autore_id, t.autore, t.tipo, t.etichetta, t.dadi, t.tenuti, t.modificatore, t.valore, t.totale, t.riuscito, t.margine, t.critico, t.doppio, t.nascosto)
+  insert into tiri (campagna_id, autore_id, autore, tipo, etichetta, dadi, tenuti, modificatore, valore, totale, riuscito, margine, critico, doppio, nascosto, per_due)
+  values (t.campagna_id, t.autore_id, t.autore, t.tipo, t.etichetta, t.dadi, t.tenuti, t.modificatore, t.valore, t.totale, t.riuscito, t.margine, t.critico, t.doppio, t.nascosto, t.per_due)
   returning * into t;
   return t;
 end $$;
@@ -142,6 +151,9 @@ create table if not exists public.scontri (
   creato timestamptz not null default now()
 );
 create index if not exists scontri_campagna on public.scontri (campagna_id, creato desc);
+-- aggiunte dopo la prima versione: il terreno disegnato (mappe pronte) e il seme che lo rende sempre uguale
+alter table public.scontri add column if not exists stile text not null default 'pietra';
+alter table public.scontri add column if not exists semi int not null default 0;
 
 create table if not exists public.pedine (
   id uuid primary key default gen_random_uuid(),

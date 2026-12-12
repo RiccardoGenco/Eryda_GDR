@@ -6,7 +6,12 @@
 @media (max-width: 900px) { .tavolo { grid-template-columns: 1fr; } .tavolo .dadi { order: 2; } }
 
 /* dadi */
-.dadi { position: sticky; top: 12px; max-height: calc(100svh - 24px); display: flex; flex-direction: column; gap: 10px; }
+.lato { position: sticky; top: 12px; max-height: calc(100svh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 900px) { .lato { position: static; max-height: none; } }
+.lato-schede { display: flex; gap: 4px; border-bottom: 1px solid var(--bordo); }
+.lato-schede button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--tenue); font-family: var(--sc); font-size: 1rem; padding: 6px 4px 8px; cursor: pointer; }
+.lato-schede button.attiva { color: var(--fiamma); border-bottom-color: var(--fiamma); }
+.dadi { display: flex; flex-direction: column; gap: 10px; }
 .dadi h2 { margin: 0; }
 .dadi-tipo { flex-wrap: wrap; gap: 4px; }
 .dadi-tipo .bottone, .dadi-tipo .bottone:first-child, .dadi-tipo .bottone:last-child { border-radius: 16px; margin: 0; }
@@ -68,3 +73,35 @@
 .mini img { height: 90px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
 .mini figcaption { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .scheda-pedina input[type="color"] { height: 40px; padding: 2px; }
+
+/* il mio personaggio */
+.mio-pg { display: grid; gap: 10px; }
+.mio-pg > select { width: 100%; }
+.mio-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.mio-testa .nome-pg { margin: 0; font-size: 1.25rem; }
+.contatori { display: grid; gap: 8px; }
+.contatore-testa { display: flex; justify-content: space-between; font-family: var(--sc); }
+.contatore-testa b { color: var(--fiamma); font-size: 1.1rem; }
+.barra { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; margin: 3px 0 5px; }
+.barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--cera), var(--fiamma)); transition: width .3s; }
+.contatore-bottoni { display: flex; gap: 6px; align-items: center; }
+.contatore-bottoni .bottone.tondo.piccolo { width: 34px; min-height: 30px; padding: 0; font-size: .85rem; }
+.dete-riga { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.candela-casella { width: 16px; height: 22px; border-radius: 4px 4px 2px 2px; border: 1px solid rgba(240,180,90,.5); background: rgba(236,230,218,.12); cursor: pointer; padding: 0; }
+.candela-casella.imp { background: var(--fiamma); box-shadow: 0 -4px 8px rgba(240,180,90,.6); }
+.candela-casella.oltre { border-style: dashed; opacity: .6; }
+.valori-rapidi { margin: 0; }
+.mio-blocco { border-top: 1px solid rgba(255,255,255,.08); padding-top: 8px; display: grid; gap: 6px; }
+.mio-blocco h3 { margin: 0; }
+.lista-azioni { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lista-azioni li { padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.25); }
+.lista-azioni li.oltre { border: 1px dashed rgba(192,68,74,.6); }
+.lista-azioni .riga-azioni { margin-top: 4px; }
+.lista-azioni .effetto { margin-top: 2px; }
+.registro-tiri.ultimo { flex: none; min-height: 0; }
+
+/* mappe pronte */
+.mappe-pronte { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 8px 0; }
+.mappa-pronta { text-align: left; display: grid; gap: 2px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.3); color: var(--pergamena); cursor: pointer; font: inherit; }
+.mappa-pronta b { font-family: var(--sc); font-weight: 400; color: var(--fiamma); }
+.mappa-pronta.attiva { border-color: var(--fiamma); box-shadow: 0 0 0 1px var(--fiamma); }

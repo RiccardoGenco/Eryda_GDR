@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { magazzinoCampagna, type PersonaggioOnline } from "../nuvola/magazzino";
 import { campagne, membri, type Campagna } from "../nuvola/sessione";
 import * as T from "../nuvola/tavolo";
+import { MAPPE, STILI } from "./mappe";
+import { MioPersonaggio } from "./MioPersonaggio";
 import { creaScena, type EventiScena, type Scena } from "./scena";
 import "./tavolo.css";
 
@@ -23,11 +25,21 @@ export function VistaTavolo({ id, utente }: { id: string; utente: string }) {
   }, [id]);
   if (info === undefined) return <div className="pagina"><p className="tenue">Un momento…</p></div>;
   if (info === null) return <div className="pagina"><h1>Campagna non trovata</h1><p>Non fai parte di questa campagna. <a href="#">Torna alle campagne</a></p></div>;
-  return <Tavolo info={info} utente={utente} pgs={pgs} />;
+  const salvaPg = async (pg: Personaggio) => {
+    const vecchio = pgs.find((p) => p.id === pg.id);
+    const nuovo = { ...pg, proprietario: vecchio?.proprietario } as PersonaggioOnline;
+    setPgs((l) => l.map((p) => (p.id === pg.id ? nuovo : p)));
+    try { await magazzinoCampagna(id).salva(nuovo); }
+    catch (e) { if (vecchio) setPgs((l) => l.map((p) => (p.id === pg.id ? vecchio : p))); throw e; }
+  };
+  return <Tavolo info={info} utente={utente} pgs={pgs} salvaPg={salvaPg} />;
 }
 
-function Tavolo({ info, utente, pgs }: { info: Info; utente: string; pgs: PersonaggioOnline[] }) {
+function Tavolo({ info, utente, pgs, salvaPg }: { info: Info; utente: string; pgs: PersonaggioOnline[]; salvaPg: (pg: Personaggio) => Promise<void> }) {
   const master = info.ruolo === "master";
+  const [lato, setLato] = useState<"dadi" | "pg">(master ? "dadi" : "pg");
+  const [inRound, setInRound] = useState(false);
+  const [nuovoTiro, setNuovoTiro] = useState<T.Tiro | null>(null);
   return (
     <div className="tavolo-pagina">
       <header className="tavolo-testa">
@@ -36,8 +48,20 @@ function Tavolo({ info, utente, pgs }: { info: Info; utente: string; pgs: Person
         <span className={`ruolo-etichetta ${info.ruolo}`}>{master ? "Master" : "Giocatore"}</span>
       </header>
       <div className="tavolo">
-        <Dadi campagna={info.id} master={master} utente={utente} />
-        <Griglia info={info} utente={utente} pgs={pgs} />
+        <aside className="riquadro lato">
+          <div className="lato-schede" role="tablist">
+            <button role="tab" aria-selected={lato === "pg"} className={lato === "pg" ? "attiva" : ""} onClick={() => setLato("pg")}>{master ? "Personaggi" : "Il mio personaggio"}</button>
+            <button role="tab" aria-selected={lato === "dadi"} className={lato === "dadi" ? "attiva" : ""} onClick={() => setLato("dadi")}>I dadi</button>
+          </div>
+          <div hidden={lato !== "pg"}>
+            <MioPersonaggio campagna={info.id} pgs={pgs} utente={utente} master={master} inRound={inRound} salva={salvaPg} onTiro={setNuovoTiro} />
+            {nuovoTiro && <ol className="registro-tiri ultimo"><RigaTiro t={nuovoTiro} nuovo puoiRivelare={false} onErrore={() => {}} /></ol>}
+          </div>
+          <div hidden={lato !== "dadi"} className="lato-dadi">
+            <Dadi campagna={info.id} master={master} utente={utente} nuovo={nuovoTiro} />
+          </div>
+        </aside>
+        <Griglia info={info} utente={utente} pgs={pgs} onRound={setInRound} />
       </div>
     </div>
   );
@@ -46,7 +70,7 @@ function Tavolo({ info, utente, pgs }: { info: Info; utente: string; pgs: Person
 // ------------------------------------------------------------------ dadi
 const DIFFICOLTA: [string, number][] = [["Molto facile", 4], ["Facile", 2], ["Agevole", 1], ["Normale", 0], ["Arduo", -1], ["Difficile", -2], ["Molto difficile", -4]];
 
-function Dadi({ campagna, master, utente }: { campagna: string; master: boolean; utente: string }) {
+function Dadi({ campagna, master, utente, nuovo }: { campagna: string; master: boolean; utente: string; nuovo: T.Tiro | null }) {
   const [lista, setLista] = useState<T.Tiro[]>([]);
   const [errore, setErrore] = useState("");
   const [tipo, setTipo] = useState<T.TipoTiro>("test");
@@ -60,6 +84,7 @@ function Dadi({ campagna, master, utente }: { campagna: string; master: boolean;
 
   const leggi = useCallback(() => T.tiri(campagna).then((l) => { setLista(l); setErrore(""); }).catch((e) => setErrore((e as Error).message)), [campagna]);
   useEffect(() => { void leggi(); return T.ascoltaTiri(campagna, () => void leggi()); }, [campagna, leggi]);
+  useEffect(() => { if (nuovo) setLista((l) => [nuovo, ...l.filter((x) => x.id !== nuovo.id)]); }, [nuovo]);
 
   const tira = async (t: Parameters<typeof T.tira>[1]) => {
     setInvio(true);
@@ -67,14 +92,13 @@ function Dadi({ campagna, master, utente }: { campagna: string; master: boolean;
     catch (e) { setErrore((e as Error).message); }
     finally { setInvio(false); }
   };
-  const conValore = tipo === "test" || tipo === "attacco";
+  const conValore = tipo === "test" || tipo === "attacco" || tipo === "incantesimo";
   const dadi = conValore ? 2 + extra : tipo === "iniziativa" ? 1 : n;
 
   return (
-    <aside className="riquadro dadi">
-      <h2>I dadi</h2>
+    <div className="dadi">
       <div className="dadi-tipo segmento" role="group" aria-label="Tipo di tiro">
-        {([["test", "Test"], ["attacco", "Attacco"], ["danno", "Danno"], ["libero", "Libero"], ["iniziativa", "Iniziativa"]] as const).map(([k, nome]) => (
+        {([["test", "Test"], ["attacco", "Attacco"], ["incantesimo", "Incantesimo"], ["danno", "Danno"], ["libero", "Libero"], ["iniziativa", "Iniziativa"]] as const).map(([k, nome]) => (
           <button key={k} className="bottone piccolo" aria-pressed={tipo === k} onClick={() => setTipo(k)}>{nome}</button>
         ))}
       </div>
@@ -87,7 +111,7 @@ function Dadi({ campagna, master, utente }: { campagna: string; master: boolean;
             </select>
           </label>
         )}
-        {tipo === "attacco" && <label className="campo">Modificatore<input type="number" value={mod} onChange={(e) => setMod(Number(e.target.value))} title="Già sottratto lo Schermo del bersaglio? Altrimenti mettilo qui, negativo." /></label>}
+        {(tipo === "attacco" || tipo === "incantesimo") && <label className="campo">Modificatore<input type="number" value={mod} onChange={(e) => setMod(Number(e.target.value))} title="Già sottratto lo Schermo del bersaglio? Altrimenti mettilo qui, negativo." /></label>}
         {conValore && <label className="campo">Dadi in più<input type="number" min={0} max={6} value={extra} onChange={(e) => setExtra(Math.max(0, Number(e.target.value)))} title="Si tirano più dadi e si tengono i due più bassi (cap. 27)" /></label>}
         {(tipo === "danno" || tipo === "libero") && <label className="campo">Dadi<input type="number" min={1} max={20} value={n} onChange={(e) => setN(Math.max(1, Math.min(20, Number(e.target.value))))} /></label>}
         {(tipo === "danno" || tipo === "libero" || tipo === "iniziativa") && (
@@ -109,7 +133,7 @@ function Dadi({ campagna, master, utente }: { campagna: string; master: boolean;
         {!lista.length && !errore && <li className="tenue piccolo">Ancora nessun tiro in questa campagna.</li>}
       </ol>
       {master && lista.length > 0 && <button className="link piccolo" onClick={() => confirm("Cancellare tutti i tiri della campagna?") && void T.pulisciTiri(campagna).then(leggi)}>Cancella il registro</button>}
-    </aside>
+    </div>
   );
 }
 
@@ -119,14 +143,18 @@ function RigaTiro({ t, nuovo, puoiRivelare, onErrore }: { t: T.Tiro; nuovo: bool
   const facce = t.dadi.map((d) => { const k = resto.indexOf(d); if (k >= 0) { resto.splice(k, 1); return { d, tenuto: true }; } return { d, tenuto: false }; });
   const soglia = t.valore !== null ? t.valore + t.modificatore : null;
   let esito = "";
-  if (t.tipo === "test" || t.tipo === "attacco") {
+  if (t.tipo === "incantesimo") {
+    if (t.tenuti[0] === 6 && t.tenuti[1] === 6) esito = "6-6: non parte";
+    else if (soglia !== null) esito = `${t.totale} contro ${soglia}: ${t.riuscito ? "parte" : "non parte, contraccolpo"}`;
+    else esito = `${t.totale}`;
+  } else if (t.tipo === "test" || t.tipo === "attacco") {
     if (t.critico) esito = "Critico! Colpisce sempre, i dadi di danno valgono il doppio";
     else if (t.tipo === "attacco" && t.tenuti[0] === 6 && t.tenuti[1] === 6) esito = "6-6: fallisce sempre";
     else if (soglia !== null) esito = `${t.totale} contro ${soglia}: ${t.riuscito ? `riesce, margine ${t.margine}` : "fallisce"}`;
     else esito = `${t.totale}`;
     if (t.doppio && t.tipo === "test") esito += " · doppio";
   } else if (t.tipo === "iniziativa") esito = `iniziativa ${t.totale}`;
-  else esito = `totale ${t.totale}`;
+  else esito = t.per_due ? `totale ${t.totale} (dadi × 2, critico)` : `totale ${t.totale}`;
   const ora = new Date(t.creato).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
   return (
     <li className={`tiro${nuovo ? " nuovo" : ""}${t.nascosto ? " velato" : ""}${t.riuscito === true ? " riuscito" : t.riuscito === false ? " fallito" : ""}`}>
@@ -147,7 +175,7 @@ function RigaTiro({ t, nuovo, puoiRivelare, onErrore }: { t: T.Tiro; nuovo: bool
 // ------------------------------------------------------------------ griglia
 const COLORI = ["#8c1d22", "#2f5d8a", "#3d7a4a", "#8a6a2f", "#6b3d8a", "#2f7a7a", "#a4a09a", "#c0444a"];
 
-function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: PersonaggioOnline[] }) {
+function Griglia({ info, utente, pgs, onRound }: { info: Info; utente: string; pgs: PersonaggioOnline[]; onRound: (inRound: boolean) => void }) {
   const master = info.ruolo === "master";
   const [scontro, setScontro] = useState<T.Scontro | null | undefined>(undefined);
   const [lista, setLista] = useState<T.Pedina[]>([]);
@@ -156,6 +184,7 @@ function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: Perso
   const [sfondo, setSfondo] = useState<string | null>(null);
   const [scelta, setScelta] = useState<string | null>(null);
   const [pennello, setPennello] = useState<"copri" | "scopri" | null>(null);
+  const [righello, setRighello] = useState(false);
   const [errore, setErrore] = useState("");
   const [senza3d, setSenza3d] = useState(false);
   const cv = useRef<HTMLCanvasElement>(null);
@@ -191,6 +220,7 @@ function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: Perso
     return () => { vivo = false; };
   }, [chiaveSfondo, versioneSfondo]);
 
+  useEffect(() => onRound(!!scontro && scontro.round > 0), [scontro, onRound]);
   const pedina = (id: string | null) => lista.find((p) => p.id === id);
   const sel = pedina(scelta);
   const mia = (p: T.Pedina) => p.giocatore_id === utente;
@@ -248,8 +278,8 @@ function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: Perso
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scontro?.id]);
   useEffect(() => {
-    if (scontro) scena.current?.aggiorna({ scontro, pedine: lista, master, selezionata: scelta, raggio, sfondo, miniature: url, pennello });
-  }, [scontro, lista, master, scelta, raggio, sfondo, url, pennello]);
+    if (scontro) scena.current?.aggiorna({ scontro, pedine: lista, master, selezionata: scelta, raggio, sfondo, miniature: url, pennello, righello });
+  }, [scontro, lista, master, scelta, raggio, sfondo, url, pennello, righello]);
 
   if (scontro === undefined) return <section className="riquadro griglia-r"><p className="tenue">Un momento…</p>{errore && <p className="errore piccolo">{errore}</p>}</section>;
   if (scontro === null) return (
@@ -280,18 +310,20 @@ function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: Perso
         <button className="bottone piccolo" onClick={() => scena.current?.inclinata()}>Inclinata</button>
         <button className="bottone piccolo" onClick={() => scena.current?.avvicina(1)} aria-label="Avvicina">+</button>
         <button className="bottone piccolo" onClick={() => scena.current?.avvicina(-1)} aria-label="Allontana">−</button>
+        <button className="bottone piccolo" aria-pressed={righello} onClick={() => { setRighello((r) => !r); setPennello(null); }}>📏 Righello</button>
         {master && (
           <span className="segmento" role="group" aria-label="Pennello della nebbia">
-            <button className="bottone piccolo" aria-pressed={pennello === "copri"} onClick={() => setPennello((p) => (p === "copri" ? null : "copri"))}>Copri caselle</button>
-            <button className="bottone piccolo" aria-pressed={pennello === "scopri"} onClick={() => setPennello((p) => (p === "scopri" ? null : "scopri"))}>Scopri caselle</button>
+            <button className="bottone piccolo" aria-pressed={pennello === "copri"} onClick={() => { setPennello((p) => (p === "copri" ? null : "copri")); setRighello(false); }}>Copri caselle</button>
+            <button className="bottone piccolo" aria-pressed={pennello === "scopri"} onClick={() => { setPennello((p) => (p === "scopri" ? null : "scopri")); setRighello(false); }}>Scopri caselle</button>
           </span>
         )}
       </div>
-      <div className={`griglia-box${pennello ? " pennello" : ""}`}>
+      <div className={`griglia-box${pennello || righello ? " pennello" : ""}`}>
         {senza3d ? <p className="tenue">Questo browser non mostra la grafica 3D (WebGL).</p> : <canvas ref={cv} aria-label="Griglia di combattimento: trascina per ruotare la vista, trascina una pedina per muoverla" />}
       </div>
       <p className="tenue piccolo suggerimento-griglia">
-        {pennello ? "Trascina sulle caselle per coprirle o scoprirle. Premi di nuovo il pulsante per tornare a ruotare la vista."
+        {righello ? `Trascina da una casella all'altra per misurare (diagonali alternate 1 e 2; 1 casella = ${scontro.metri_casella} m). Premi di nuovo Righello per tornare a ruotare la vista.`
+          : pennello ? "Trascina sulle caselle per coprirle o scoprirle. Premi di nuovo il pulsante per tornare a ruotare la vista."
           : "Trascina il tavolo per girarlo, la rotella o due dita per avvicinarti. Trascina una pedina (o selezionala e tocca una casella) per muoverla."}
       </p>
       {errore && <p className="errore piccolo" aria-live="polite">{errore}</p>}
@@ -299,7 +331,7 @@ function Griglia({ info, utente, pgs }: { info: Info; utente: string; pgs: Perso
       <div className="griglia-sotto">
         <Turni scontro={scontro} ordine={ordine} master={master} mioTurno={mioTurno} scelta={scelta} onScegli={setScelta} onErrore={sbaglio} />
         {sel && <SchedaPedina p={sel} master={master} mia={mia(sel)} membri={info.membri} minis={minis} url={url} utente={utente} onErrore={sbaglio} onTogli={() => setScelta(null)} />}
-        {master && <StrumentiMaster scontro={scontro} lista={lista} pgs={pgs} onErrore={sbaglio} onSfondo={() => setVersioneSfondo((v) => v + 1)} onScelta={setScelta} />}
+        {master && <StrumentiMaster scontro={scontro} lista={lista} pgs={pgs} onCambio={leggi} onErrore={sbaglio} onSfondo={() => setVersioneSfondo((v) => v + 1)} onScelta={setScelta} />}
         <Miniature campagna={info.id} minis={minis} url={url} master={master} utente={utente} onCambio={leggi} onErrore={sbaglio} />
       </div>
     </section>
@@ -310,16 +342,45 @@ function NuovoScontro({ campagna, onFatto, onErrore, annulla }: { campagna: stri
   const [nome, setNome] = useState("Scontro");
   const [colonne, setColonne] = useState(24);
   const [righe, setRighe] = useState(16);
+  const [mappa, setMappa] = useState("");
+  const [stile, setStile] = useState("pietra");
+  const [lavoro, setLavoro] = useState(false);
+  const pronta = MAPPE.find((m) => m.id === mappa);
+  const prepara = async () => {
+    setLavoro(true);
+    try {
+      const misura = (n: number) => Math.max(4, Math.min(80, n));
+      const s = pronta
+        ? await T.nuovoScontro(campagna, nome.trim() && nome !== "Scontro" ? nome.trim() : pronta.nome, pronta.colonne, pronta.righe, { stile: pronta.stile, semi: pronta.semi })
+        : await T.nuovoScontro(campagna, nome.trim() || "Scontro", misura(colonne), misura(righe), stile === "pietra" ? {} : { stile, semi: Math.floor(Math.random() * 1000) });
+      if (pronta) await T.nuovePedine(pronta.oggetti.map((o) => ({ scontro_id: s.id, campagna_id: campagna, nome: o.nome, tipo: "oggetto" as const, colore: "#5a5650", x: o.x, y: o.y })));
+      onFatto();
+    } catch (e) { onErrore(e); }
+    finally { setLavoro(false); }
+  };
   return (
     <div className="nuovo-scontro">
-      <p className="piccolo">Prepara la griglia: poi aggiungi i personaggi e le pedine dei nemici, e decidi cosa vedono i giocatori.</p>
+      <p className="piccolo">Prepara la griglia, vuota o da una mappa pronta: poi aggiungi i personaggi e le pedine dei nemici, e decidi cosa vedono i giocatori.</p>
+      <div className="mappe-pronte">
+        <button className={`mappa-pronta${!mappa ? " attiva" : ""}`} onClick={() => setMappa("")}><b>Vuota</b><span className="tenue piccolo">scegli misura e terreno</span></button>
+        {MAPPE.map((m) => (
+          <button key={m.id} className={`mappa-pronta${mappa === m.id ? " attiva" : ""}`} onClick={() => setMappa(m.id)}>
+            <b>{m.nome}</b><span className="tenue piccolo">{m.descrizione} {m.colonne}×{m.righe}</span>
+          </button>
+        ))}
+      </div>
       <div className="dadi-campi">
-        <label className="campo largo">Nome<input type="text" maxLength={80} value={nome} onChange={(e) => setNome(e.target.value)} /></label>
-        <label className="campo">Colonne<input type="number" min={4} max={80} value={colonne} onChange={(e) => setColonne(Number(e.target.value))} /></label>
-        <label className="campo">Righe<input type="number" min={4} max={80} value={righe} onChange={(e) => setRighe(Number(e.target.value))} /></label>
+        <label className="campo largo">Nome<input type="text" maxLength={80} value={pronta && nome === "Scontro" ? pronta.nome : nome} onChange={(e) => setNome(e.target.value)} /></label>
+        {!pronta && <>
+          <label className="campo">Colonne<input type="number" min={4} max={80} value={colonne} onChange={(e) => setColonne(Number(e.target.value))} /></label>
+          <label className="campo">Righe<input type="number" min={4} max={80} value={righe} onChange={(e) => setRighe(Number(e.target.value))} /></label>
+          <label className="campo">Terreno
+            <select value={stile} onChange={(e) => setStile(e.target.value)}>{STILI.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+          </label>
+        </>}
       </div>
       <div className="riga-azioni">
-        <button className="bottone sigillo" onClick={() => T.nuovoScontro(campagna, nome.trim() || "Scontro", Math.max(4, Math.min(80, colonne)), Math.max(4, Math.min(80, righe))).then(onFatto).catch(onErrore)}>Prepara la griglia</button>
+        <button className="bottone sigillo" disabled={lavoro} onClick={() => void prepara()}>{lavoro ? "Preparo…" : "Prepara la griglia"}</button>
         {annulla && <button className="bottone" onClick={annulla}>Annulla</button>}
       </div>
     </div>
@@ -418,8 +479,8 @@ function SchedaPedina({ p, master, mia, membri, minis, url, utente, onErrore, on
   );
 }
 
-function StrumentiMaster({ scontro, lista, pgs, onErrore, onSfondo, onScelta }: {
-  scontro: T.Scontro; lista: T.Pedina[]; pgs: PersonaggioOnline[]; onErrore: (e: unknown) => void; onSfondo: () => void; onScelta: (id: string) => void;
+function StrumentiMaster({ scontro, lista, pgs, onCambio, onErrore, onSfondo, onScelta }: {
+  scontro: T.Scontro; lista: T.Pedina[]; pgs: PersonaggioOnline[]; onCambio: () => void; onErrore: (e: unknown) => void; onSfondo: () => void; onScelta: (id: string) => void;
 }) {
   const [nome, setNome] = useState("");
   const [tipo, setTipo] = useState<T.TipoPedina>("png");
@@ -447,7 +508,7 @@ function StrumentiMaster({ scontro, lista, pgs, onErrore, onSfondo, onScelta }: 
       }
     } catch (e) { onErrore(e); }
   };
-  if (nuovo) return <div className="strumenti-master"><h3>Nuova griglia</h3><NuovoScontro campagna={scontro.campagna_id} onFatto={() => setNuovo(false)} onErrore={onErrore} annulla={() => setNuovo(false)} /></div>;
+  if (nuovo) return <div className="strumenti-master"><h3>Nuova griglia</h3><NuovoScontro campagna={scontro.campagna_id} onFatto={() => { setNuovo(false); onCambio(); }} onErrore={onErrore} annulla={() => setNuovo(false)} /></div>;
   return (
     <div className="strumenti-master">
       <h3>Strumenti del Master</h3>
@@ -466,6 +527,11 @@ function StrumentiMaster({ scontro, lista, pgs, onErrore, onSfondo, onScelta }: 
       <div className="riga-azioni">
         <button className="bottone piccolo" onClick={() => T.cambiaScontro(scontro.id, { coperte: Array.from({ length: scontro.colonne * scontro.righe }, (_, i) => `${i % scontro.colonne}_${Math.floor(i / scontro.colonne)}`) }).catch(onErrore)}>Copri tutto</button>
         <button className="bottone piccolo" onClick={() => T.cambiaScontro(scontro.id, { coperte: [] }).catch(onErrore)}>Scopri tutto</button>
+        <label className="campo in-riga piccolo">Terreno
+          <select value={scontro.stile ?? "pietra"} onChange={(e) => T.cambiaScontro(scontro.id, { stile: e.target.value }).catch(onErrore)}>
+            {STILI.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+          </select>
+        </label>
         <label className="campo in-riga piccolo">Metri per casella
           <select value={scontro.metri_casella} onChange={(e) => T.cambiaScontro(scontro.id, { metri_casella: Number(e.target.value) }).catch(onErrore)}>
             {[1, 1.5, 2, 3, 5].map((m) => <option key={m} value={m}>{m}</option>)}
@@ -486,7 +552,7 @@ function StrumentiMaster({ scontro, lista, pgs, onErrore, onSfondo, onScelta }: 
         <button className="bottone piccolo" onClick={() => setNuovo(true)}>Nuova griglia</button>
         {lavoro && <span className="avviso piccolo">{lavoro}</span>}
       </div>
-      <p className="tenue piccolo">Le pedine nascoste e quelle su caselle coperte non arrivano ai giocatori. Gli oggetti di scena prendono la sagoma dal nome (albero, roccia, cassa, muro, fuoco) finché non dai loro una miniatura.</p>
+      <p className="tenue piccolo">Le pedine nascoste e quelle su caselle coperte non arrivano ai giocatori. Gli oggetti di scena prendono la forma dal nome finché non dai loro una miniatura: albero, abete, cespuglio, ceppo, tenda, cassa, barile, fuoco, braciere, ossa come sagome; muro, palizzata, masso, colonna, sarcofago come solidi.</p>
     </div>
   );
 }

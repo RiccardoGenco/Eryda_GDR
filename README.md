@@ -88,10 +88,17 @@ Da una campagna, **Al tavolo** apre i dadi condivisi e la griglia di combattimen
 - Danno e libero: somma dei dadi più un fisso. Iniziativa: 1d6 + Agilità.
 - Un tiro **nascosto** lo vedono solo il Master e chi l'ha fatto ("Solo al Master" per i giocatori), finché non lo mostrano a tutti.
 
+**Il mio personaggio.** Accanto ai dadi, ogni giocatore ha la sua scheda a portata di mano (il Master tutte): punti vita, Tempra, riserva e determinazione si cambiano con un tocco e si salvano sulla scheda; "Notte di sonno" riempie riserva e Tempra e rende punti vita pari alla Resistenza (cap. 32 e 39).
+- Armi: "Attacca" tira 2d6 sotto valore − Schermo del bersaglio (+1 se miri, più la posa); se colpisce, "Tira il danno" tira margine + dadi (Difesa del bersaglio in meno), con i dadi raddoppiati sul critico.
+- Incantesimi: "Lancia" paga il costo (riserva, poi Tempra, poi punti vita; i trucchetti sono gratis) e tira l'attivazione sotto il valore + il malus del gradino R (−1 in combattimento, spuntato da solo durante i round). Il danno si conta sul valore senza il malus meno lo Schermo magico (cap. 38). Sopra il proprio R massimo chiede conferma: si lancia solo con la determinazione.
+- Tutti questi tiri passano dai dadi condivisi: li vede la campagna, o solo il Master se spunti "tiri solo al Master".
+
 **Griglia.** Una scena 3D vista dall'alto e di sbieco: le miniature sono sagome in piedi sulle caselle che si girano verso chi guarda; la vista ruota trascinando o a scatti di 90°, si avvicina con la rotella o con due dita, e c'è la vista dall'alto.
 - Il Master prepara la griglia, aggiunge le pedine (i personaggi della campagna in un colpo, nemici, oggetti di scena), le nasconde, copre e scopre caselle a pennello, carica uno sfondo e decide quando mostrarlo.
 - Un giocatore riceve dal database solo le pedine visibili su caselle scoperte (più la sua) e muove solo la sua: fuori dai round liberamente, nei round solo nel suo turno.
 - Round: "Nuovo round" fa tirare al database l'iniziativa di tutti (1d6 + Agilità) e ridà 4 punti azione; il turno passa in ordine, e il Master può darlo a chiunque (turno spezzato).
+- Righello: trascinando da una casella all'altra mostra caselle e metri, con le stesse diagonali del movimento.
+- Mappe pronte (`scheda/src/tavolo/mappe.ts`): Radura nel bosco, Rovine del tempio, Guado del fiume, Passo di montagna, Accampamento, Cripta. Ognuna ha il suo terreno disegnato (prato, fiume, pietra, roccia, terra, cripta) e gli oggetti di scena già piazzati, che poi si spostano o tolgono come gli altri. Muri, palizzate, massi, colonne e sarcofagi sono solidi 3D; alberi, abeti, cespugli, ceppi, tende, casse, barili, fuochi, bracieri e ossa sono sagome.
 - Proposte, il manuale non parla di griglie (`regole/src/griglia.ts`): **1 casella = 1 metro** (la lancia "colpisce a 2 metri, −1 contro chi ti è accanto", cap. 45, distingue 1 e 2 metri; il Master può cambiare scala); **diagonali alternate da 1 e 2** (il movimento è in metri, cap. 30, e la diagonale vale circa 1,4); **pareggi d'iniziativa** all'Agilità più alta, poi a caso.
 
 **Miniature.** Immagini PNG o WebP di una figura in piedi, meglio con lo sfondo trasparente: il sito le riduce e le salva nell'archivio privato `miniature` di Supabase, mai nel repository. Un giocatore vede solo quelle delle pedine che può vedere; può caricarne di sue e metterle sulla sua pedina. Senza miniatura una pedina è una figura incappucciata del suo colore; gli oggetti di scena prendono la sagoma dal nome (albero, roccia, cassa, muro, fuoco).

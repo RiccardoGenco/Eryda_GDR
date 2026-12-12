@@ -2,15 +2,15 @@
 // Chi vede cosa lo decidono le regole del database: qui si legge quello che arriva.
 import { supabase } from "./client";
 
-export type TipoTiro = "test" | "attacco" | "danno" | "libero" | "iniziativa";
+export type TipoTiro = "test" | "attacco" | "incantesimo" | "danno" | "libero" | "iniziativa";
 export interface Tiro {
   id: string; campagna_id: string; autore_id: string; autore: string; tipo: TipoTiro; etichetta: string;
   dadi: number[]; tenuti: number[]; modificatore: number; valore: number | null; totale: number;
-  riuscito: boolean | null; margine: number | null; critico: boolean; doppio: boolean; nascosto: boolean; creato: string;
+  riuscito: boolean | null; margine: number | null; critico: boolean; doppio: boolean; nascosto: boolean; per_due?: boolean; creato: string;
 }
 export interface Scontro {
   id: string; campagna_id: string; nome: string; colonne: number; righe: number; metri_casella: number;
-  coperte: string[]; sfondo: string | null; sfondo_visibile: boolean; round: number; turno: string | null; attivo: boolean; aggiornato: string;
+  coperte: string[]; stile: string; semi: number; sfondo: string | null; sfondo_visibile: boolean; round: number; turno: string | null; attivo: boolean; aggiornato: string;
 }
 export type TipoPedina = "pg" | "png" | "oggetto";
 export interface Pedina {
@@ -25,7 +25,7 @@ const sb = () => {
   return supabase;
 };
 function traduci(m: string) {
-  if (/Could not find|schema cache|does not exist/i.test(m)) return "Il tavolo non è ancora pronto: nel pannello Supabase va eseguito il file supabase/tavolo.sql.";
+  if (/Could not find|schema cache|does not exist|tiri_tipo_check|stile|per_due/i.test(m)) return "Il tavolo non è aggiornato: nel pannello Supabase va eseguito (di nuovo) il file supabase/tavolo.sql.";
   if (/row-level security/.test(m)) return "Non hai il permesso per farlo.";
   if (/non è il tuo turno/.test(m)) return "Non è il tuo turno.";
   if (/fuori dalla griglia/.test(m)) return "Fuori dalla griglia.";
@@ -41,9 +41,12 @@ const ok = <T,>(r: { data: unknown; error: { message: string } | null }): T => {
 export async function tiri(campagna: string, quanti = 60) {
   return ok<Tiro[]>(await sb().from("tiri").select("*").eq("campagna_id", campagna).order("creato", { ascending: false }).limit(quanti));
 }
-export async function tira(campagna: string, t: { tipo: TipoTiro; n: number; valore?: number | null; modificatore?: number; etichetta?: string; nascosto?: boolean }) {
+export interface RichiestaTiro { tipo: TipoTiro; n: number; valore?: number | null; modificatore?: number; etichetta?: string; nascosto?: boolean; perDue?: boolean }
+export async function tira(campagna: string, t: RichiestaTiro) {
   return ok<Tiro>(await sb().rpc("tira", {
-    c: campagna, tipo: t.tipo, n: t.n, valore: t.valore ?? null, modificatore: t.modificatore ?? 0, etichetta: t.etichetta ?? "", nascosto: !!t.nascosto,
+    c: campagna, tipo: t.tipo, n: t.n, valore: t.valore ?? null, modificatore: t.modificatore ?? 0, etichetta: (t.etichetta ?? "").slice(0, 80), nascosto: !!t.nascosto,
+    // per_due solo quando serve: così i tiri funzionano anche prima di aver rieseguito tavolo.sql
+    ...(t.perDue ? { per_due: true } : {}),
   }));
 }
 export async function rivela(tiro: string) {
@@ -64,9 +67,9 @@ export function ascoltaTiri(campagna: string, f: () => void) {
 export async function scontroAttivo(campagna: string) {
   return ok<Scontro | null>(await sb().from("scontri").select("*").eq("campagna_id", campagna).eq("attivo", true).order("creato", { ascending: false }).limit(1).maybeSingle());
 }
-export async function nuovoScontro(campagna: string, nome: string, colonne: number, righe: number) {
+export async function nuovoScontro(campagna: string, nome: string, colonne: number, righe: number, extra: { stile?: string; semi?: number } = {}) {
   ok(await sb().from("scontri").update({ attivo: false }).eq("campagna_id", campagna).eq("attivo", true));
-  return ok<Scontro>(await sb().from("scontri").insert({ campagna_id: campagna, nome, colonne, righe }).select().single());
+  return ok<Scontro>(await sb().from("scontri").insert({ campagna_id: campagna, nome, colonne, righe, ...extra }).select().single());
 }
 export async function cambiaScontro(id: string, campi: Partial<Omit<Scontro, "id" | "campagna_id">>) {
   ok(await sb().from("scontri").update(campi).eq("id", id));
@@ -76,6 +79,9 @@ export async function pedine(scontro: string) {
 }
 export async function nuovaPedina(p: Partial<Pedina> & { scontro_id: string; campagna_id: string; nome: string }) {
   return ok<Pedina>(await sb().from("pedine").insert(p).select().single());
+}
+export async function nuovePedine(lista: (Partial<Pedina> & { scontro_id: string; campagna_id: string; nome: string })[]) {
+  if (lista.length) ok(await sb().from("pedine").insert(lista));
 }
 export async function cambiaPedina(id: string, campi: Partial<Pedina>) {
   ok(await sb().from("pedine").update(campi).eq("id", id));

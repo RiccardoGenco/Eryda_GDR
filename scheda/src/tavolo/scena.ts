@@ -2,9 +2,10 @@
 // di cartone in piedi sulle caselle (guardano sempre chi osserva), con base colorata e ombra.
 // La vista ruota trascinando (o a scatti di 90°) e si avvicina con la rotella o con due dita.
 // Qui c'è solo il disegno: cosa si può fare lo decidono Tavolo.tsx e il database.
-import type { Casella } from "@eryda/regole";
+import { distanza, type Casella } from "@eryda/regole";
 import * as THREE from "three";
 import type { Pedina, Scontro } from "../nuvola/tavolo";
+import { acqua, casuale } from "./mappe";
 
 export interface DatiScena {
   scontro: Scontro;
@@ -19,6 +20,8 @@ export interface DatiScena {
   miniature: Map<string, string>;
   /** Pennello del Master sulle caselle: copre o scopre invece di ruotare la vista. */
   pennello: "copri" | "scopri" | null;
+  /** Righello: trascinando si misura la distanza invece di ruotare la vista. */
+  righello: boolean;
 }
 export interface EventiScena {
   /** Clic su una casella (o trascinamento col pennello). */
@@ -73,7 +76,66 @@ function sagomaFigura(nome: string, colore: string) {
 /** Oggetti di scena riconosciuti dal nome: albero, roccia, cassa, colonna, muro, fuoco; altrimenti un menhir. */
 function sagomaOggetto(nome: string): { c: HTMLCanvasElement; alto: number } {
   const n = nome.toLowerCase();
-  if (/alber|querc|pino|abete/.test(n)) {
+  if (/abet|pino/.test(n)) {
+    const [c, x] = tela(256, 448);
+    x.fillStyle = "#3b2a1c"; x.fillRect(116, 360, 24, 88);
+    const verdi = ["#1a2e22", "#22402c", "#1d3526", "#2a4a33"];
+    for (let i = 0; i < 4; i++) {
+      x.fillStyle = verdi[i];
+      const y = 40 + i * 85, w = 60 + i * 30;
+      x.beginPath(); x.moveTo(128, y - 30); x.lineTo(128 + w, y + 110); x.lineTo(128 - w, y + 110); x.closePath(); x.fill();
+    }
+    return { c, alto: 3.2 };
+  }
+  if (/cespugl|rov|siepe|arbust/.test(n)) {
+    const [c, x] = tela(256, 160);
+    const verdi = ["#1f3322", "#2c4a2f", "#3b5e38"];
+    for (let i = 0; i < 12; i++) {
+      x.fillStyle = verdi[i % 3];
+      x.beginPath(); x.arc(40 + (i * 37) % 180, 110 - (i % 3) * 22, 34 - (i % 4) * 4, 0, Math.PI * 2); x.fill();
+    }
+    x.fillStyle = "#8c1d22";
+    for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(50 + i * 30, 70 + (i % 2) * 30, 4, 0, Math.PI * 2); x.fill(); }
+    return { c, alto: 0.8 };
+  }
+  if (/ceppo|tronco/.test(n)) {
+    const [c, x] = tela(192, 128);
+    x.fillStyle = "#4a3320"; x.fillRect(20, 40, 152, 80);
+    x.fillStyle = "#a07a4a"; x.beginPath(); x.ellipse(96, 40, 76, 22, 0, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = "#6b4a2b"; x.lineWidth = 3;
+    for (let r = 10; r < 70; r += 14) { x.beginPath(); x.ellipse(96, 40, r, r * 0.29, 0, 0, Math.PI * 2); x.stroke(); }
+    return { c, alto: 0.5 };
+  }
+  if (/tend/.test(n)) {
+    const [c, x] = tela(256, 224);
+    x.fillStyle = "#8a7a5a"; x.strokeStyle = "#3b2a1c"; x.lineWidth = 5;
+    x.beginPath(); x.moveTo(128, 10); x.lineTo(250, 220); x.lineTo(6, 220); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = "#2a2014"; x.beginPath(); x.moveTo(128, 90); x.lineTo(166, 220); x.lineTo(90, 220); x.closePath(); x.fill();
+    return { c, alto: 1.8 };
+  }
+  if (/barile|botte/.test(n)) {
+    const [c, x] = tela(160, 200);
+    x.fillStyle = "#6b4a2b"; x.beginPath(); x.ellipse(80, 100, 66, 92, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#2d2a26"; x.fillRect(10, 40, 140, 10); x.fillRect(10, 150, 140, 10);
+    return { c, alto: 0.9 };
+  }
+  if (/brac/.test(n)) {
+    const [c, x] = tela(160, 320);
+    x.fillStyle = "#2d2a26"; x.fillRect(74, 150, 12, 160); x.fillRect(40, 300, 80, 12);
+    x.beginPath(); x.moveTo(30, 130); x.lineTo(130, 130); x.lineTo(110, 160); x.lineTo(50, 160); x.fill();
+    const g = x.createRadialGradient(80, 120, 4, 80, 90, 70); g.addColorStop(0, "#fff1c0"); g.addColorStop(0.5, "#f0b45a"); g.addColorStop(1, "rgba(140,29,34,0)");
+    x.fillStyle = g; x.beginPath(); x.moveTo(36, 132); x.quadraticCurveTo(50, 50, 80, 10); x.quadraticCurveTo(110, 50, 124, 132); x.fill();
+    return { c, alto: 1.6 };
+  }
+  if (/ossa|teschi|schelet/.test(n)) {
+    const [c, x] = tela(192, 96);
+    x.fillStyle = "#d8cfbd"; x.strokeStyle = "#5a5448"; x.lineWidth = 3;
+    x.beginPath(); x.arc(70, 50, 22, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.fillStyle = "#2a2622"; x.beginPath(); x.arc(62, 48, 5, 0, Math.PI * 2); x.arc(78, 48, 5, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#d8cfbd"; x.save(); x.translate(130, 70); x.rotate(-0.4); x.fillRect(-40, -5, 80, 10); x.restore(); x.fillRect(20, 80, 150, 8);
+    return { c, alto: 0.35 };
+  }
+  if (/alber|querc|faggi|olm/.test(n)) {
     const [c, x] = tela(256, 384);
     x.fillStyle = "#3b2a1c"; x.fillRect(112, 250, 32, 130);
     const verde = ["#1f3322", "#2a4530", "#36573a"];
@@ -119,6 +181,67 @@ function sagomaOggetto(nome: string): { c: HTMLCanvasElement; alto: number } {
   return { c, alto: 1.8 };
 }
 
+/** Oggetti che stanno meglio come solidi veri che come sagome: muri, palizzate, massi, colonne, sarcofagi. */
+type Solido = "muro" | "palizzata" | "masso" | "colonna" | "sarcofago";
+export function formaSolida(nome: string): Solido | null {
+  const n = nome.toLowerCase();
+  if (/palizz|stecc|recint/.test(n)) return "palizzata";
+  if (/mur|parete/.test(n)) return "muro";
+  if (/mass|rocc|sasso|pietr/.test(n)) return "masso";
+  if (/colonn|pilastr/.test(n)) return "colonna";
+  if (/sarcof|tomba|altare/.test(n)) return "sarcofago";
+  return null;
+}
+function tramaPietra(scura: boolean) {
+  const [c, x] = tela(128, 128);
+  x.fillStyle = scura ? "#3a3632" : "#5a5650"; x.fillRect(0, 0, 128, 128);
+  x.strokeStyle = scura ? "#1a1816" : "#2a2724"; x.lineWidth = 3;
+  for (let r = 0; r < 4; r++) for (let k = -1; k < 3; k++) x.strokeRect(k * 64 + (r % 2) * 32, r * 32, 64, 32);
+  for (let i = 0; i < 300; i++) { x.fillStyle = `rgba(${i % 2 ? "0,0,0" : "255,255,255"},${0.05})`; x.fillRect((i * 37) % 128, (i * 61) % 128, 3, 3); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function tramaLegno() {
+  const [c, x] = tela(128, 128);
+  x.fillStyle = "#5a3d24"; x.fillRect(0, 0, 128, 128);
+  for (let k = 0; k < 4; k++) { x.fillStyle = k % 2 ? "#4a321e" : "#664629"; x.fillRect(k * 32 + 2, 0, 28, 128); }
+  x.fillStyle = "#2d1d10"; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(k * 32 + 2, 0); x.lineTo(k * 32 + 16, -12); x.lineTo(k * 32 + 30, 0); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+let materialiSolidi: Record<Solido, THREE.Material> | null = null;
+function solido(forma: Solido, semi: number): THREE.Mesh {
+  materialiSolidi ??= {
+    muro: new THREE.MeshStandardMaterial({ map: tramaPietra(false), roughness: 0.95 }),
+    palizzata: new THREE.MeshStandardMaterial({ map: tramaLegno(), roughness: 0.9 }),
+    masso: new THREE.MeshStandardMaterial({ color: 0x77726a, roughness: 1, flatShading: true }),
+    colonna: new THREE.MeshStandardMaterial({ color: 0xb8b0a0, roughness: 0.8 }),
+    sarcofago: new THREE.MeshStandardMaterial({ map: tramaPietra(true), roughness: 0.9 }),
+  };
+  const m = materialiSolidi[forma];
+  let g: THREE.BufferGeometry;
+  let y: number;
+  switch (forma) {
+    case "muro": g = new THREE.BoxGeometry(1, 1.5, 1); y = 0.75; break;
+    case "palizzata": g = new THREE.BoxGeometry(1, 1.7, 0.35); y = 0.85; break;
+    case "colonna": g = new THREE.CylinderGeometry(0.3, 0.36, 2.6, 16); y = 1.3; break;
+    case "sarcofago": g = new THREE.BoxGeometry(0.75, 0.6, 1); y = 0.3; break;
+    default: {
+      g = new THREE.IcosahedronGeometry(0.45, 0);
+      // ogni masso diverso, sempre uguale per la stessa pedina
+      const p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const k = 0.8 + ((Math.sin((i + 1) * 12.9898 + semi * 78.233) * 43758.5453) % 1 + 1) % 1 * 0.4;
+        p.setXYZ(i, p.getX(i) * k * 1.1, p.getY(i) * k * 0.8, p.getZ(i) * k);
+      }
+      g.computeVertexNormals();
+      y = 0.3;
+    }
+  }
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.y = y;
+  if (forma === "masso") mesh.rotation.y = semi;
+  return mesh;
+}
+
 function etichetta(testo: string) {
   const [c, x] = tela(512, 96);
   x.font = "600 44px Marcellus, Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle";
@@ -132,10 +255,67 @@ function etichetta(testo: string) {
   return s;
 }
 
+// ------------------------------------------------------------------ terreni disegnati (mappe pronte)
+const TERRENI: Record<string, { fondo: string; macchie: string[]; lastre?: string }> = {
+  pietra: { fondo: "#2b2620", macchie: ["0,0,0", "236,230,218"], lastre: "rgba(0,0,0,.35)" },
+  cripta: { fondo: "#1c1a18", macchie: ["0,0,0", "120,110,100"], lastre: "rgba(0,0,0,.5)" },
+  erba: { fondo: "#34442a", macchie: ["20,30,15", "120,140,70", "90,70,40"] },
+  fiume: { fondo: "#34442a", macchie: ["20,30,15", "120,140,70", "90,70,40"] },
+  roccia: { fondo: "#4a463f", macchie: ["30,28,25", "150,145,135", "90,80,60"] },
+  terra: { fondo: "#5a4630", macchie: ["40,30,20", "140,120,90", "70,80,40"] },
+};
+function disegnaTerreno(x: CanvasRenderingContext2D, stile: string, semi: number, colonne: number, righe: number) {
+  const t = TERRENI[stile] ?? TERRENI.pietra;
+  const r = casuale(semi + 1);
+  const W = colonne * PX, H = righe * PX;
+  x.fillStyle = t.fondo; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < colonne * righe * 4; i++) {
+    x.fillStyle = `rgba(${t.macchie[Math.floor(r() * t.macchie.length)]},${r() * 0.08})`;
+    x.beginPath(); x.arc(r() * W, r() * H, 6 + r() * 40, 0, Math.PI * 2); x.fill();
+  }
+  if (t.lastre) {
+    // lastre irregolari: due per casella, sfalsate
+    x.strokeStyle = t.lastre; x.lineWidth = 2;
+    for (let y = 0; y < righe * 2; y++) for (let k = -1; k < colonne + 1; k++) {
+      const o = (y % 2) * (PX / 2);
+      x.strokeRect(k * PX + o + r() * 3, y * (PX / 2) + r() * 2, PX - 2, PX / 2 - 2);
+    }
+  } else {
+    // fili d'erba o sassolini
+    for (let i = 0; i < colonne * righe * 12; i++) {
+      x.strokeStyle = `rgba(${t.macchie[Math.floor(r() * t.macchie.length)]},.35)`;
+      const a = r() * W, b = r() * H;
+      x.beginPath(); x.moveTo(a, b); x.lineTo(a + (r() - 0.5) * 6, b - 4 - r() * 6); x.stroke();
+    }
+  }
+  const acque = acqua(stile, semi, colonne, righe);
+  if (acque.size) {
+    for (const k of acque) {
+      const [cx, cy] = k.split("_").map(Number);
+      const g = x.createLinearGradient(0, cy * PX, 0, cy * PX + PX);
+      g.addColorStop(0, "#1f3a48"); g.addColorStop(1, "#264656");
+      x.fillStyle = g; x.fillRect(cx * PX, cy * PX, PX, PX);
+    }
+    // riflessi
+    x.strokeStyle = "rgba(200,225,235,.18)"; x.lineWidth = 2;
+    for (const k of acque) {
+      const [cx, cy] = k.split("_").map(Number);
+      for (let i = 0; i < 2; i++) { const a = cx * PX + r() * PX, b = cy * PX + r() * PX; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + 8, b - 3, a + 16, b); x.stroke(); }
+    }
+    // rive sfumate
+    x.fillStyle = "rgba(140,120,80,.35)";
+    for (const k of acque) {
+      const [cx, cy] = k.split("_").map(Number);
+      if (!acque.has(`${cx}_${cy - 1}`)) x.fillRect(cx * PX, cy * PX - 5, PX, 8);
+      if (!acque.has(`${cx}_${cy + 1}`)) x.fillRect(cx * PX, cy * PX + PX - 3, PX, 8);
+    }
+  }
+}
+
 // ------------------------------------------------------------------ la scena
 interface Pezzo {
   gruppo: THREE.Group; perno: THREE.Group; figura: THREE.Mesh; base: THREE.Mesh; anello: THREE.Mesh; nome: THREE.Sprite;
-  chiave: string; meta: THREE.Vector3; alto: number;
+  chiave: string; meta: THREE.Vector3; alto: number; solido: THREE.Mesh | null;
 }
 
 export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
@@ -176,6 +356,33 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   xOmbra.fillStyle = go; xOmbra.fillRect(0, 0, 64, 64);
   const matOmbra = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cOmbra), transparent: true, depthWrite: false });
   const pezzi = new Map<string, Pezzo>();
+
+  // il righello: una linea tra due caselle, con la distanza scritta a metà
+  const lineaRighello = new THREE.Mesh(new THREE.BoxGeometry(1, 0.02, 0.09), new THREE.MeshBasicMaterial({ color: 0xf0b45a, depthTest: false, transparent: true, opacity: 0.9 }));
+  lineaRighello.renderOrder = 9;
+  const capiRighello = [0, 1].map(() => { const m = new THREE.Mesh(geoAnello, new THREE.MeshBasicMaterial({ color: 0xf0b45a, depthTest: false, transparent: true, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.renderOrder = 9; return m; });
+  const gruppoRighello = new THREE.Group();
+  gruppoRighello.add(lineaRighello, ...capiRighello);
+  gruppoRighello.visible = false;
+  tavoliere.add(gruppoRighello);
+  let scrittaRighello: THREE.Sprite | null = null;
+  let misura: { da: Casella; a: Casella } | null = null;
+  function disegnaRighello() {
+    if (!misura || !dati) { gruppoRighello.visible = false; return; }
+    const a = cella(misura.da.x, misura.da.y).setY(0.06), b = cella(misura.a.x, misura.a.y).setY(0.06);
+    lineaRighello.position.copy(a.clone().lerp(b, 0.5));
+    lineaRighello.scale.x = Math.max(0.001, a.distanceTo(b));
+    lineaRighello.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+    capiRighello[0].position.copy(a); capiRighello[1].position.copy(b);
+    const n = distanza(misura.da, misura.a);
+    const m = n * dati.scontro.metri_casella;
+    if (scrittaRighello) gruppoRighello.remove(scrittaRighello);
+    scrittaRighello = etichetta(`${n} ${n === 1 ? "casella" : "caselle"} · ${m.toLocaleString("it-IT")} m`);
+    scrittaRighello.scale.set(4.4, 0.82, 1);
+    scrittaRighello.position.copy(a.clone().lerp(b, 0.5)).setY(0.9);
+    gruppoRighello.add(scrittaRighello);
+    gruppoRighello.visible = true;
+  }
   const trame = new Map<string, Promise<{ t: THREE.Texture; aspetto: number; alto: number }>>();
 
   let dati: DatiScena | null = null;
@@ -194,15 +401,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   function disegnaBase() {
     cBase.width = colonne * PX; cBase.height = righe * PX;
     if (immagineSfondo) xBase.drawImage(immagineSfondo, 0, 0, cBase.width, cBase.height);
-    else {
-      // pietra scura con macchie, finché il Master non carica uno sfondo
-      xBase.fillStyle = "#2b2620"; xBase.fillRect(0, 0, cBase.width, cBase.height);
-      for (let i = 0; i < colonne * righe * 3; i++) {
-        xBase.fillStyle = `rgba(${Math.random() < 0.5 ? "0,0,0" : "236,230,218"},${Math.random() * 0.05})`;
-        const r = 8 + Math.random() * 40;
-        xBase.beginPath(); xBase.arc(Math.random() * cBase.width, Math.random() * cBase.height, r, 0, Math.PI * 2); xBase.fill();
-      }
-    }
+    else disegnaTerreno(xBase, dati?.scontro.stile ?? "pietra", dati?.scontro.semi ?? 0, colonne, righe);
     tBase.needsUpdate = true;
   }
 
@@ -269,7 +468,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       gruppo.add(ombra, base, anello, perno, nome);
       gruppo.position.copy(cella(p.x, p.y));
       tavoliere.add(gruppo);
-      z = { gruppo, perno, figura, base, anello, nome, chiave: "", meta: gruppo.position.clone(), alto: 1.7 };
+      z = { gruppo, perno, figura, base, anello, nome, chiave: "", meta: gruppo.position.clone(), alto: 1.7, solido: null };
       figura.userData.pedina = p.id; base.userData.pedina = p.id;
       pezzi.set(p.id, z);
     }
@@ -280,6 +479,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     if (!dati) return;
     const d = dati;
     const visti = new Set<string>();
+    const palizzate = new Set(d.pedine.filter((p) => /palizz|stecc|recint/i.test(p.nome)).map((p) => `${p.x}_${p.y}`));
     for (const p of d.pedine) {
       visti.add(p.id);
       const z = pezzo(p);
@@ -289,6 +489,15 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
         z.chiave = chiave;
         (z.base.material as THREE.MeshStandardMaterial).color.set(p.colore);
         z.base.visible = p.tipo !== "oggetto";
+        if (z.solido) { z.gruppo.remove(z.solido); z.solido.geometry.dispose(); z.solido = null; }
+        const forma = p.tipo === "oggetto" && !url ? formaSolida(p.nome) : null;
+        z.perno.visible = !forma;
+        if (forma) {
+          z.solido = solido(forma, p.x * 31 + p.y * 17);
+          z.solido.userData.pedina = p.id;
+          z.gruppo.add(z.solido);
+          z.nome.position.y = 2;
+        }
         void trama(p, url).then(({ t, aspetto, alto }) => {
           if (z.chiave !== chiave) return;
           const m = z.figura.material as THREE.MeshStandardMaterial;
@@ -303,6 +512,13 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       }
       const k = p.taglia;
       z.gruppo.scale.setScalar(p.tipo === "oggetto" ? 1 : k);
+      if (z.solido && /palizz|stecc|recint/i.test(p.nome)) {
+        // la palizzata segue i vicini: verticale se ne ha sopra o sotto e non ai lati
+        const c = (x: number, y: number) => palizzate.has(`${x}_${y}`);
+        z.solido.rotation.y = !c(p.x - 1, p.y) && !c(p.x + 1, p.y) && (c(p.x, p.y - 1) || c(p.x, p.y + 1)) ? Math.PI / 2 : 0;
+      }
+      const mt = z.solido?.material as THREE.MeshStandardMaterial | undefined;
+      if (mt) { mt.transparent = d.master && d.pedine.some((x) => !x.visibile && x.tipo === "oggetto"); }
       z.meta.copy(cella(p.x, p.y)).add(new THREE.Vector3((k - 1) / 2, 0, (k - 1) / 2));
       if (trascina?.id !== p.id && z.gruppo.position.distanceTo(z.meta) > 6) z.gruppo.position.copy(z.meta);
       const turno = d.scontro.turno === p.id;
@@ -319,12 +535,13 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   }
 
   function aggiorna(nuovi: DatiScena) {
-    const cambiaGriglia = !dati || nuovi.scontro.colonne !== colonne || nuovi.scontro.righe !== righe;
+    const nuovaMisura = !dati || nuovi.scontro.colonne !== colonne || nuovi.scontro.righe !== righe;
+    const cambiaGriglia = nuovaMisura || nuovi.scontro.stile !== dati?.scontro.stile || nuovi.scontro.semi !== dati?.scontro.semi;
     dati = nuovi;
     colonne = nuovi.scontro.colonne; righe = nuovi.scontro.righe;
     if (cambiaGriglia) {
       piano.scale.set(colonne, righe, 1); velo.scale.set(colonne, righe, 1); lastra.scale.set(colonne + 0.6, 1, righe + 0.6);
-      meta.dist = vista.dist = Math.max(colonne, righe) * 1.05 + 4;
+      if (nuovaMisura) meta.dist = vista.dist = Math.max(colonne, righe) * 1.05 + 4;
       disegnaBase();
     }
     if (nuovi.sfondo !== sfondoAttuale) {
@@ -339,6 +556,8 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     } else if (cambiaGriglia) disegnaBase();
     disegnaGriglia();
     aggiornaPezzi();
+    if (!nuovi.righello && misura) { misura = null; }
+    disegnaRighello();
   }
 
   // ------------------------------------------------------------------ puntatore: prendere pedine, pennello, ruotare
@@ -347,7 +566,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   const pianoTerra = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const tocchi = new Map<number, { x: number; y: number }>();
   let trascina: { id: string; da: Casella; a: Casella } | null = null;
-  let gesto: { x: number; y: number; mosso: boolean; pennello: boolean; ultima: string } | null = null;
+  let gesto: { x: number; y: number; mosso: boolean; pennello: boolean; ultima: string; misura?: boolean } | null = null;
   let pizzico = 0;
 
   function raggio(e: PointerEvent) {
@@ -364,9 +583,9 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   }
   function pedinaSotto(e: PointerEvent): string | null {
     raggio(e);
-    const bersagli = [...pezzi.values()].flatMap((z) => [z.figura, z.base]);
+    const bersagli = [...pezzi.values()].flatMap((z) => (z.solido ? [z.solido] : [z.figura, z.base]));
     // sulla figura si scartano i bordi, quasi sempre trasparenti
-    const hit = ray.intersectObjects(bersagli, false).find((h) => !h.uv || (h.object as THREE.Mesh).geometry === geoBase || (h.uv.x > 0.12 && h.uv.x < 0.88 && h.uv.y < 0.95));
+    const hit = ray.intersectObjects(bersagli, false).find((h) => !h.uv || (h.object as THREE.Mesh).geometry === geoBase || h.object.userData.pedina && !(h.object as THREE.Mesh).geometry.type.startsWith("Plane") || (h.uv.x > 0.12 && h.uv.x < 0.88 && h.uv.y < 0.95));
     return (hit?.object.userData.pedina as string | undefined) ?? null;
   }
 
@@ -374,6 +593,12 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     cv.setPointerCapture(e.pointerId);
     tocchi.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (tocchi.size === 2) { trascina = null; gesto = null; const [a, b] = [...tocchi.values()]; pizzico = Math.hypot(a.x - b.x, a.y - b.y); return; }
+    if (dati?.righello && e.button === 0) {
+      const c = casellaSotto(e);
+      gesto = { x: e.clientX, y: e.clientY, mosso: false, pennello: false, ultima: "", misura: true };
+      if (c) { misura = { da: c, a: c }; disegnaRighello(); }
+      return;
+    }
     const id = e.button === 0 ? pedinaSotto(e) : null;
     const p = id ? dati?.pedine.find((x) => x.id === id) : undefined;
     if (p && eventi.puoiMuovere(p.id)) trascina = { id: p.id, da: { x: p.x, y: p.y }, a: { x: p.x, y: p.y } };
@@ -395,6 +620,11 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     }
     if (!gesto) return;
     if (Math.hypot(e.clientX - gesto.x, e.clientY - gesto.y) > 5) gesto.mosso = true;
+    if (gesto.misura) {
+      const c = casellaSotto(e);
+      if (c && misura && (c.x !== misura.a.x || c.y !== misura.a.y)) { misura.a = c; disegnaRighello(); }
+      return;
+    }
     if (trascina) {
       const c = casellaSotto(e);
       if (c) { trascina.a = c; const z = pezzi.get(trascina.id); if (z) z.meta.copy(cella(c.x, c.y)); }
@@ -418,6 +648,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       if (!eventi.sposta(t.id, t.a)) { const z = pezzi.get(t.id); if (z) z.meta.copy(cella(t.da.x, t.da.y)); }
       return;
     }
+    if (g?.misura) return;
     if (g && !g.mosso && !g.pennello) { const c = casellaSotto(e); if (c) eventi.casella(c, false); }
   };
   const rotella = (e: WheelEvent) => {
