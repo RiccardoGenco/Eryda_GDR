@@ -97,6 +97,7 @@ export function Scheda({ pg, salva, ruolo, campagna, personaggi, fonteMappa, ind
         <div className="barra-alta">
           <a className="indietro" href={indietro}>← {campagna ? campagna.nome : "Personaggi"}</a>
           <span className="spazio" />
+          {campagna && <a className="bottone sigillo" href={`#/c/${campagna.id}/tavolo`}>Al tavolo</a>}
           {ruolo !== "locale" && <span className={`ruolo-etichetta ${ruolo}`}>{master ? "Master" : "Giocatore"}</span>}
           {onEsci && <button className="link" onClick={onEsci}>Esci</button>}
           {ruolo === "locale" && <a className="bottone sigillo accedi" href="#/accesso">Accedi</a>}

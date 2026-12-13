@@ -155,10 +155,14 @@ function Campagne({ email }: { email: string }) {
           {lista === null ? <p className="tenue">Un momento…</p> : lista.length === 0 ? <p className="tenue piccolo">Ancora nessuna: creane una come Master, o entra con il codice che ti ha dato il Master.</p> : (
             <div className="campagna">
               {lista.map((c) => (
-                <a key={c.id} className="pg-scheda" href={`#/c/${c.id}`}>
-                  <b>{c.nome}</b>
-                  <span>{c.ruolo === "master" ? `Sei il Master · codice ${c.codice}` : "Sei un giocatore"}</span>
-                </a>
+                <div key={c.id} className="pg-scheda campagna-riga">
+                  <a href={`#/c/${c.id}`}><b>{c.nome}</b>
+                    <span>{c.ruolo === "master" ? `Sei il Master · codice ${c.codice}` : "Sei un giocatore"}</span></a>
+                  <span className="riga-azioni">
+                    <a className="bottone sigillo piccolo" href={`#/c/${c.id}/tavolo`}>Al tavolo</a>
+                    <a className="bottone piccolo" href={`#/c/${c.id}`}>Personaggi</a>
+                  </span>
+                </div>
               ))}
             </div>
           )}

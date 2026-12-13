@@ -35,43 +35,344 @@ export function VistaTavolo({ id, utente }: { id: string; utente: string }) {
   return <Tavolo info={info} utente={utente} pgs={pgs} salvaPg={salvaPg} />;
 }
 
+// ------------------------------------------------------------------ il tavolo: la griglia riempie lo schermo, il resto le sta sopra
+type Strumento = "muovi" | "righello" | "copri" | "scopri";
+type Scheda = "pg" | "dadi" | "turni" | "pedina" | "scena";
+const TASTI: [string, string][] = [
+  ["M", "muovi e seleziona"], ["R", "righello"], ["N", "copri caselle (Master)"], ["B", "scopri caselle (Master)"],
+  ["Q / E", "ruota la vista"], ["T", "vista dall'alto / inclinata"], ["C", "centra la vista"], ["+ / −", "avvicina / allontana"],
+  ["P", "il mio personaggio"], ["D", "dadi"], ["I", "turni"], ["S", "scena (Master)"], ["Spazio", "passa il turno"], ["Esc", "deseleziona, chiudi"],
+];
+
 function Tavolo({ info, utente, pgs, salvaPg }: { info: Info; utente: string; pgs: PersonaggioOnline[]; salvaPg: (pg: Personaggio) => Promise<void> }) {
   const master = info.ruolo === "master";
-  const [lato, setLato] = useState<"dadi" | "pg">(master ? "dadi" : "pg");
-  const [inRound, setInRound] = useState(false);
-  const [nuovoTiro, setNuovoTiro] = useState<T.Tiro | null>(null);
+  const [scontro, setScontro] = useState<T.Scontro | null | undefined>(undefined);
+  const [lista, setLista] = useState<T.Pedina[]>([]);
+  const [minis, setMinis] = useState<T.Miniatura[]>([]);
+  const [url, setUrl] = useState<Map<string, string>>(new Map());
+  const [sfondo, setSfondo] = useState<string | null>(null);
+  const [scelta, setScelta] = useState<string | null>(null);
+  const [strumento, setStrumento] = useState<Strumento>("muovi");
+  const [scheda, setScheda] = useState<Scheda | null>(master ? null : "pg");
+  const [aiuto, setAiuto] = useState(false);
+  const [errore, setErrore] = useState("");
+  const [senza3d, setSenza3d] = useState(false);
+  const [tiri, setTiri] = useState<T.Tiro[]>([]);
+  const [avvisi, setAvvisi] = useState<T.Tiro[]>([]);
+  const [rapidoNascosto, setRapidoNascosto] = useState(false);
+  const cv = useRef<HTMLCanvasElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const scena = useRef<Scena | null>(null);
+  const salvaCoperte = useRef<number>(0);
+  const visti = useRef<Set<string> | null>(null);
+
+  const sbaglio = (e: unknown) => setErrore((e as Error).message);
+  useEffect(() => { if (!errore) return; const t = setTimeout(() => setErrore(""), 6000); return () => clearTimeout(t); }, [errore]);
+
+  // ---- dati: scontro, pedine, miniature (in tempo reale)
+  const leggi = useCallback(async () => {
+    try {
+      const s = await T.scontroAttivo(info.id);
+      setScontro((prima) => (prima && s && prima.id === s.id && salvaCoperte.current ? { ...s, coperte: prima.coperte } : s));
+      setLista(s ? await T.pedine(s.id) : []);
+      setMinis(await T.miniature(info.id));
+    } catch (e) { sbaglio(e); setScontro((x) => x ?? null); }
+  }, [info.id]);
+  useEffect(() => { void leggi(); return T.ascoltaScontri(info.id, () => void leggi()); }, [info.id, leggi]);
+
+  // ---- tiri: registro e avvisi sul tavolo per ogni tiro nuovo (anche degli altri)
+  const mostra = useCallback((nuovi: T.Tiro[]) => {
+    if (!nuovi.length) return;
+    setAvvisi((a) => [...nuovi, ...a.filter((x) => !nuovi.some((n) => n.id === x.id))].slice(0, 3));
+    for (const t of nuovi) setTimeout(() => setAvvisi((a) => a.filter((x) => x.id !== t.id)), 7000);
+  }, []);
+  const leggiTiri = useCallback(() => T.tiri(info.id).then((l) => {
+    if (visti.current) mostra(l.filter((t) => !visti.current!.has(t.id)));
+    visti.current = new Set(l.map((t) => t.id));
+    setTiri(l);
+  }).catch(sbaglio), [info.id, mostra]);
+  useEffect(() => { void leggiTiri(); return T.ascoltaTiri(info.id, () => void leggiTiri()); }, [info.id, leggiTiri]);
+  const aggiungiTiro = (t: T.Tiro) => {
+    if (!visti.current?.has(t.id)) { visti.current?.add(t.id); mostra([t]); }
+    setTiri((l) => [t, ...l.filter((x) => x.id !== t.id)]);
+  };
+  const tiraRapido = (n: number) => T.tira(info.id, { tipo: "libero", n, nascosto: rapidoNascosto }).then(aggiungiTiro).catch(sbaglio);
+
+  // ---- immagini dagli archivi privati
+  useEffect(() => {
+    let vivo = true;
+    void Promise.all(minis.map(async (m) => [m.id, await T.immagine("miniature", m.percorso)] as const)).then((coppie) => {
+      if (vivo) setUrl(new Map(coppie.filter((c): c is readonly [string, string] => !!c[1])));
+    });
+    return () => { vivo = false; };
+  }, [minis]);
+  const chiaveSfondo = scontro?.sfondo && (master || scontro.sfondo_visibile) ? `${scontro.sfondo}` : null;
+  const [versioneSfondo, setVersioneSfondo] = useState(0);
+  useEffect(() => {
+    if (!chiaveSfondo) { setSfondo(null); return; }
+    let vivo = true;
+    void T.immagine("scontri", chiaveSfondo, String(versioneSfondo)).then((u) => vivo && setSfondo(u));
+    return () => { vivo = false; };
+  }, [chiaveSfondo, versioneSfondo]);
+
+  // ---- regole di movimento
+  const pedina = (id: string | null) => lista.find((p) => p.id === id);
+  const sel = pedina(scelta);
+  const mia = (p: T.Pedina) => p.giocatore_id === utente;
+  const puoiMuovere = (p: T.Pedina) => !!scontro && (master || (mia(p) && (scontro.round === 0 || scontro.turno === p.id)));
+  const raggio: Casella[] = useMemo(() => {
+    if (!sel || !scontro || sel.tipo === "oggetto" || !puoiMuovere(sel) || strumento !== "muovi") return [];
+    return raggiungibili(sel, passi(sel.movimento, scontro.metri_casella), scontro.colonne, scontro.righe);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sel, scontro, strumento]);
+  const sposta = (id: string, c: Casella) => {
+    const p = pedina(id);
+    if (!p || !scontro || !puoiMuovere(p)) return false;
+    if (!master && scontro.round > 0 && distanza(p, c) > passi(p.movimento, scontro.metri_casella)) { setErrore(`Troppo lontano: ti muovi di ${passi(p.movimento, scontro.metri_casella)} caselle a round.`); return false; }
+    setLista((l) => l.map((x) => (x.id === id ? { ...x, x: c.x, y: c.y } : x)));
+    T.cambiaPedina(id, { x: c.x, y: c.y }).catch((e) => { sbaglio(e); void leggi(); });
+    return true;
+  };
+  const dipingi = (c: Casella) => {
+    if (!scontro || (strumento !== "copri" && strumento !== "scopri")) return;
+    const k = `${c.x}_${c.y}`;
+    const s = new Set(scontro.coperte);
+    if (strumento === "copri") s.add(k); else s.delete(k);
+    const coperte = [...s];
+    setScontro({ ...scontro, coperte });
+    clearTimeout(salvaCoperte.current);
+    salvaCoperte.current = window.setTimeout(() => { salvaCoperte.current = 0; T.cambiaScontro(scontro.id, { coperte }).catch(sbaglio); }, 350);
+  };
+
+  // ---- la scena 3D
+  const eventi = useRef<EventiScena | null>(null);
+  eventi.current = {
+    casella: (c, trascinando) => {
+      if (strumento === "copri" || strumento === "scopri") return dipingi(c);
+      if (trascinando) return;
+      if (sel && puoiMuovere(sel) && sel.tipo !== "oggetto") { sposta(sel.id, c); return; }
+      setScelta(null);
+    },
+    pedina: (id) => setScelta((s) => (s === id ? null : id)),
+    sposta: (id, c) => { setScelta(id); return sposta(id, c); },
+    puoiMuovere: (id) => { const p = pedina(id); return !!p && puoiMuovere(p) && strumento === "muovi"; },
+    menu: (id) => { setScelta(id); setScheda("pedina"); },
+  };
+  useEffect(() => {
+    if (!cv.current || !scontro) return;
+    const s = creaScena(cv.current, {
+      casella: (c, t) => eventi.current?.casella(c, t),
+      pedina: (id) => eventi.current?.pedina(id),
+      sposta: (id, c) => eventi.current?.sposta(id, c) ?? false,
+      puoiMuovere: (id) => eventi.current?.puoiMuovere(id) ?? false,
+      menu: (id) => eventi.current?.menu?.(id),
+    });
+    if (!s) { setSenza3d(true); return; }
+    scena.current = s;
+    return () => { s.smonta(); scena.current = null; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scontro?.id]);
+  useEffect(() => {
+    if (scontro) scena.current?.aggiorna({
+      scontro, pedine: lista, master, selezionata: scelta, raggio, sfondo, miniature: url,
+      pennello: strumento === "copri" || strumento === "scopri" ? strumento : null, righello: strumento === "righello",
+    });
+  }, [scontro, lista, master, scelta, raggio, sfondo, url, strumento]);
+  useEffect(() => { scena.current?.segui(sel ? sel.id : null, menuRef.current); }, [sel, scontro?.id]);
+
+  const ordine = ordineTurni(lista);
+  const diTurno = scontro?.turno ? pedina(scontro.turno) : undefined;
+  const mioTurno = !!diTurno && mia(diTurno);
+  const inRound = !!scontro && scontro.round > 0;
+
+  // ---- scorciatoie da tastiera
+  const apri = (k: Scheda) => setScheda((s) => (s === k ? null : k));
+  useEffect(() => {
+    const giu = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      const fatto = () => e.preventDefault();
+      if (k === "m") { setStrumento("muovi"); fatto(); }
+      else if (k === "r") { setStrumento((s) => (s === "righello" ? "muovi" : "righello")); fatto(); }
+      else if (k === "n" && master) { setStrumento((s) => (s === "copri" ? "muovi" : "copri")); fatto(); }
+      else if (k === "b" && master) { setStrumento((s) => (s === "scopri" ? "muovi" : "scopri")); fatto(); }
+      else if (k === "q") { scena.current?.ruota(-1); fatto(); }
+      else if (k === "e") { scena.current?.ruota(1); fatto(); }
+      else if (k === "t") { scena.current?.alternaAlto(); fatto(); }
+      else if (k === "c") { scena.current?.centra(scelta); fatto(); }
+      else if (k === "+" || k === "=") { scena.current?.avvicina(1); fatto(); }
+      else if (k === "-") { scena.current?.avvicina(-1); fatto(); }
+      else if (k === "p") { apri("pg"); fatto(); }
+      else if (k === "d") { apri("dadi"); fatto(); }
+      else if (k === "i") { apri("turni"); fatto(); }
+      else if (k === "s" && master) { apri("scena"); fatto(); }
+      else if (k === "?") { setAiuto((a) => !a); fatto(); }
+      else if (k === " " && scontro && inRound && scontro.turno && (master || mioTurno)) { T.passaTurno(scontro.id).catch(sbaglio); fatto(); }
+      else if (k === "escape") { if (aiuto) setAiuto(false); else if (strumento !== "muovi") setStrumento("muovi"); else if (scelta) setScelta(null); else setScheda(null); }
+    };
+    addEventListener("keydown", giu);
+    return () => removeEventListener("keydown", giu);
+  });
+
+  const SCHEDE: [Scheda, string, string][] = [
+    ["pg", master ? "Personaggi" : "Personaggio", "P"], ["dadi", "Dadi", "D"], ["turni", "Turni", "I"],
+    ...(sel ? [["pedina", sel.nome, ""] as [Scheda, string, string]] : []),
+    ...(master ? [["scena", "Scena", "S"] as [Scheda, string, string]] : []),
+  ];
+  const schedaAperta = scheda === "pedina" && !sel ? null : scheda;
+
   return (
-    <div className="tavolo-pagina">
-      <header className="tavolo-testa">
-        <a href={`#/c/${info.id}`}>← {info.nome}</a>
-        <span className="marchio">ERYDA · il tavolo</span>
+    <div className={`gioco${schedaAperta ? " con-cassetto" : ""}`}>
+      {/* la griglia, a tutto schermo */}
+      <div className={`gioco-scena strumento-${strumento}`}>
+        {scontro && !senza3d && <canvas ref={cv} aria-label="Griglia di combattimento" />}
+        {senza3d && <p className="gioco-vuoto tenue">Questo browser non mostra la grafica 3D (WebGL).</p>}
+        {scontro === null && (
+          <div className="gioco-vuoto riquadro">
+            <h2>Il tavolo è vuoto</h2>
+            {master ? <NuovoScontro campagna={info.id} onFatto={leggi} onErrore={sbaglio} /> : <p className="tenue">Il Master non ha ancora preparato uno scontro. Intanto hai la tua scheda e i dadi qui a destra.</p>}
+          </div>
+        )}
+      </div>
+
+      {/* in alto: dove sei, il round e l'ordine dei turni */}
+      <header className="hud-alto">
+        <a className="hud-indietro" href={`#/c/${info.id}`} title="Torna alla campagna">←</a>
+        <div className="hud-titolo">
+          <b>{scontro?.nome ?? info.nome}</b>
+          <span className="tenue piccolo">{info.nome}{scontro ? ` · 1 casella = ${scontro.metri_casella} m` : ""}</span>
+        </div>
+        {scontro && (
+          <div className="striscia-turni" role="list" aria-label="Ordine dei turni">
+            {inRound && <span className="round">Round {scontro.round}</span>}
+            {ordine.map((p) => (
+              <button key={p.id} role="listitem" className={`gettone${scontro.turno === p.id ? " di-turno" : ""}${scelta === p.id ? " scelto" : ""}${p.visibile ? "" : " velato"}`}
+                style={{ "--colore": p.colore } as React.CSSProperties} title={`${p.nome}${p.iniziativa != null ? ` · iniziativa ${p.iniziativa}` : ""} · ${p.punti_azione} punti azione`}
+                onClick={() => { setScelta(p.id); scena.current?.centra(p.id); }}>
+                <span className="gettone-lettera">{p.nome[0]?.toUpperCase()}</span>
+                {inRound && p.iniziativa != null && <span className="gettone-n">{p.iniziativa}</span>}
+              </button>
+            ))}
+            {inRound && scontro.turno && !diTurno && <span className="tenue piccolo">qualcuno nell'ombra</span>}
+            {master && <button className="bottone piccolo sigillo" onClick={() => T.nuovoRound(scontro.id).catch(sbaglio)} title="Tira l'iniziativa di tutti e ridà 4 punti azione">{inRound ? "Nuovo round" : "Inizia i round"}</button>}
+            {inRound && scontro.turno && (master || mioTurno) && <button className="bottone piccolo" onClick={() => T.passaTurno(scontro.id).catch(sbaglio)} title="Spazio">Passa il turno</button>}
+            {master && inRound && <button className="bottone piccolo" onClick={() => T.fineRound(scontro.id).catch(sbaglio)}>Fine</button>}
+          </div>
+        )}
         <span className={`ruolo-etichetta ${info.ruolo}`}>{master ? "Master" : "Giocatore"}</span>
       </header>
-      <div className="tavolo">
-        <aside className="riquadro lato">
-          <div className="lato-schede" role="tablist">
-            <button role="tab" aria-selected={lato === "pg"} className={lato === "pg" ? "attiva" : ""} onClick={() => setLato("pg")}>{master ? "Personaggi" : "Il mio personaggio"}</button>
-            <button role="tab" aria-selected={lato === "dadi"} className={lato === "dadi" ? "attiva" : ""} onClick={() => setLato("dadi")}>I dadi</button>
-          </div>
-          <div hidden={lato !== "pg"}>
-            <MioPersonaggio campagna={info.id} pgs={pgs} utente={utente} master={master} inRound={inRound} salva={salvaPg} onTiro={setNuovoTiro} />
-            {nuovoTiro && <ol className="registro-tiri ultimo"><RigaTiro t={nuovoTiro} nuovo puoiRivelare={false} onErrore={() => {}} /></ol>}
-          </div>
-          <div hidden={lato !== "dadi"} className="lato-dadi">
-            <Dadi campagna={info.id} master={master} utente={utente} nuovo={nuovoTiro} />
-          </div>
-        </aside>
-        <Griglia info={info} utente={utente} pgs={pgs} onRound={setInRound} />
+      {inRound && mioTurno && <div className="tocca-a-te">Tocca a te: {diTurno?.nome}</div>}
+
+      {/* a sinistra: gli strumenti, sempre a portata */}
+      {scontro && (
+        <nav className="hud-strumenti" aria-label="Strumenti">
+          <Strumento attivo={strumento === "muovi"} icona="✋" nome="Muovi" tasto="M" onClick={() => setStrumento("muovi")} />
+          <Strumento attivo={strumento === "righello"} icona="📏" nome="Righello" tasto="R" onClick={() => setStrumento((s) => (s === "righello" ? "muovi" : "righello"))} />
+          {master && <Strumento attivo={strumento === "copri"} icona="🌫" nome="Copri" tasto="N" onClick={() => setStrumento((s) => (s === "copri" ? "muovi" : "copri"))} />}
+          {master && <Strumento attivo={strumento === "scopri"} icona="🕯" nome="Scopri" tasto="B" onClick={() => setStrumento((s) => (s === "scopri" ? "muovi" : "scopri"))} />}
+          <span className="hud-separa" />
+          <Strumento icona="⟲" nome="Ruota" tasto="Q" onClick={() => scena.current?.ruota(-1)} />
+          <Strumento icona="⟳" nome="Ruota" tasto="E" onClick={() => scena.current?.ruota(1)} />
+          <Strumento icona="⬒" nome="Dall'alto" tasto="T" onClick={() => scena.current?.alternaAlto()} />
+          <Strumento icona="◎" nome="Centra" tasto="C" onClick={() => scena.current?.centra(scelta)} />
+          <span className="hud-separa" />
+          <Strumento icona="?" nome="Tasti" tasto="?" attivo={aiuto} onClick={() => setAiuto((a) => !a)} />
+        </nav>
+      )}
+      {scontro && strumento !== "muovi" && (
+        <div className="hud-suggerimento">
+          {strumento === "righello" ? "Trascina da una casella all'altra per misurare" : strumento === "copri" ? "Trascina sulle caselle per coprirle" : "Trascina sulle caselle per scoprirle"}
+          <button className="link piccolo" onClick={() => setStrumento("muovi")}>fatto (Esc)</button>
+        </div>
+      )}
+      {aiuto && (
+        <div className="hud-aiuto riquadro" role="dialog" aria-label="Scorciatoie">
+          <h3>Scorciatoie</h3>
+          <dl>{TASTI.filter(([, d]) => master || !d.includes("Master")).map(([k, d]) => <div key={k}><dt>{k}</dt><dd>{d}</dd></div>)}</dl>
+          <p className="tenue piccolo">Trascina il tavolo per girarlo, rotella o due dita per lo zoom, doppio clic per centrare. Trascina una pedina per muoverla; clic destro per le sue opzioni.</p>
+        </div>
+      )}
+
+      {/* il menu della pedina scelta, che la segue sul tavolo */}
+      <div ref={menuRef} className="menu-pedina" style={{ visibility: "hidden" }}>
+        {sel && scontro && (
+          <>
+            <div className="menu-testa">
+              <b>{sel.nome}</b>
+              {sel.tipo !== "oggetto" && <span className="pa" title="Punti azione">{"●".repeat(sel.punti_azione)}<span className="tenue">{"○".repeat(Math.max(0, 4 - sel.punti_azione))}</span></span>}
+              {!sel.visibile && <span className="velo-etichetta">nascosta</span>}
+            </div>
+            <div className="menu-azioni">
+              {(master || mia(sel)) && sel.tipo !== "oggetto" && sel.punti_azione > 0 && <button onClick={() => T.cambiaPedina(sel.id, { punti_azione: sel.punti_azione - 1 }).catch(sbaglio)} title="Spendi un punto azione">−1 PA</button>}
+              {master && <button onClick={() => T.cambiaPedina(sel.id, { visibile: !sel.visibile }).catch(sbaglio)}>{sel.visibile ? "Nascondi" : "Mostra"}</button>}
+              {master && inRound && sel.tipo !== "oggetto" && scontro.turno !== sel.id && <button onClick={() => T.daiTurno(scontro.id, sel.id).catch(sbaglio)}>Dai il turno</button>}
+              {inRound && scontro.turno === sel.id && (master || mia(sel)) && <button onClick={() => T.passaTurno(scontro.id).catch(sbaglio)}>Passa il turno</button>}
+              {(master || mia(sel)) && <button onClick={() => setScheda("pedina")}>Dettagli</button>}
+              {master && <button className="pericolo" onClick={() => T.togliPedina(sel.id).then(() => setScelta(null)).catch(sbaglio)} title="Togli dalla griglia">✕</button>}
+            </div>
+          </>
+        )}
       </div>
+
+      {/* i tiri appena fatti, sul tavolo, per tutti */}
+      <div className="hud-tiri" aria-live="polite">
+        {avvisi.map((t) => <div key={t.id} className="avviso-tiro"><ol className="registro-tiri"><RigaTiro t={t} nuovo puoiRivelare={false} onErrore={sbaglio} /></ol></div>)}
+      </div>
+      <div className="hud-dadi">
+        <button className="bottone piccolo" onClick={() => void tiraRapido(1)}>1d6</button>
+        <button className="bottone piccolo" onClick={() => void tiraRapido(2)}>2d6</button>
+        <button className="bottone piccolo" onClick={() => setScheda("dadi")}>Altri tiri…</button>
+        <label className="piccolo" title={master ? "Tiri rapidi nascosti" : "Tiri rapidi solo al Master"}><input type="checkbox" checked={rapidoNascosto} onChange={(e) => setRapidoNascosto(e.target.checked)} /> {master ? "nascosti" : "al Master"}</label>
+      </div>
+      {errore && <div className="hud-errore" role="alert">{errore}</div>}
+
+      {/* a destra: il cassetto a schede, accanto al tavolo */}
+      <nav className="cassetto-linguette" aria-label="Pannelli">
+        {SCHEDE.map(([k, nome, tasto]) => (
+          <button key={k} className={schedaAperta === k ? "attiva" : ""} onClick={() => apri(k)} title={tasto ? `${nome} (${tasto})` : nome}>{nome}</button>
+        ))}
+      </nav>
+      <aside className="cassetto" hidden={!schedaAperta} aria-label="Pannello">
+        <button className="cassetto-chiudi" onClick={() => setScheda(null)} aria-label="Chiudi il pannello">×</button>
+        <div hidden={schedaAperta !== "pg"}>
+          <MioPersonaggio campagna={info.id} pgs={pgs} utente={utente} master={master} inRound={inRound} salva={salvaPg} onTiro={aggiungiTiro} />
+          {!master && <Miniature campagna={info.id} minis={minis} url={url} master={master} utente={utente} onCambio={leggi} onErrore={sbaglio} />}
+        </div>
+        <div hidden={schedaAperta !== "dadi"}>
+          <Dadi campagna={info.id} master={master} utente={utente} lista={tiri} aggiungi={aggiungiTiro} ricarica={() => void leggiTiri()} />
+        </div>
+        {schedaAperta === "turni" && scontro && <Turni scontro={scontro} ordine={ordine} master={master} mioTurno={mioTurno} scelta={scelta} onScegli={(id) => { setScelta(id); scena.current?.centra(id); }} onErrore={sbaglio} />}
+        {schedaAperta === "turni" && !scontro && <p className="tenue piccolo">Nessuno scontro preparato.</p>}
+        {schedaAperta === "pedina" && sel && <SchedaPedina p={sel} master={master} mia={mia(sel)} membri={info.membri} minis={minis} url={url} utente={utente} onErrore={sbaglio} onTogli={() => setScelta(null)} />}
+        {schedaAperta === "scena" && master && scontro && (
+          <>
+            <StrumentiMaster scontro={scontro} lista={lista} pgs={pgs} onCambio={leggi} onErrore={sbaglio} onSfondo={() => setVersioneSfondo((v) => v + 1)} onScelta={(id) => { setScelta(id); }} />
+            <Miniature campagna={info.id} minis={minis} url={url} master={master} utente={utente} onCambio={leggi} onErrore={sbaglio} />
+          </>
+        )}
+        {schedaAperta === "scena" && master && !scontro && <p className="tenue piccolo">Prepara prima una griglia, al centro del tavolo.</p>}
+      </aside>
     </div>
   );
 }
 
+function Strumento({ icona, nome, tasto, attivo, onClick }: { icona: string; nome: string; tasto: string; attivo?: boolean; onClick: () => void }) {
+  return (
+    <button className={`strumento${attivo ? " attivo" : ""}`} aria-pressed={attivo} onClick={onClick} title={`${nome} (${tasto})`}>
+      <span className="strumento-icona" aria-hidden>{icona}</span>
+      <span className="strumento-nome">{nome}</span>
+    </button>
+  );
+}
+
+
 // ------------------------------------------------------------------ dadi
 const DIFFICOLTA: [string, number][] = [["Molto facile", 4], ["Facile", 2], ["Agevole", 1], ["Normale", 0], ["Arduo", -1], ["Difficile", -2], ["Molto difficile", -4]];
 
-function Dadi({ campagna, master, utente, nuovo }: { campagna: string; master: boolean; utente: string; nuovo: T.Tiro | null }) {
-  const [lista, setLista] = useState<T.Tiro[]>([]);
+function Dadi({ campagna, master, utente, lista, aggiungi, ricarica }: {
+  campagna: string; master: boolean; utente: string; lista: T.Tiro[]; aggiungi: (t: T.Tiro) => void; ricarica: () => void;
+}) {
   const [errore, setErrore] = useState("");
   const [tipo, setTipo] = useState<T.TipoTiro>("test");
   const [extra, setExtra] = useState(0);
@@ -82,13 +383,10 @@ function Dadi({ campagna, master, utente, nuovo }: { campagna: string; master: b
   const [nascosto, setNascosto] = useState(false);
   const [invio, setInvio] = useState(false);
 
-  const leggi = useCallback(() => T.tiri(campagna).then((l) => { setLista(l); setErrore(""); }).catch((e) => setErrore((e as Error).message)), [campagna]);
-  useEffect(() => { void leggi(); return T.ascoltaTiri(campagna, () => void leggi()); }, [campagna, leggi]);
-  useEffect(() => { if (nuovo) setLista((l) => [nuovo, ...l.filter((x) => x.id !== nuovo.id)]); }, [nuovo]);
 
   const tira = async (t: Parameters<typeof T.tira>[1]) => {
     setInvio(true);
-    try { const r = await T.tira(campagna, t); setLista((l) => [r, ...l.filter((x) => x.id !== r.id)]); setErrore(""); }
+    try { aggiungi(await T.tira(campagna, t)); setErrore(""); }
     catch (e) { setErrore((e as Error).message); }
     finally { setInvio(false); }
   };
@@ -132,7 +430,7 @@ function Dadi({ campagna, master, utente, nuovo }: { campagna: string; master: b
         {lista.map((t, i) => <RigaTiro key={t.id} t={t} nuovo={i === 0} puoiRivelare={t.nascosto && (master || t.autore_id === utente)} onErrore={setErrore} />)}
         {!lista.length && !errore && <li className="tenue piccolo">Ancora nessun tiro in questa campagna.</li>}
       </ol>
-      {master && lista.length > 0 && <button className="link piccolo" onClick={() => confirm("Cancellare tutti i tiri della campagna?") && void T.pulisciTiri(campagna).then(leggi)}>Cancella il registro</button>}
+      {master && lista.length > 0 && <button className="link piccolo" onClick={() => confirm("Cancellare tutti i tiri della campagna?") && void T.pulisciTiri(campagna).then(ricarica)}>Cancella il registro</button>}
     </div>
   );
 }
@@ -174,169 +472,6 @@ function RigaTiro({ t, nuovo, puoiRivelare, onErrore }: { t: T.Tiro; nuovo: bool
 
 // ------------------------------------------------------------------ griglia
 const COLORI = ["#8c1d22", "#2f5d8a", "#3d7a4a", "#8a6a2f", "#6b3d8a", "#2f7a7a", "#a4a09a", "#c0444a"];
-
-function Griglia({ info, utente, pgs, onRound }: { info: Info; utente: string; pgs: PersonaggioOnline[]; onRound: (inRound: boolean) => void }) {
-  const master = info.ruolo === "master";
-  const [scontro, setScontro] = useState<T.Scontro | null | undefined>(undefined);
-  const [lista, setLista] = useState<T.Pedina[]>([]);
-  const [minis, setMinis] = useState<T.Miniatura[]>([]);
-  const [url, setUrl] = useState<Map<string, string>>(new Map());
-  const [sfondo, setSfondo] = useState<string | null>(null);
-  const [scelta, setScelta] = useState<string | null>(null);
-  const [pennello, setPennello] = useState<"copri" | "scopri" | null>(null);
-  const [righello, setRighello] = useState(false);
-  const [errore, setErrore] = useState("");
-  const [senza3d, setSenza3d] = useState(false);
-  const cv = useRef<HTMLCanvasElement>(null);
-  const scena = useRef<Scena | null>(null);
-  const salvaCoperte = useRef<number>(0);
-
-  const sbaglio = (e: unknown) => setErrore((e as Error).message);
-  const leggi = useCallback(async () => {
-    try {
-      const s = await T.scontroAttivo(info.id);
-      setScontro((prima) => (prima && s && prima.id === s.id && salvaCoperte.current ? { ...s, coperte: prima.coperte } : s));
-      setLista(s ? await T.pedine(s.id) : []);
-      setMinis(await T.miniature(info.id));
-      setErrore("");
-    } catch (e) { sbaglio(e); setScontro((x) => x ?? null); }
-  }, [info.id]);
-  useEffect(() => { void leggi(); return T.ascoltaScontri(info.id, () => void leggi()); }, [info.id, leggi]);
-
-  // indirizzi locali delle miniature e dello sfondo (archivi privati)
-  useEffect(() => {
-    let vivo = true;
-    void Promise.all(minis.map(async (m) => [m.id, await T.immagine("miniature", m.percorso)] as const)).then((coppie) => {
-      if (vivo) setUrl(new Map(coppie.filter((c): c is readonly [string, string] => !!c[1])));
-    });
-    return () => { vivo = false; };
-  }, [minis]);
-  const chiaveSfondo = scontro?.sfondo && (master || scontro.sfondo_visibile) ? `${scontro.sfondo}` : null;
-  const [versioneSfondo, setVersioneSfondo] = useState(0);
-  useEffect(() => {
-    if (!chiaveSfondo) { setSfondo(null); return; }
-    let vivo = true;
-    void T.immagine("scontri", chiaveSfondo, String(versioneSfondo)).then((u) => vivo && setSfondo(u));
-    return () => { vivo = false; };
-  }, [chiaveSfondo, versioneSfondo]);
-
-  useEffect(() => onRound(!!scontro && scontro.round > 0), [scontro, onRound]);
-  const pedina = (id: string | null) => lista.find((p) => p.id === id);
-  const sel = pedina(scelta);
-  const mia = (p: T.Pedina) => p.giocatore_id === utente;
-  const puoiMuovere = (p: T.Pedina) => !!scontro && (master || (mia(p) && (scontro.round === 0 || scontro.turno === p.id)));
-  const raggio: Casella[] = useMemo(() => {
-    if (!sel || !scontro || sel.tipo === "oggetto" || !puoiMuovere(sel)) return [];
-    return raggiungibili(sel, passi(sel.movimento, scontro.metri_casella), scontro.colonne, scontro.righe);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sel, scontro]);
-
-  const sposta = (id: string, c: Casella) => {
-    const p = pedina(id);
-    if (!p || !scontro || !puoiMuovere(p)) return false;
-    if (!master && scontro.round > 0 && distanza(p, c) > passi(p.movimento, scontro.metri_casella)) { setErrore("Troppo lontano per un movimento."); return false; }
-    setLista((l) => l.map((x) => (x.id === id ? { ...x, x: c.x, y: c.y } : x)));
-    T.cambiaPedina(id, { x: c.x, y: c.y }).catch((e) => { sbaglio(e); void leggi(); });
-    return true;
-  };
-  const dipingi = (c: Casella) => {
-    if (!scontro || !pennello) return;
-    const k = `${c.x}_${c.y}`;
-    const s = new Set(scontro.coperte);
-    if (pennello === "copri") s.add(k); else s.delete(k);
-    const coperte = [...s];
-    setScontro({ ...scontro, coperte });
-    clearTimeout(salvaCoperte.current);
-    salvaCoperte.current = window.setTimeout(() => { salvaCoperte.current = 0; T.cambiaScontro(scontro.id, { coperte }).catch(sbaglio); }, 350);
-  };
-
-  const eventi = useRef<EventiScena | null>(null);
-  eventi.current = {
-    casella: (c, trascinando) => {
-      if (pennello) return dipingi(c);
-      if (trascinando) return;
-      if (sel && puoiMuovere(sel) && sel.tipo !== "oggetto") { sposta(sel.id, c); return; }
-      setScelta(null);
-    },
-    pedina: (id) => setScelta((s) => (s === id ? null : id)),
-    sposta: (id, c) => { setScelta(id); return sposta(id, c); },
-    puoiMuovere: (id) => { const p = pedina(id); return !!p && puoiMuovere(p); },
-  };
-
-  useEffect(() => {
-    if (!cv.current || !scontro) return;
-    const s = creaScena(cv.current, {
-      casella: (c, t) => eventi.current?.casella(c, t),
-      pedina: (id) => eventi.current?.pedina(id),
-      sposta: (id, c) => eventi.current?.sposta(id, c) ?? false,
-      puoiMuovere: (id) => eventi.current?.puoiMuovere(id) ?? false,
-    });
-    if (!s) { setSenza3d(true); return; }
-    scena.current = s;
-    return () => { s.smonta(); scena.current = null; };
-  // la scena si monta una volta per scontro; i dati arrivano con aggiorna()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scontro?.id]);
-  useEffect(() => {
-    if (scontro) scena.current?.aggiorna({ scontro, pedine: lista, master, selezionata: scelta, raggio, sfondo, miniature: url, pennello, righello });
-  }, [scontro, lista, master, scelta, raggio, sfondo, url, pennello, righello]);
-
-  if (scontro === undefined) return <section className="riquadro griglia-r"><p className="tenue">Un momento…</p>{errore && <p className="errore piccolo">{errore}</p>}</section>;
-  if (scontro === null) return (
-    <section className="riquadro griglia-r">
-      <h2>La griglia</h2>
-      {errore && <p className="errore piccolo">{errore}</p>}
-      {master ? <NuovoScontro campagna={info.id} onFatto={leggi} onErrore={sbaglio} /> : <p className="tenue">Il Master non ha ancora preparato uno scontro. Quando lo farà, comparirà qui.</p>}
-    </section>
-  );
-
-  const ordine = ordineTurni(lista);
-  const diTurno = scontro.turno ? pedina(scontro.turno) : undefined;
-  const mioTurno = !!diTurno && mia(diTurno);
-
-  return (
-    <section className="riquadro griglia-r">
-      <div className="griglia-testa">
-        <h2>{scontro.nome}</h2>
-        <p className="tenue piccolo">
-          {scontro.round > 0 ? <>Round {scontro.round} · {diTurno ? <>turno di <b>{diTurno.nome}</b>{mioTurno && " (tocca a te)"}</> : scontro.turno ? "turno di qualcuno nell'ombra" : "tutti hanno agito"}</> : "Fuori dai round: le pedine si muovono liberamente."}
-          {" "}· 1 casella = {scontro.metri_casella} m
-        </p>
-      </div>
-      <div className="griglia-strumenti" role="toolbar" aria-label="Vista">
-        <button className="bottone piccolo" onClick={() => scena.current?.ruota(-1)} aria-label="Ruota a sinistra">⟲ 90°</button>
-        <button className="bottone piccolo" onClick={() => scena.current?.ruota(1)} aria-label="Ruota a destra">90° ⟳</button>
-        <button className="bottone piccolo" onClick={() => scena.current?.dallAlto()}>Dall'alto</button>
-        <button className="bottone piccolo" onClick={() => scena.current?.inclinata()}>Inclinata</button>
-        <button className="bottone piccolo" onClick={() => scena.current?.avvicina(1)} aria-label="Avvicina">+</button>
-        <button className="bottone piccolo" onClick={() => scena.current?.avvicina(-1)} aria-label="Allontana">−</button>
-        <button className="bottone piccolo" aria-pressed={righello} onClick={() => { setRighello((r) => !r); setPennello(null); }}>📏 Righello</button>
-        {master && (
-          <span className="segmento" role="group" aria-label="Pennello della nebbia">
-            <button className="bottone piccolo" aria-pressed={pennello === "copri"} onClick={() => { setPennello((p) => (p === "copri" ? null : "copri")); setRighello(false); }}>Copri caselle</button>
-            <button className="bottone piccolo" aria-pressed={pennello === "scopri"} onClick={() => { setPennello((p) => (p === "scopri" ? null : "scopri")); setRighello(false); }}>Scopri caselle</button>
-          </span>
-        )}
-      </div>
-      <div className={`griglia-box${pennello || righello ? " pennello" : ""}`}>
-        {senza3d ? <p className="tenue">Questo browser non mostra la grafica 3D (WebGL).</p> : <canvas ref={cv} aria-label="Griglia di combattimento: trascina per ruotare la vista, trascina una pedina per muoverla" />}
-      </div>
-      <p className="tenue piccolo suggerimento-griglia">
-        {righello ? `Trascina da una casella all'altra per misurare (diagonali alternate 1 e 2; 1 casella = ${scontro.metri_casella} m). Premi di nuovo Righello per tornare a ruotare la vista.`
-          : pennello ? "Trascina sulle caselle per coprirle o scoprirle. Premi di nuovo il pulsante per tornare a ruotare la vista."
-          : "Trascina il tavolo per girarlo, la rotella o due dita per avvicinarti. Trascina una pedina (o selezionala e tocca una casella) per muoverla."}
-      </p>
-      {errore && <p className="errore piccolo" aria-live="polite">{errore}</p>}
-
-      <div className="griglia-sotto">
-        <Turni scontro={scontro} ordine={ordine} master={master} mioTurno={mioTurno} scelta={scelta} onScegli={setScelta} onErrore={sbaglio} />
-        {sel && <SchedaPedina p={sel} master={master} mia={mia(sel)} membri={info.membri} minis={minis} url={url} utente={utente} onErrore={sbaglio} onTogli={() => setScelta(null)} />}
-        {master && <StrumentiMaster scontro={scontro} lista={lista} pgs={pgs} onCambio={leggi} onErrore={sbaglio} onSfondo={() => setVersioneSfondo((v) => v + 1)} onScelta={setScelta} />}
-        <Miniature campagna={info.id} minis={minis} url={url} master={master} utente={utente} onCambio={leggi} onErrore={sbaglio} />
-      </div>
-    </section>
-  );
-}
 
 function NuovoScontro({ campagna, onFatto, onErrore, annulla }: { campagna: string; onFatto: () => void; onErrore: (e: unknown) => void; annulla?: () => void }) {
   const [nome, setNome] = useState("Scontro");

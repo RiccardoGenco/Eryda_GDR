@@ -80,7 +80,10 @@ Con `VITE_SUPABASE_URL=locale` la scheda funziona solo nel browser.
 
 ## Il tavolo di gioco
 
-Da una campagna, **Al tavolo** apre i dadi condivisi e la griglia di combattimento (`#/c/<campagna>/tavolo`). Tutto è in tempo reale.
+Dalla lista delle campagne, dalla campagna o dalla scheda, **Al tavolo** apre il tavolo di gioco (`#/c/<campagna>/tavolo`). Tutto è in tempo reale.
+
+La griglia riempie lo schermo e il resto le sta sopra: in alto l'ordine dei turni (un tocco su un gettone porta la vista sulla pedina), a sinistra gli strumenti (muovi, righello, copri e scopri caselle, ruota, dall'alto, centra), in basso i dadi rapidi e i tiri appena fatti da chiunque, a destra un pannello a schede (personaggio, dadi, turni, pedina scelta, scena) che si apre accanto al tavolo. La pedina scelta ha un piccolo menu che la segue (punti azione, nascondi, dai il turno, dettagli, togli); clic destro apre i suoi dettagli, doppio clic centra la vista.
+Scorciatoie: M muovi, R righello, N/B copri/scopri, Q/E ruota, T dall'alto, C centra, P/D/I/S pannelli, Spazio passa il turno, Esc chiude, ? le mostra tutte.
 
 **Dadi.** Li tira il database (`tira` in `supabase/tavolo.sql`, numeri casuali crittografici), non il browser: nessuno li trucca dalla console.
 - Test: 2d6 sotto il valore più la difficoltà; con dadi in più si tengono i due più bassi (cap. 27). Il doppio viene segnalato.

@@ -1,9 +1,103 @@
+/* Il tavolo di gioco: la griglia riempie lo schermo, strumenti e pannelli le stanno sopra. Variabili della Veglia (veglia.css). */
+.gioco { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--notte); --cassetto: min(400px, 92vw); }
+.gioco-scena { position: absolute; inset: 0; transition: right .25s ease; }
+.gioco.con-cassetto .gioco-scena { right: var(--cassetto); }
+.gioco-scena canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.gioco-scena canvas:active { cursor: grabbing; }
+.gioco-scena.strumento-righello canvas, .gioco-scena.strumento-copri canvas, .gioco-scena.strumento-scopri canvas { cursor: crosshair; }
+.gioco-vuoto { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(820px, 92%); max-height: 80%; overflow: auto; }
+.gioco > header, .gioco > nav, .gioco > aside, .gioco > div:not(.gioco-scena) { z-index: 2; }
+
+/* in alto */
+.hud-alto { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 10px; align-items: center; pointer-events: none; transition: right .25s ease; }
+.gioco.con-cassetto .hud-alto { right: calc(var(--cassetto) + 10px); }
+.hud-alto > * { pointer-events: auto; }
+.hud-indietro { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(7,8,10,.75); border: 1px solid var(--bordo); color: var(--pergamena); text-decoration: none; font-size: 1.2rem; flex: none; }
+.hud-titolo { display: grid; line-height: 1.2; background: rgba(7,8,10,.7); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--bordo); backdrop-filter: blur(8px); }
+.hud-titolo b { font-family: var(--sc); font-weight: 400; color: var(--fiamma); }
+.striscia-turni { display: flex; gap: 6px; align-items: center; flex: 1; justify-content: center; flex-wrap: wrap; }
+.striscia-turni .round { font-family: var(--sc); color: var(--tenue); background: rgba(7,8,10,.7); padding: 4px 10px; border-radius: 14px; }
+.gettone { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--colore) 70%, white), var(--colore)); color: var(--pergamena); cursor: pointer; padding: 0; box-shadow: 0 4px 10px rgba(0,0,0,.6); transition: transform .15s; }
+.gettone:hover { transform: translateY(-2px); }
+.gettone.di-turno { border-color: var(--fiamma); box-shadow: 0 0 0 3px rgba(240,180,90,.35), 0 0 16px rgba(240,180,90,.6); transform: scale(1.12); }
+.gettone.scelto { outline: 2px solid var(--pergamena); outline-offset: 2px; }
+.gettone.velato { opacity: .5; }
+.gettone-lettera { font: 600 1rem var(--titoli); text-shadow: 0 1px 2px #000; }
+.gettone-n { position: absolute; right: -6px; bottom: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--notte); border: 1px solid var(--bordo); font-size: .7rem; display: grid; place-items: center; padding: 0 3px; }
+.tocca-a-te { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); background: var(--fiamma); color: var(--notte); font-family: var(--sc); padding: 6px 16px; border-radius: 16px; box-shadow: 0 6px 20px rgba(240,180,90,.4); animation: pulsa 2s ease-in-out infinite; }
+@keyframes pulsa { 50% { box-shadow: 0 6px 30px rgba(240,180,90,.75); } }
+@media (prefers-reduced-motion: reduce) { .tocca-a-te { animation: none; } }
+
+/* strumenti a sinistra */
+.hud-strumenti { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(7,8,10,.75); border: 1px solid var(--bordo); backdrop-filter: blur(8px); }
+.strumento { display: grid; justify-items: center; gap: 1px; width: 56px; padding: 6px 2px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--pergamena); cursor: pointer; }
+.strumento:hover { background: rgba(240,180,90,.12); }
+.strumento.attivo { background: var(--fiamma); color: var(--notte); }
+.strumento-icona { font-size: 1.25rem; line-height: 1; }
+.strumento-nome { font-family: var(--sc); font-size: .66rem; letter-spacing: .02em; }
+.hud-separa { height: 1px; background: var(--bordo); margin: 3px 6px; }
+.hud-suggerimento { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(7,8,10,.85); border: 1px solid var(--fiamma); padding: 6px 14px; border-radius: 16px; display: flex; gap: 12px; align-items: center; font-size: .9rem; }
+.hud-aiuto { position: absolute; left: 82px; top: 50%; transform: translateY(-50%); width: min(360px, 80vw); }
+.hud-aiuto dl { display: grid; gap: 3px; margin: 6px 0; }
+.hud-aiuto dl div { display: flex; gap: 10px; }
+.hud-aiuto dt { min-width: 64px; font-family: var(--sc); color: var(--fiamma); }
+.hud-aiuto dd { margin: 0; }
+
+/* menu che segue la pedina */
+.menu-pedina { position: absolute; left: 0; top: 0; pointer-events: auto; background: rgba(7,8,10,.9); border: 1px solid var(--fiamma); border-radius: 12px; padding: 6px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.6); white-space: nowrap; margin-top: -8px; }
+.menu-pedina::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; background: inherit; border-right: 1px solid var(--fiamma); border-bottom: 1px solid var(--fiamma); transform: translateX(-50%) rotate(45deg); }
+.menu-testa { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.menu-testa b { font-family: var(--sc); font-weight: 400; color: var(--fiamma); }
+.menu-azioni { display: flex; gap: 4px; }
+.menu-azioni button { border: 1px solid rgba(240,180,90,.4); background: rgba(255,255,255,.04); color: var(--pergamena); border-radius: 8px; padding: 3px 8px; font-family: var(--sc); font-size: .75rem; cursor: pointer; }
+.menu-azioni button:hover { background: rgba(240,180,90,.18); }
+.menu-azioni button.pericolo { border-color: rgba(192,68,74,.6); }
+
+/* tiri sul tavolo e dadi rapidi */
+.hud-tiri { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); display: grid; gap: 6px; width: min(360px, 90vw); pointer-events: none; transition: left .25s ease; }
+.gioco.con-cassetto .hud-tiri { left: calc((100% - var(--cassetto)) / 2); }
+.avviso-tiro { animation: entra .3s ease both; pointer-events: auto; }
+.avviso-tiro .registro-tiri { overflow: visible; min-height: 0; }
+.avviso-tiro .tiro { background: rgba(7,8,10,.92); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+@keyframes entra { from { transform: translateY(12px); opacity: 0; } }
+.hud-dadi { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; background: rgba(7,8,10,.75); border: 1px solid var(--bordo); border-radius: 22px; padding: 5px 10px; backdrop-filter: blur(8px); transition: left .25s ease; }
+.gioco.con-cassetto .hud-dadi { left: calc((100% - var(--cassetto)) / 2); }
+.hud-errore { position: absolute; top: 110px; left: 50%; transform: translateX(-50%); background: var(--cera); color: var(--pergamena); padding: 8px 16px; border-radius: 10px; max-width: 80vw; }
+
+/* cassetto a destra */
+.cassetto { position: absolute; top: 0; right: 0; bottom: 0; width: var(--cassetto); overflow-y: auto; background: rgba(12,13,16,.96); border-left: 1px solid var(--bordo); padding: 52px 16px 24px; display: grid; align-content: start; gap: 12px; }
+.cassetto[hidden] { display: none; }
+.cassetto-chiudi { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--bordo); background: none; color: var(--pergamena); font-size: 1.2rem; cursor: pointer; }
+.cassetto-linguette { position: absolute; top: 10px; right: 54px; display: flex; gap: 4px; z-index: 3 !important; }
+.gioco:not(.con-cassetto) .cassetto-linguette { right: 10px; top: 60px; flex-direction: column; align-items: flex-end; }
+.cassetto-linguette button { border: 1px solid var(--bordo); background: rgba(7,8,10,.8); color: var(--pergamena); border-radius: 16px; padding: 5px 12px; font-family: var(--sc); font-size: .8rem; cursor: pointer; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; backdrop-filter: blur(8px); }
+.cassetto-linguette button.attiva { background: var(--fiamma); color: var(--notte); border-color: var(--fiamma); }
+.cassetto h3 { margin: 0 0 6px; }
+.cassetto .turni, .cassetto .strumenti-master, .cassetto .miniature, .cassetto .scheda-pedina { display: grid; gap: 6px; }
+.cassetto .miniature, .cassetto .strumenti-master + .miniature { border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px; }
+
+@media (max-width: 760px) {
+  .gioco { --cassetto: 100vw; }
+  .gioco.con-cassetto .gioco-scena { right: 0; bottom: 55svh; }
+  .cassetto { top: auto; height: 55svh; width: 100%; border-left: 0; border-top: 1px solid var(--bordo); padding-top: 44px; }
+  .gioco.con-cassetto .cassetto-linguette { top: auto; bottom: calc(55svh + 6px); right: 8px; left: 8px; overflow-x: auto; }
+  .gioco.con-cassetto .hud-alto { right: 10px; }
+  .gioco.con-cassetto .hud-dadi, .gioco.con-cassetto .hud-tiri { display: none; }
+  .hud-strumenti { top: auto; bottom: 8px; left: 8px; right: 8px; transform: none; flex-direction: row; overflow-x: auto; justify-content: space-between; }
+  .gioco.con-cassetto .hud-strumenti { bottom: calc(55svh + 46px); }
+  .hud-strumenti .hud-separa { width: 1px; height: auto; margin: 4px 2px; }
+  .strumento { width: 40px; flex: none; }
+  .strumento-nome { display: none; }
+  .hud-dadi { display: none; }
+  .hud-tiri { bottom: 70px; }
+  .hud-aiuto { left: 8px; right: 8px; top: 60px; width: auto; transform: none; }
+  .hud-suggerimento { font-size: .8rem; white-space: nowrap; max-width: 94vw; }
+  .gioco:not(.con-cassetto) .cassetto-linguette { top: auto; bottom: 66px; right: 8px; flex-direction: row; }
+  .striscia-turni { display: none; }
+  .hud-titolo span { display: none; }
+}
+
 /* Il tavolo di gioco: dadi a sinistra, griglia 3D al centro. Stesse variabili della Veglia (veglia.css). */
-.tavolo-pagina { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; padding: 16px max(2vw, 12px) 48px; }
-.tavolo-testa { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
-.tavolo-testa .marchio { font-family: var(--sc); letter-spacing: .12em; color: var(--tenue); flex: 1; }
-.tavolo { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 16px; align-items: start; }
-@media (max-width: 900px) { .tavolo { grid-template-columns: 1fr; } .tavolo .dadi { order: 2; } }
 
 /* dadi */
 .lato { position: sticky; top: 12px; max-height: calc(100svh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }

@@ -32,6 +32,8 @@ export interface EventiScena {
   sposta: (id: string, c: Casella) => boolean;
   /** Si può prendere questa pedina per trascinarla? */
   puoiMuovere: (id: string) => boolean;
+  /** Clic destro su una pedina. */
+  menu?: (id: string) => void;
 }
 
 const PX = 64; // pixel per casella nelle trame del tavoliere
@@ -379,7 +381,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     if (scrittaRighello) gruppoRighello.remove(scrittaRighello);
     scrittaRighello = etichetta(`${n} ${n === 1 ? "casella" : "caselle"} · ${m.toLocaleString("it-IT")} m`);
     scrittaRighello.scale.set(4.4, 0.82, 1);
-    scrittaRighello.position.copy(a.clone().lerp(b, 0.5)).setY(0.9);
+    scrittaRighello.position.copy(a.clone().lerp(b, 0.5)).setY(1.3);
     gruppoRighello.add(scrittaRighello);
     gruppoRighello.visible = true;
   }
@@ -394,6 +396,9 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   const vista = { azimut: Math.PI * 0.15, alzo: 0.95, dist: 22 };
   const meta = { ...vista };
   const centro = new THREE.Vector3();
+  const metaCentro = new THREE.Vector3();
+  // un elemento HTML (il menu della pedina) che segue una pedina sullo schermo
+  let seguito: { id: string; el: HTMLElement } | null = null;
   const limiti = () => ({ min: 4, max: Math.max(colonne, righe) * 1.8 + 6 });
 
   const cella = (x: number, y: number) => new THREE.Vector3(x + 0.5 - colonne / 2, 0, y + 0.5 - righe / 2);
@@ -529,7 +534,10 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       m.opacity = p.visibile ? 1 : 0.45;
       const mb = z.base.material as THREE.MeshStandardMaterial;
       mb.transparent = !p.visibile; mb.opacity = p.visibile ? 1 : 0.45;
-      z.nome.visible = p.tipo !== "oggetto" || scelta;
+      // il nome della pedina scelta lo mostra già il suo menu
+      z.nome.visible = p.tipo !== "oggetto" && !scelta;
+      const kk = p.tipo === "oggetto" ? 1 : p.taglia;
+      z.nome.scale.set(2.4 / kk, 0.45 / kk, 1);
     }
     for (const [id, z] of pezzi) if (!visti.has(id)) { tavoliere.remove(z.gruppo); pezzi.delete(id); }
   }
@@ -541,7 +549,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     colonne = nuovi.scontro.colonne; righe = nuovi.scontro.righe;
     if (cambiaGriglia) {
       piano.scale.set(colonne, righe, 1); velo.scale.set(colonne, righe, 1); lastra.scale.set(colonne + 0.6, 1, righe + 0.6);
-      if (nuovaMisura) meta.dist = vista.dist = Math.max(colonne, righe) * 1.05 + 4;
+      if (nuovaMisura) { meta.dist = vista.dist = Math.max(colonne, righe) * 1.05 + 4; metaCentro.set(0, 0, 0); }
       disegnaBase();
     }
     if (nuovi.sfondo !== sfondoAttuale) {
@@ -569,19 +577,19 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   let gesto: { x: number; y: number; mosso: boolean; pennello: boolean; ultima: string; misura?: boolean } | null = null;
   let pizzico = 0;
 
-  function raggio(e: PointerEvent) {
+  function raggio(e: MouseEvent) {
     const r = cv.getBoundingClientRect();
     puntatore.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(puntatore, camera);
   }
-  function casellaSotto(e: PointerEvent): Casella | null {
+  function casellaSotto(e: MouseEvent): Casella | null {
     raggio(e);
     const p = new THREE.Vector3();
     if (!ray.ray.intersectPlane(pianoTerra, p)) return null;
     const x = Math.floor(p.x + colonne / 2), y = Math.floor(p.z + righe / 2);
     return x >= 0 && y >= 0 && x < colonne && y < righe ? { x, y } : null;
   }
-  function pedinaSotto(e: PointerEvent): string | null {
+  function pedinaSotto(e: MouseEvent): string | null {
     raggio(e);
     const bersagli = [...pezzi.values()].flatMap((z) => (z.solido ? [z.solido] : [z.figura, z.base]));
     // sulla figura si scartano i bordi, quasi sempre trasparenti
@@ -606,8 +614,18 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     gesto = { x: e.clientX, y: e.clientY, mosso: false, pennello: !!dati?.pennello && e.button === 0 && !p, ultima: "" };
     if (gesto.pennello) { const c = casellaSotto(e); if (c) { gesto.ultima = `${c.x}_${c.y}`; eventi.casella(c, true); } }
   };
+  let ultimoPassaggio = 0;
   const muovi = (e: PointerEvent) => {
-    if (!tocchi.has(e.pointerId)) return;
+    if (!tocchi.has(e.pointerId)) {
+      // al passaggio: la manina sulle pedine che si possono prendere
+      const ora = performance.now();
+      if (e.pointerType === "mouse" && ora - ultimoPassaggio > 60 && !dati?.righello && !dati?.pennello) {
+        ultimoPassaggio = ora;
+        const id = pedinaSotto(e);
+        cv.style.cursor = id ? (eventi.puoiMuovere(id) ? "grab" : "pointer") : "";
+      }
+      return;
+    }
     const prima = tocchi.get(e.pointerId)!;
     tocchi.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (tocchi.size === 2) {
@@ -661,7 +679,19 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
   cv.addEventListener("pointerup", su);
   cv.addEventListener("pointercancel", su);
   cv.addEventListener("wheel", rotella, { passive: false });
-  cv.addEventListener("contextmenu", (e) => e.preventDefault());
+  const menuContesto = (e: MouseEvent) => {
+    e.preventDefault();
+    const id = pedinaSotto(e);
+    if (id && eventi.menu) eventi.menu(id);
+  };
+  const doppio = (e: MouseEvent) => {
+    const id = pedinaSotto(e);
+    const z = id ? pezzi.get(id) : undefined;
+    if (z) { metaCentro.copy(z.meta); meta.dist = Math.min(meta.dist, 12); }
+    else { const c = casellaSotto(e); if (c) metaCentro.copy(cella(c.x, c.y)); }
+  };
+  cv.addEventListener("contextmenu", menuContesto);
+  cv.addEventListener("dblclick", doppio);
 
   // ------------------------------------------------------------------ disegno
   const ridimensiona = () => {
@@ -684,6 +714,7 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     vista.azimut += (meta.azimut - vista.azimut) * k;
     vista.alzo += (meta.alzo - vista.alzo) * k;
     vista.dist += (meta.dist - vista.dist) * k;
+    centro.lerp(metaCentro, k);
     camera.position.set(
       centro.x + vista.dist * Math.cos(vista.alzo) * Math.sin(vista.azimut),
       centro.y + vista.dist * Math.sin(vista.alzo),
@@ -699,6 +730,17 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       z.perno.rotation.x = -inclina;
       if (z.anello.visible) (z.anello.material as THREE.MeshBasicMaterial).opacity = 0.65 + 0.35 * Math.sin(ora / 300);
     }
+    if (seguito) {
+      const z = pezzi.get(seguito.id);
+      if (z) {
+        const p = z.gruppo.getWorldPosition(new THREE.Vector3());
+        p.y += (z.solido ? 1.6 : z.alto * z.gruppo.scale.y) + 0.25;
+        p.project(camera);
+        const davanti = p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1;
+        seguito.el.style.transform = `translate(${((p.x + 1) / 2) * cv.clientWidth}px, ${((1 - p.y) / 2) * cv.clientHeight}px) translate(-50%, -100%)`;
+        seguito.el.style.visibility = davanti ? "visible" : "hidden";
+      } else seguito.el.style.visibility = "hidden";
+    }
     renderer.render(scena, camera);
     requestAnimationFrame(ciclo);
   };
@@ -710,8 +752,18 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
     ruota(verso: number) { meta.azimut = Math.round(meta.azimut / (Math.PI / 2)) * (Math.PI / 2) + verso * (Math.PI / 2); },
     /** Vista dall'alto, come una mappa. */
     dallAlto() { meta.alzo = 1.45; meta.azimut = Math.round(meta.azimut / (Math.PI / 2)) * (Math.PI / 2); },
+    /** Passa dalla vista dall'alto a quella inclinata e viceversa. */
+    alternaAlto() { if (meta.alzo > 1.2) meta.alzo = 0.95; else { meta.alzo = 1.45; meta.azimut = Math.round(meta.azimut / (Math.PI / 2)) * (Math.PI / 2); } },
     /** Vista inclinata di partenza. */
     inclinata() { meta.alzo = 0.95; },
+    /** Porta la vista su una pedina (o al centro del tavoliere). */
+    centra(id?: string | null) {
+      const z = id ? pezzi.get(id) : undefined;
+      if (z) { metaCentro.copy(z.meta); meta.dist = Math.min(meta.dist, 14); }
+      else { metaCentro.set(0, 0, 0); meta.dist = Math.max(colonne, righe) * 1.05 + 4; meta.alzo = 0.95; }
+    },
+    /** Fa seguire a un elemento HTML la pedina scelta. */
+    segui(id: string | null, el: HTMLElement | null) { seguito = id && el ? { id, el } : null; if (!seguito && el) el.style.visibility = "hidden"; },
     avvicina(verso: number) { const l = limiti(); meta.dist = Math.max(l.min, Math.min(l.max, meta.dist * (1 - verso * 0.15))); },
     smonta() {
       vivo = false;
@@ -721,6 +773,8 @@ export function creaScena(cv: HTMLCanvasElement, eventi: EventiScena) {
       cv.removeEventListener("pointerup", su);
       cv.removeEventListener("pointercancel", su);
       cv.removeEventListener("wheel", rotella);
+      cv.removeEventListener("contextmenu", menuContesto);
+      cv.removeEventListener("dblclick", doppio);
       renderer.dispose();
     },
   };
