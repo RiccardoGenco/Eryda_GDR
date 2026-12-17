@@ -1,6 +1,6 @@
 # 38. Lanciare un incantesimo al tavolo
 
-**Cosa si può lanciare.** Gli incantesimi fino al proprio livello si lanciano pagandoli con la riserva magica (capitolo 39). Quelli di livello più alto si possono lanciare solo tramite determinazione. I trucchetti (R 1) sono gratis e illimitati.
+**Cosa si può lanciare.** Gli incantesimi fino al gradino del proprio livello si lanciano pagandoli con la riserva magica (capitolo 39). Il gradino più alto dipende dal livello: livelli 1–2 R 3; 3–4 R 5; 5–6 R 8; 7–9 R 10; 10–12 R 13; 13–16 R 16; 17–20 R 20; 21–22 R 25. Quelli più alti si possono lanciare solo tramite determinazione, una casella per gradino in più, e si pagano come gli altri (riserva, poi Tempra, poi punti vita). R 30 si raggiunge solo così, oppure in gruppo (capitolo 42). I trucchetti (R 1) sono gratis e illimitati.
 
 **Le quattro tradizioni.** Poche abilità magiche: quattro tradizioni, e i sigilli li hanno tutte. Il Trono resta un'abilità a parte, rarissima.
 
@@ -56,4 +56,4 @@ Le cure seguono la stessa guida: un incantesimo di cura restituisce punti vita c
 | Primordiale | **Voce della terra:** parli con animali e spiriti del luogo, senza spendere riserva. Oppure **Passo selvatico:** il terreno naturale non ti rallenta e non lasci tracce. | **La terra paga:** una volta al giorno, se tocchi terra viva, un tuo incantesimo della Primordiale non costa riserva. Oppure **Radici profonde:** gli incantesimi della Primordiale che durano nel tempo durano il doppio. |
 | Occulta | **Fiutare la menzogna:** +2 ai test di Intuizione, e senti sempre quando un incantesimo della Mente agisce su di te. Oppure **Presagio:** una volta al giorno fai al Master una domanda sì o no su ciò che accadrà entro un giorno. | **Visto prima:** una volta al giorno, dopo un tuo tiro, lo annulli e lo ritiri. Oppure **Signore dei morti:** i non morti che crei non si ribellano mai, e ne controlli il doppio. |
 
-**(bozza)** Contro un pari livello con Fermezza media, un incantesimo al massimo vale una spadata al livello 1, 2,3 spadate al 10, 3,6 al 21. In una giornata da due scontri il mago fa il 35% del guerriero in Assalto al livello 1, l'84% al 10, il 145% al 21: il guerriero è più forte all'inizio, il mago cresce dopo.
+**Nota di progetto.** Contro un pari livello con Fermezza media, un incantesimo al massimo vale una spadata al livello 1, 2,3 spadate al 10, 3,6 al 21. In una giornata da due scontri il mago fa il 35% del guerriero in Assalto al livello 1, l'84% al 10, il 145% al 21: il guerriero è più forte all'inizio, il mago cresce dopo.

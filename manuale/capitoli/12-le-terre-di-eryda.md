@@ -146,4 +146,4 @@ Tra i luoghi che i viaggiatori nominano (bozza): le rovine di Kethun e Dar Velet
 
 **L'Isola Fantasma:** appare solo in certe condizioni, in periodi che nessuno conosce. Si dice che compaia nel Mare dei Folli.
 
-**Da scrivere:** i nomi dei fiumi; scala e tempi di viaggio.
+**Da scrivere:** i nomi dei fiumi. La scala e i tempi di viaggio sono nel capitolo 34.

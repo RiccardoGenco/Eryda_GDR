@@ -1,6 +1,6 @@
 # Scheda del personaggio
 
-**(bozza)** Da copiare su un foglio.
+Da copiare su un foglio.
 
 | Nome | Popolo | Origine | Segno | Livello |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 | --- | --- | --- |
 |  |  |  |
 
-| Pose del popolo e pose avanzate conosciute | Prezzo |
+| Pose conosciute (del popolo e comuni) | Prezzo |
 | --- | --- |
 |  |  |
 

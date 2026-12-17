@@ -38,7 +38,7 @@
       30
     ],
     "testo": [
-      "Iniziativa: 1d6 + Agilità a ogni round, chi fa più alto inizia.",
+      "Iniziativa: 1d6 più 1d6 per punto di Agilità, sommati, a ogni round; chi fa più alto inizia (pareggi: Agilità, poi a caso).",
       "4 punti azione a round per tutti. Il turno si può spezzare: spendi qualche punto, lasci agire gli altri, poi riprendi. Quando tutti passano, il round finisce.",
       "Un solo attacco a round, con l'arma o con la magia, salvo la posa Assalto.",
       "Concentrazione piena: finché la mantieni non fai nient'altro. Leggera: costa 2 punti azione a round. Se vieni ferito, test di concentrazione (Mente + Resistenza + Fermezza) con il danno subito come malus."
@@ -68,7 +68,7 @@
     ],
     "testo": [
       "Una sola posa alla volta; cambiarla costa 1 punto azione.",
-      "Base, gratis: Neutra, Guardia, Colpi possenti, Difesa totale, Mobilità. Avanzate: 1 Tempra a round (finita la Tempra, 1 punto vita): Assalto, Ritorsione, Muro, Danza, Affondo. Mortali: 1 punto vita a round. Occulte: con la determinazione.",
+      "Base, gratis: Neutra, Guardia, Colpi possenti, Difesa totale, Mobilità. Avanzate (2 punti da imparare, arma, Lotta o Schivata +1): 1 Tempra a round (finita la Tempra, 1 punto vita): Assalto, Ritorsione, Muro, Danza, Affondo. Mortali (4 punti, +3): 1 punto vita a round. Occulte (6 punti, +5): con la determinazione.",
       "Le manovre costano 2 punti azione, contano come l'attacco del round e sono tiri contrastati."
     ],
     "tabelle": [

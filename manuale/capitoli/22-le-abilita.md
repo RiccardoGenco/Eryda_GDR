@@ -16,6 +16,7 @@ Le abilità si aggiungono al test per azioni specifiche che si conoscono, come a
 | Armi pesanti | Asce, mazze, armi a due mani, alabarde; parata | Istinto + Azione |  |
 | Tiro | Archi, balestre, armi da lancio | Istinto + Percezione |  |
 | Schivata | Evitare i colpi | Istinto + Azione |  |
+| Armatura | Portare l'armatura; le tecniche di armatura leggera, media e pesante (capitolo 31) | — |  |
 | Animali | Cavalcare, combattere in sella, calmare e addestrare bestie | Istinto + Azione |  |
 | Sopravvivenza | Seguire tracce, cacciare, orientarsi, trovare cibo e riparo, piante e clima | Istinto + Percezione |  |
 | Allerta | Notare un pericolo, un'imboscata | Istinto + Percezione |  |
@@ -37,3 +38,5 @@ Le abilità si aggiungono al test per azioni specifiche che si conoscono, come a
 | Punta arcana | Lanciare incantesimi in gruppo, guidarli o aiutare (capitolo 42) | come la propria tradizione | Sì |
 | Trono | Il canto degli angeli | Dipende | Sì, rarissimo |
 | Sigilli | Incidere e leggere rune | Elemento della forma + Percezione | Sì |
+
+**I talenti delle armi e dell'Armatura.** Scherma, Armi pesanti, Tiro e Lotta danno talenti come le tradizioni (capitolo 38): +1 un dado di danno; +2 +1 a colpire; +3 una tecnica; +4 un altro dado; +5 +1 a colpire e +1 al danno; +6 una tecnica magistrale. L'Armatura: a +1 e a +4 i punti armatura salgono di 2; a +2 e a +5 la soglia sale di 1; a +3 e a +6 una tecnica. Le tecniche sono nel capitolo 31.
