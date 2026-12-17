@@ -13,9 +13,10 @@
   {
     "abilita": "scherma",
     "grado": 2,
-    "testo": "+1 a colpire",
+    "testo": "+1 a colpire e +1 allo Schermo quando pari con quest'arma",
     "effetti": {
-      "colpire": 1
+      "colpire": 1,
+      "schermo": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -46,10 +47,11 @@
   {
     "abilita": "scherma",
     "grado": 5,
-    "testo": "+1 a colpire e +1 al danno",
+    "testo": "+1 a colpire, +1 al danno e +1 allo Schermo quando pari con quest'arma",
     "effetti": {
       "colpire": 1,
-      "danno": 1
+      "danno": 1,
+      "schermo": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -80,9 +82,10 @@
   {
     "abilita": "armi_pesanti",
     "grado": 2,
-    "testo": "+1 a colpire",
+    "testo": "+1 a colpire e +1 allo Schermo quando pari con quest'arma",
     "effetti": {
-      "colpire": 1
+      "colpire": 1,
+      "schermo": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -113,10 +116,11 @@
   {
     "abilita": "armi_pesanti",
     "grado": 5,
-    "testo": "+1 a colpire e +1 al danno",
+    "testo": "+1 a colpire, +1 al danno e +1 allo Schermo quando pari con quest'arma",
     "effetti": {
       "colpire": 1,
-      "danno": 1
+      "danno": 1,
+      "schermo": 1
     },
     "da_decidere": [
       "Q_TALENTI_ARMI"
@@ -266,6 +270,22 @@
     "da_decidere": [
       "Q_TALENTI_ARMI"
     ]
+  },
+  {
+    "abilita": "schivata",
+    "grado": 2,
+    "testo": "+1 allo Schermo quando schivi",
+    "effetti": {
+      "schermo": 1
+    }
+  },
+  {
+    "abilita": "schivata",
+    "grado": 5,
+    "testo": "+1 allo Schermo quando schivi (totale +2)",
+    "effetti": {
+      "schermo": 1
+    }
   },
   {
     "abilita": "armatura",

@@ -57,7 +57,7 @@
     "r": 16,
     "grado": 6,
     "trucchetto": false,
-    "malus_attivazione": -6,
+    "malus_attivazione": -5,
     "costo_riserva": 7,
     "costo_punti": 7,
     "dadi_guida": 8
@@ -66,7 +66,7 @@
     "r": 20,
     "grado": 7,
     "trucchetto": false,
-    "malus_attivazione": -8,
+    "malus_attivazione": -6,
     "costo_riserva": 8,
     "costo_punti": 8,
     "dadi_guida": 9
@@ -75,7 +75,7 @@
     "r": 25,
     "grado": 8,
     "trucchetto": false,
-    "malus_attivazione": -9,
+    "malus_attivazione": -7,
     "costo_riserva": 9,
     "costo_punti": 9,
     "dadi_guida": 10
@@ -84,7 +84,7 @@
     "r": 30,
     "grado": 9,
     "trucchetto": false,
-    "malus_attivazione": -10,
+    "malus_attivazione": -8,
     "costo_riserva": 10,
     "costo_punti": 10,
     "dadi_guida": 11

@@ -117,6 +117,8 @@ export function tetti(livello: number, a: Archivio = A) {
     elemento: livello >= t.elemento.dal_livello ? t.elemento.poi : t.elemento.prima,
     tempraComprata: 1 + Math.floor(livello / 2),
     riservaComprata: 1 + Math.floor(livello / 2),
+    /** Acquisti da +2 punti vita (G3): 4 + livello. */
+    acquistiPuntiVita: 4 + livello,
   };
 }
 
@@ -222,9 +224,11 @@ export function derivati(pg: Personaggio, a: Archivio = A, v: Valori = valori(pg
     };
   });
 
-  const parataS = g("scherma") + v.agilita;
-  const parataAP = g("armi_pesanti") + v.agilita;
-  const schivata = g("schivata") + v.agilita;
+  // talenti difensivi (G2): +1 allo Schermo ai gradi +2 e +5 dell'abilità con cui si para o si schiva
+  const difensivo = (id: string) => talenti(id, g(id), a).schermo ?? 0;
+  const parataS = g("scherma") + v.agilita + difensivo("scherma");
+  const parataAP = g("armi_pesanti") + v.agilita + difensivo("armi_pesanti");
+  const schivata = g("schivata") + v.agilita + difensivo("schivata");
   const impegnate = pg.stato.caselleImpegnate;
 
   return {

@@ -69,7 +69,7 @@
     "variante": null,
     "tradizione": null,
     "grado": 6,
-    "effetto": "in Colpi possenti e in Furia lo Schermo scende di 1 invece di 2."
+    "effetto": "in Colpi possenti e in Furia lo Schermo non scende."
   },
   {
     "id": "occhio_lungo",

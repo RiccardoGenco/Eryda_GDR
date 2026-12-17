@@ -35,3 +35,5 @@ Esempio: **Hilde**, sacerdotessa degli Hrimir, al livello 1 (95 + 10 = 105 punti
 | Colpo di mazza | Istinto 4 + Azione 2 + Armi pesanti 1 | valore 7; 2d6 della mazza + 1 dado del talento + 1 dado di Attacco |
 
 6. **Equipaggiamento.** Mazza, scudo piccolo, cuoio, il simbolo del suo dio, e 2d6 scudi.
+
+Con la mazza Hilde colpisce un avversario come lei una volta su sei: al livello 1 combatte meglio con la magia (Luce che brucia, Lenire), e la mazza diventa la sua arma quando salgono Istinto e Armi pesanti.
