@@ -20,7 +20,7 @@
           "numero": 3,
           "titolo": "Cos'è un gioco di ruolo",
           "file": "03-cos-e-un-gioco-di-ruolo",
-          "bozza": true
+          "bozza": false
         },
         {
           "numero": 4,
@@ -122,7 +122,7 @@
           "numero": 18,
           "titolo": "Creare un personaggio, passo per passo",
           "file": "18-creare-un-personaggio-passo-per-passo",
-          "bozza": true
+          "bozza": false
         },
         {
           "numero": 19,
@@ -192,8 +192,8 @@
         },
         {
           "numero": 29,
-          "titolo": "La promessa e il Giuramento",
-          "file": "29-la-promessa-e-il-giuramento",
+          "titolo": "La promessa e la determinazione",
+          "file": "29-la-promessa-e-la-determinazione",
           "bozza": false
         },
         {
@@ -350,7 +350,7 @@
           "numero": null,
           "titolo": "Scheda del personaggio",
           "file": "scheda",
-          "bozza": true
+          "bozza": false
         }
       ]
     }

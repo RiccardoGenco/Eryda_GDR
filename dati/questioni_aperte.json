@@ -18,9 +18,8 @@
       38,
       44
     ],
-    "stato": "proposta",
-    "proposta": "Una curva che rallenta: liv. 1-2 R 3, 3-4 R 5, 5-6 R 8, 7-9 R 10, 10-12 R 13, 13-16 R 16, 17-20 R 20, 21 R 25. R 30 da soli solo con la determinazione (una casella = un gradino in più, cap. 29) o in gruppo (cap. 42). Torna con Hilde (liv. 1, R 3) e con \"un mago puro lancia circa tre incantesimi al giorno del suo massimo\" (cap. 39): con la riserva massima si resta tra 2,3 e 2,6 lanci dal livello 7 al 21.",
-    "alternativa": "Un gradino ogni due livelli (R 30 al livello 17): più semplice, ma ad alto livello i lanci al massimo scendono sotto 2 al giorno e si supera il limite umano."
+    "stato": "decisa",
+    "decisione": "Una curva che rallenta: liv. 1-2 R 3, 3-4 R 5, 5-6 R 8, 7-9 R 10, 10-12 R 13, 13-16 R 16, 17-20 R 20, 21-22 R 25. R 30 da soli solo con la determinazione (una casella = un gradino in più, cap. 29) o in gruppo (cap. 42). Torna con Hilde (liv. 1, R 3) e con \"un mago puro lancia circa tre incantesimi al giorno del suo massimo\" (cap. 39): con la riserva massima si resta tra 2,3 e 2,6 lanci dal livello 7 al 21."
   },
   {
     "id": "Q_ARMATURA",
@@ -31,9 +30,8 @@
       26,
       31
     ],
-    "stato": "proposta",
-    "proposta": "Una sola abilità Armatura (come la compra Hilde e come la conta il cap. 36: \"arma, armatura, Fermezza\"). Ai gradi +3 e +6 si sceglie la tecnica della riga dell'armatura che si porta: leggera, media o pesante.",
-    "alternativa": "Tre abilità separate (leggera, media, pesante): più costose e non coerenti con l'esempio di Hilde."
+    "stato": "decisa",
+    "decisione": "Una sola abilità Armatura (come la compra Hilde e come la conta il cap. 36: \"arma, armatura, Fermezza\"). Ai gradi +3 e +6 si sceglie la tecnica della riga dell'armatura che si porta: leggera, media o pesante."
   },
   {
     "id": "Q_TALENTI_ARMI",
@@ -44,9 +42,8 @@
       26,
       31
     ],
-    "stato": "proposta",
-    "proposta": "Le abilità d'arma (Scherma, Armi pesanti, Tiro, Lotta) danno talenti come le tradizioni: +1 un dado di danno, +2 +1 a colpire, +3 tecnica, +4 un altro dado, +5 +1 a colpire e +1 al danno, +6 tecnica magistrale. L'Armatura: +1 e +4 i punti armatura salgono di 2, +2 e +5 la soglia sale di 1, +3 e +6 tecnica (numeri da provare al tavolo). Torna con Hilde (Armi pesanti +1: \"+1 dado del talento\") e con il cap. 31, dove le tecniche sono \"i talenti dei gradi +3 e +6\".",
-    "alternativa": "Solo le tecniche ai gradi +3 e +6, senza bonus negli altri gradi: ma allora il dado del talento di Hilde non torna."
+    "stato": "decisa",
+    "decisione": "Le abilità d'arma (Scherma, Armi pesanti, Tiro, Lotta) danno talenti come le tradizioni: +1 un dado di danno, +2 +1 a colpire, +3 tecnica, +4 un altro dado, +5 +1 a colpire e +1 al danno, +6 tecnica magistrale. L'Armatura: +1 e +4 i punti armatura salgono di 2, +2 e +5 la soglia sale di 1, +3 e +6 tecnica (numeri da provare al tavolo). Torna con Hilde (Armi pesanti +1: \"+1 dado del talento\") e con il cap. 31, dove le tecniche sono \"i talenti dei gradi +3 e +6\"."
   },
   {
     "id": "Q_TETTI_BASE",
@@ -56,8 +53,8 @@
       21,
       36
     ],
-    "stato": "proposta",
-    "proposta": "Modo massimo 3 fino al livello 6, 4 dal 7; Elemento massimo 6 fino al 13, 7 dal 14. Lo conferma la tabella delle probabilità del cap. 27: specialista liv. 0 valore 10 (6+3+1), veterano liv. 7 valore 12 (6+4+2), maestro liv. 14 valore 15 (7+4+4), leggenda liv. 21 valore 17 (7+4+6)."
+    "stato": "decisa",
+    "decisione": "Modo massimo 3 fino al livello 6, 4 dal 7; Elemento massimo 6 fino al 13, 7 dal 14. Lo conferma la tabella delle probabilità del cap. 27: specialista liv. 0 valore 10 (6+3+1), veterano liv. 7 valore 12 (6+4+2), maestro liv. 14 valore 15 (7+4+4), leggenda liv. 21 valore 17 (7+4+6)."
   },
   {
     "id": "Q_NOME_DETERMINAZIONE",
@@ -67,9 +64,8 @@
       24,
       29
     ],
-    "stato": "proposta",
-    "proposta": "Determinazione. Il manuale la usa ovunque (tiri di determinazione, caselle di determinazione) e \"Giuramento\" è già uno dei livelli della promessa (cap. 29): usarlo anche per la barra creerebbe confusione.",
-    "alternativa": "Giuramento, rinominando il livello di promessa in \"Impegno\"."
+    "stato": "decisa",
+    "decisione": "Determinazione. Il manuale la usa ovunque (tiri di determinazione, caselle di determinazione) e \"Giuramento\" è già uno dei livelli della promessa (cap. 29): usarlo anche per la barra creerebbe confusione."
   },
   {
     "id": "Q_DODICI",
@@ -79,8 +75,8 @@
       9,
       21
     ],
-    "stato": "proposta",
-    "proposta": "Gli Elementi sono i quattro elementi (Istinto fuoco, Corpo terra, Mente aria, Cuore acqua) e i Modi le tre qualità dello zodiaco (Azione cardinale, Resistenza fisso, Percezione mutevole). Seguendo i domini dei Dodici e le loro sei rivalità (che diventano coppie di segni opposti): Primo Passo Istinto+Azione, Sovrano Ardente Istinto+Resistenza, Arciere Istinto+Percezione; Custode delle Cime Corpo+Azione, Radice Corpo+Resistenza, Musa Corpo+Percezione; Bilancia dei Patti Mente+Azione, Eremita Mente+Resistenza, Giullare Mente+Percezione; Signora della Casa Cuore+Azione, Custode dei Segreti Cuore+Resistenza, Madre Misericordiosa Cuore+Percezione. Tutte e sei le rivalità del cap. 9 cadono su segni opposti."
+    "stato": "decisa",
+    "decisione": "Gli Elementi sono i quattro elementi (Istinto fuoco, Corpo terra, Mente aria, Cuore acqua) e i Modi le tre qualità dello zodiaco (Azione cardinale, Resistenza fisso, Percezione mutevole). Seguendo i domini dei Dodici e le loro sei rivalità (che diventano coppie di segni opposti): Primo Passo Istinto+Azione, Sovrano Ardente Istinto+Resistenza, Arciere Istinto+Percezione; Custode delle Cime Corpo+Azione, Radice Corpo+Resistenza, Musa Corpo+Percezione; Bilancia dei Patti Mente+Azione, Eremita Mente+Resistenza, Giullare Mente+Percezione; Signora della Casa Cuore+Azione, Custode dei Segreti Cuore+Resistenza, Madre Misericordiosa Cuore+Percezione. Tutte e sei le rivalità del cap. 9 cadono su segni opposti."
   },
   {
     "id": "Q_POSA_15",
@@ -89,9 +85,8 @@
     "capitoli": [
       19
     ],
-    "stato": "proposta",
-    "proposta": "Al livello 15 si sceglie una delle due pose avanzate o mortali del proprio popolo non ancora prese (quella di un altro ruolo). Le pose di altri popoli restano da imparare da un maestro, come dice il cap. 19.",
-    "alternativa": "Qualsiasi posa avanzata o mortale del proprio popolo, anche dello stesso ruolo."
+    "stato": "decisa",
+    "decisione": "Al livello 15 si sceglie una delle due pose avanzate o mortali del proprio popolo non ancora prese (quella di un altro ruolo). Le pose di altri popoli restano da imparare da un maestro, come dice il cap. 19."
   },
   {
     "id": "Q_INCANTESIMI_GRATIS",
@@ -101,8 +96,8 @@
       18,
       36
     ],
-    "stato": "proposta",
-    "proposta": "Tutti i trucchetti della propria tradizione, più 2 incantesimi gratis per ogni gradino da R 3 fino al massimo lanciabile; quando si sale di gradino si ricevono i 2 nuovi. Hilde (R 3) ne prende 2: Lenire e Benedizione."
+    "stato": "decisa",
+    "decisione": "Tutti i trucchetti della propria tradizione, più 2 incantesimi gratis per ogni gradino da R 3 fino al massimo lanciabile; quando si sale di gradino si ricevono i 2 nuovi. Hilde (R 3) ne prende 2: Lenire e Benedizione."
   },
   {
     "id": "Q_LINGUE",
@@ -111,9 +106,8 @@
     "capitoli": [
       13
     ],
-    "stato": "proposta",
-    "proposta": "Ogni personaggio parla gratis la lingua dell'Impero e quella del proprio popolo. Le altre lingue dei popoli e la lingua antica (i nomi dei Dodici, i luoghi antichissimi, cap. 9 e 14) si imparano con Lingue, una per lingua.",
-    "alternativa": "Solo la lingua del proprio popolo gratis; per gli umani coincide con quella dell'Impero."
+    "stato": "decisa",
+    "decisione": "Ogni personaggio parla gratis la lingua dell'Impero e quella del proprio popolo. Le altre lingue dei popoli e la lingua antica (i nomi dei Dodici, i luoghi antichissimi, cap. 9 e 14) si imparano con Lingue, una per lingua."
   },
   {
     "id": "Q_CRITICO",
@@ -138,5 +132,79 @@
     "stato": "decisa",
     "proposta": "Una lista di circa 40 voci (oggetti.json, \"proposta\": true), con prezzi tarati sui cinque del manuale: la paga di un bracciante (1 scudo al giorno) è la misura, un pasto 2 chiodi, una notte 5 chiodi, un cavallo 5 corone. Gli effetti al tavolo usano solo le regole che esistono (difficoltà, abilità, Tempra nei luoghi estremi), e mai più di +1 o −2.",
     "decisione": "Approvata la lista proposta di oggetti d'avventura, viaggi, cavalcature, alloggi e servizi, con i prezzi tarati sulla paga di un bracciante (1 scudo al giorno)."
+  },
+  {
+    "id": "Q_INIZIATIVA",
+    "titolo": "Iniziativa a dadi",
+    "testo": "Il manuale dava l'iniziativa come 1d6 + Agilità.",
+    "capitoli": [
+      23,
+      30
+    ],
+    "stato": "decisa",
+    "decisione": "Si tira 1d6 più 1d6 per ogni punto di Agilità e si sommano; i modificatori fissi (scudo grande −1, armi) si aggiungono al totale. Pareggi: Agilità più alta, poi a caso."
+  },
+  {
+    "id": "Q_LIVELLO_22",
+    "titolo": "Livello massimo 22",
+    "testo": "Gli arcani maggiori sono 22 ma il livello massimo era 21.",
+    "capitoli": [
+      8,
+      36
+    ],
+    "stato": "decisa",
+    "decisione": "Il gruppo può raccogliere tutti i 22 arcani: il livello va da 0 a 22. Ai livelli 21-22 R massimo 25."
+  },
+  {
+    "id": "Q_TETTO_TEMPRA",
+    "titolo": "Tetto di Tempra e riserva comprate",
+    "testo": "Con livello ÷ 2 un personaggio di livello 1 non poteva comprare Tempra né riserva.",
+    "capitoli": [
+      36,
+      39
+    ],
+    "stato": "decisa",
+    "decisione": "Tempra e riserva comprate: al massimo 1 + livello ÷ 2 (per difetto)."
+  },
+  {
+    "id": "Q_POSE_COMUNI",
+    "titolo": "Pose comuni da imparare",
+    "testo": "Non era scritto come si imparano le pose comuni a tutti.",
+    "capitoli": [
+      31
+    ],
+    "stato": "decisa",
+    "decisione": "Si imparano soddisfacendo i requisiti e spendendo punti: base di tutti, avanzata 2 punti (abilità d'arma, Lotta o Schivata almeno +1), mortale 4 punti (almeno +3), occulta 6 punti (almeno +5). Una posa «come» un'altra richiede quella."
+  },
+  {
+    "id": "Q_POSE_MORTALI",
+    "titolo": "Pose mortali a round",
+    "testo": "Il prezzo in punti vita delle pose mortali non diceva ogni quanto si paga.",
+    "capitoli": [
+      31
+    ],
+    "stato": "decisa",
+    "decisione": "Le pose mortali costano 1 punto vita a round finché si tengono."
+  },
+  {
+    "id": "Q_SFINITO",
+    "titolo": "Sfinito e Tempra",
+    "testo": "Sfinito toglieva le pose avanzate ma la Tempra restava usabile.",
+    "capitoli": [
+      33
+    ],
+    "stato": "decisa",
+    "decisione": "Sfinito = niente punti Tempra. Per usare la Tempra bisogna convertirli da altre risorse, se le si hanno, come i punti vita."
+  },
+  {
+    "id": "Q_CONTRASTATO",
+    "titolo": "Attacco contrastato",
+    "testo": "Non era chiaro quando la difesa tira i dadi.",
+    "capitoli": [
+      28,
+      30
+    ],
+    "stato": "decisa",
+    "decisione": "Di base si attacca contro il valore di difesa passivo (lo Schermo). Il tiro contrastato si fa solo quando qualcosa lo concede (Guardia, Difesa totale, Guardia di ferro)."
   }
 ]

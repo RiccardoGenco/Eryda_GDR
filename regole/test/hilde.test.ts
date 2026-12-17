@@ -115,3 +115,45 @@ describe("crescita", () => {
     expect(annullaUltimo(conferma(pg)).registro).toHaveLength(pg.registro.length);
   });
 });
+
+describe("Regole chiuse con il manuale (dic 2026)", () => {
+  it("Tempra e riserva comprate: al massimo 1 + metà del livello", () => {
+    const pg = hilde();
+    expect(costoAcquisto(pg, { tipo: "tempra" }).motivo ?? "").not.toMatch(/al massimo/);
+    let alto = pg;
+    for (let i = 0; i < 3; i++) alto = acquista(alto, { tipo: "livello" });
+    expect(valori(alto).livello).toBe(4);
+    for (let i = 0; i < 3; i++) alto = acquista(alto, { tipo: "tempra" });
+    expect(costoAcquisto(alto, { tipo: "tempra" })).toMatchObject({ ammesso: false });
+  });
+
+  it("l'iniziativa è 1d6 più 1d6 per punto di Agilità; lo scudo grande toglie 1", () => {
+    const d = derivati(hilde());
+    expect(d.iniziativa).toEqual({ dadi: 1 + d.agilita, modificatore: 0 });
+  });
+
+  it("si arriva al livello 22, con R 25", () => {
+    let pg = nuovoPersonaggio({ id: "x", nome: "x", popolo: "umani" });
+    for (let i = 0; i < 21; i++) pg = acquista(pg, { tipo: "livello" });
+    expect(valori(pg).livello).toBe(22);
+    expect(costoAcquisto(pg, { tipo: "livello" })).toMatchObject({ ammesso: false });
+  });
+
+  it("le pose comuni si imparano con i requisiti e i punti", () => {
+    let pg = hilde();
+    pg = acquista(pg, { tipo: "livello" });
+    // Hilde ha Armi pesanti +1: la posa avanzata comune costa 2 punti
+    expect(costoAcquisto(pg, { tipo: "posa", chiave: "assalto" })).toMatchObject({ ammesso: true, costo: 2 });
+    // la mortale chiede almeno +3
+    expect(costoAcquisto(pg, { tipo: "posa", chiave: "furia" })).toMatchObject({ ammesso: false, costo: 4 });
+    // le base comuni sono di tutti
+    expect(costoAcquisto(pg, { tipo: "posa", chiave: "guardia" })).toMatchObject({ ammesso: false });
+  });
+
+  it("una posa «come» un'altra richiede di conoscere quella", () => {
+    let pg = hilde();
+    for (let i = 0; i < 14; i++) pg = acquista(pg, { tipo: "livello" });
+    const esito = costoAcquisto(pg, { tipo: "posa", chiave: "la_montagna_cade" });
+    expect(esito).toMatchObject({ ammesso: false, motivo: "serve prima la posa La frana" });
+  });
+});

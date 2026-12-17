@@ -15,7 +15,7 @@ Nessuna posa migliora gli incantesimi; un mago può prendere una posa di Scudo o
 | Creazione | una posa base | gratis |
 | 5 | una posa avanzata | 1 Tempra a round |
 | 10 | una posa mortale | 1 punto vita a round |
-| 15 | una seconda posa avanzata o mortale | come sopra |
+| 15 | una seconda posa avanzata o mortale del proprio popolo, di un altro ruolo | come sopra |
 | 20 | la posa occulta del popolo | caselle di determinazione, impegnate una volta per scontro |
 
 **Imparare la posa di un altro popolo.** Si impara gratis da un maestro di quel popolo, ma bisogna convincerlo, e non è affatto facile: può servire un patto o un giuramento.
@@ -61,7 +61,7 @@ Nessuna posa migliora gli incantesimi; un mago può prendere una posa di Scudo o
 | Popolo | Posa occulta |
 | --- | --- |
 | Umani | **La scintilla:** finché tieni la posa, ogni alleato che ti vede combattere può impegnare una sua casella di determinazione come se fosse tua |
-| Eldhari | **Il ricordo più antico:** per un round riaffiora in te una capacità dimenticata: il narratore ti dice quale |
+| Eldhari | **Il ricordo** più antico: per un round riaffiora in te una capacità dimenticata: il narratore ti dice quale |
 | Aretai | **Il duello degli antichi:** sfidi un nemico; finché dura, nessun altro può colpire né lui né te, e chi perde muore |
 | Mavarani | **La terra risponde:** il luogo combatte con te: radici, sassi e spiriti attaccano i tuoi nemici a ogni round |
 | Nerei | **La marea:** tutti i nemici entro 10 metri vengono spinti, a ogni round, dove vuoi tu |

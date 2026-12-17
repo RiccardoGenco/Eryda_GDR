@@ -47,12 +47,12 @@ begin
 end $$;
 
 -- Tira n dadi e li interpreta con le regole del manuale (cap. 27 e 30):
---   test: 2d6 (più eventuali dadi in più, si tengono i due più bassi) sotto valore + modificatore; margine = differenza.
+--   test: 2d6 sotto valore + modificatore; margine = differenza (se arrivano più dadi si tengono i due più bassi).
 --   attacco: come il test, ma 1-1 è critico (colpisce sempre) e 6-6 fallisce sempre.
 --   incantesimo: l'attivazione (cap. 38): parte sotto valore + modificatore (malus del gradino R e situazione);
 --     il 6-6 fallisce sempre e non c'è critico.
 --   danno e libero: somma dei dadi + modificatore; con per_due il valore dei dadi raddoppia (critico, cap. 27).
---   iniziativa: 1d6 + modificatore (l'Agilità).
+--   iniziativa: 1d6 più 1d6 per punto di Agilità (n dadi), sommati, + modificatore (scudo, armi).
 drop function if exists public.tira(uuid, text, int, int, int, text, boolean);
 create or replace function public.tira(
   c uuid, tipo text, n int default 2, valore int default null, modificatore int default 0,
@@ -68,7 +68,6 @@ declare
 begin
   if not e_membro(c) then raise exception 'solo i membri della campagna'; end if;
   if tipo not in ('test', 'attacco', 'incantesimo', 'danno', 'libero', 'iniziativa') then raise exception 'tipo di tiro sconosciuto'; end if;
-  if tipo = 'iniziativa' then n := 1; end if;
   if tipo in ('test', 'attacco', 'incantesimo') and n < 2 then n := 2; end if;
   if n < 1 or n > 20 then raise exception 'da 1 a 20 dadi'; end if;
   for i in 1 .. n loop d := d || d6(); end loop;
@@ -172,10 +171,12 @@ create table if not exists public.pedine (
   agilita int not null default 0,
   movimento int not null default 10 check (movimento between 0 and 200),   -- metri a round (cap. 30)
   iniziativa int,
+  bonus_iniziativa int not null default 0,   -- modificatori fissi all'iniziativa (scudo grande -1, armi)
   spareggio real not null default 0,      -- a caso a ogni round: decide i pareggi di iniziativa e Agilità
   punti_azione int not null default 4 check (punti_azione between 0 and 8),
   creato timestamptz not null default now()
 );
+alter table public.pedine add column if not exists bonus_iniziativa int not null default 0;
 create index if not exists pedine_scontro on public.pedine (scontro_id);
 
 -- La campagna della pedina è sempre quella dello scontro; il giocatore cambia solo posizione, punti azione e miniatura.
@@ -217,14 +218,16 @@ drop trigger if exists tocca_scontro on public.pedine;
 create trigger tocca_scontro after insert or update or delete on public.pedine
   for each row execute function public.tocca_scontro();
 
--- Nuovo round: il database tira l'iniziativa di tutti (1d6 + Agilità, cap. 30), ridà 4 punti azione,
+-- Nuovo round: il database tira l'iniziativa di tutti (1d6 + 1d6 per punto di Agilità, sommati, + bonus; cap. 30),
+-- ridà 4 punti azione,
 -- e il turno va al più alto. Pareggi: prima l'Agilità più alta, poi a caso (spareggio).
 create or replace function public.nuovo_round(s uuid) returns void
 language plpgsql security definer set search_path = public, extensions as $$
 declare c uuid := (select campagna_id from scontri where id = s);
 begin
   if not e_master(c) then raise exception 'solo il Master'; end if;
-  update pedine set iniziativa = d6() + agilita, spareggio = random(), punti_azione = 4 where scontro_id = s and tipo <> 'oggetto';
+  update pedine set iniziativa = (select sum(d6()) from generate_series(0, greatest(0, agilita))) + bonus_iniziativa,
+    spareggio = random(), punti_azione = 4 where scontro_id = s and tipo <> 'oggetto';
   update scontri set round = round + 1, aggiornato = now(),
     turno = (select id from pedine where scontro_id = s and tipo <> 'oggetto' order by iniziativa desc, agilita desc, spareggio, id limit 1)
   where id = s;

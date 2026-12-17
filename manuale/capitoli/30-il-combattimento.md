@@ -1,6 +1,6 @@
 # 30. Il combattimento
 
-- **Iniziativa:** a ogni round si tira 1d6 + Agilità; chi fa più alto inizia prima.
+- **Iniziativa:** a ogni round si tirano 1d6 più un d6 per punto di Agilità, e si sommano; chi fa più alto inizia prima.
 - **Movimento:** (Corpo + Azione + Atletica) × 2 metri a round.
 - **Attaccare:** il valore di chi attacca riceve come malus lo Schermo del bersaglio (abilità difensiva + Agilità). Le azioni più impattanti sono tiri contrastati.
 - **Danno:** il margine più i dadi di danno. Armi e incantesimi aggiungono dadi in base alla loro forza; l'Attacco ne aggiunge, la Difesa del bersaglio ne toglie.
@@ -18,12 +18,16 @@
 | Incantesimo lungo | 3 |
 | Manovra (capitolo 31) | 2; conta come l'attacco del round |
 | Mirare, Aiutare, Disimpegnarsi (capitolo 31) | 1; non contano come attacco |
-| Muoversi fino al proprio movimento (bozza) | 1 |
-| Cambiare posa (bozza) | 1 |
-| Estrarre, raccogliere, usare un oggetto (bozza) | 1 |
+| Muoversi fino al proprio movimento (anche più volte nel round) | 1 |
+| Cambiare posa | 1 |
+| Estrarre, raccogliere, usare un oggetto | 1 |
 
 Più di un attacco a round si può fare solo con la posa Assalto.
 
-**Concentrazione.** Alcuni incantesimi durano finché li mantieni. Ogni incantesimo dice se la concentrazione è **piena** (finché lo mantieni non puoi fare nient'altro: nessuna azione, nemmeno muoverti) o **leggera** (mantenerlo costa 2 punti azione a round; con gli altri 2 puoi muoverti o fare un'azione piccola, ma non lanciare un altro incantesimo di attacco). Se chi si concentra viene ferito, fa un test di concentrazione in cui il danno subito, intero, è un malus; se fallisce, l'incantesimo cade. Una spadata tra pari la rompe quasi sempre; i nemici più deboli, con meno dadi, meno spesso. **(bozza)** Il test è Mente + Resistenza + Fermezza; si può smettere di concentrarsi quando si vuole, senza costo.
+**Attacco contrastato.** Di base chi difende non tira: conta il suo Schermo. Solo quando una posa o una regola lo concede (Guardia, Difesa totale, Guardia di ferro) l'attacco diventa contrastato: chi attacca tira come sempre (valore − Schermo); chi difende tira Istinto + Azione + la sua abilità difensiva (parata o Schivata), +1 con lo scudo piccolo e +2 con il grande. Se il suo margine è pari o più alto, para; altrimenti il colpo passa con il margine di chi attacca.
 
-**(bozza)** Una persona comune senza armatura regge 2 colpi di spada dati da una persona comune. Tra pari livello si colpisce circa 6 volte su 10 e servono da 4 a 11 attacchi per vincere uno scontro; un contadino non scalfisce nemmeno l'armatura di una leggenda. Con 4 punti azione uguali per tutti, un punto di Agilità in più fa vincere circa 2 duelli su 3; se i punti azione dipendessero dall'Agilità, il più agile vincerebbe fino al 98%.
+**In sella.** Combattere a cavallo dà −1 a colpire, −2 senza l'abilità Animali. Chi ti attacca a piedi può colpire la cavalcatura, che usa il suo Schermo.
+
+**Concentrazione.** Alcuni incantesimi durano finché li mantieni. Ogni incantesimo dice se la concentrazione è **piena** (finché lo mantieni non puoi fare nient'altro: nessuna azione, nemmeno muoverti) o **leggera** (mantenerlo costa 2 punti azione a round; con gli altri 2 puoi muoverti o fare un'azione piccola, ma non lanciare un altro incantesimo di attacco). Se chi si concentra viene ferito, fa un test di concentrazione in cui il danno subito, intero, è un malus; se fallisce, l'incantesimo cade. Una spadata tra pari la rompe quasi sempre; i nemici più deboli, con meno dadi, meno spesso. Il test è Mente + Resistenza + Fermezza; si può smettere di concentrarsi quando si vuole, senza costo.
+
+**Nota di progetto.** Una persona comune senza armatura regge 2 colpi di spada dati da una persona comune. Tra pari livello si colpisce circa 6 volte su 10 e servono da 4 a 11 attacchi per vincere uno scontro; un contadino non scalfisce nemmeno l'armatura di una leggenda. Con 4 punti azione uguali per tutti, un punto di Agilità in più fa vincere circa 2 duelli su 3; se i punti azione dipendessero dall'Agilità, il più agile vincerebbe fino al 98%.

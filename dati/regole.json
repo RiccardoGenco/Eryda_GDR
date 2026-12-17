@@ -2,7 +2,7 @@
   "fonte": "Eryda · Manuale di gioco",
   "livelli": {
     "min": 0,
-    "max": 21,
+    "max": 22,
     "iniziale": 1,
     "nota": "il livello è il numero di arcani maggiori raccolti"
   },
@@ -90,20 +90,16 @@
     "tempra": {
       "tipo": "per_punto",
       "valore_per_punto": 1,
-      "max": "livello/2"
+      "max": "1 + livello/2"
     },
     "riserva": {
       "tipo": "per_punto",
       "valore_per_punto": 1,
-      "max": "livello/2"
+      "max": "1 + livello/2"
     },
     "incantesimo": {
       "tipo": "come_riserva",
-      "gratis": "tutti i trucchetti della tradizione e 2 incantesimi per ogni gradino di R lanciabile",
-      "da_decidere": [
-        "Q_INCANTESIMI_GRATIS",
-        "Q_R_MAX"
-      ]
+      "gratis": "tutti i trucchetti della tradizione e 2 incantesimi per ogni gradino di R lanciabile"
     }
   },
   "tetti": {
@@ -112,21 +108,15 @@
     "modo": {
       "prima": 3,
       "dal_livello": 7,
-      "poi": 4,
-      "da_decidere": [
-        "Q_TETTI_BASE"
-      ]
+      "poi": 4
     },
     "elemento": {
       "prima": 6,
       "dal_livello": 14,
-      "poi": 7,
-      "da_decidere": [
-        "Q_TETTI_BASE"
-      ]
+      "poi": 7
     },
-    "tempra_comprata": "floor(livello/2)",
-    "riserva_comprata": "floor(livello/2)"
+    "tempra_comprata": "1 + floor(livello/2)",
+    "riserva_comprata": "1 + floor(livello/2)"
   },
   "origine": {
     "abilita_gratuite": 2,
@@ -137,7 +127,7 @@
     "tempra": "corpo + azione + tempra_comprata",
     "riserva": "elemento_fonte + resistenza + riserva_comprata",
     "movimento_m": "(corpo + azione + atletica) * 2",
-    "iniziativa": "1d6 + agilita",
+    "iniziativa": "(1 + agilita)d6 + modificatori",
     "schermo_fisico": "abilita_difensiva + agilita",
     "schermo_magico": "fermezza + modo",
     "attivazione": "elemento_forma + modo_incantesimo + abilita_tradizione + controllo + malus_r",
@@ -172,12 +162,10 @@
     "18": 20,
     "19": 20,
     "20": 20,
-    "21": 25
+    "21": 25,
+    "22": 25
   },
-  "r_massimo_per_livello_formula": "liv. 1-2 R3, 3-4 R5, 5-6 R8, 7-9 R10, 10-12 R13, 13-16 R16, 17-20 R20, 21 R25; R30 solo con la determinazione o in gruppo",
-  "r_massimo_per_livello_da_decidere": [
-    "Q_R_MAX"
-  ],
+  "r_massimo_per_livello_formula": "liv. 1-2 R3, 3-4 R5, 5-6 R8, 7-9 R10, 10-12 R13, 13-16 R16, 17-20 R20, 21-22 R25; R30 solo con la determinazione o in gruppo",
   "nome_barra": {
     "nome": "Determinazione",
     "da_decidere": [

@@ -285,7 +285,7 @@ export function Combattimento({ pg, v, d, aggiorna }: Ctx) {
           <Medaglione cera v={v.attacco} n="Attacco" s="dadi in più" />
           <Medaglione cera v={v.difesa} n="Difesa" s="dadi in meno subiti" />
           <Medaglione cera v={v.agilita} n="Agilità" />
-          <Medaglione v={`${d.iniziativa >= 0 ? "+" : ""}${d.iniziativa}`} n="Iniziativa" s="1d6 + questo" />
+          <Medaglione v={`${d.iniziativa.dadi}d6${d.iniziativa.modificatore ? (d.iniziativa.modificatore > 0 ? "+" : "−") + Math.abs(d.iniziativa.modificatore) : ""}`} n="Iniziativa" s="1d6 + 1d6 per Agilità" />
           <Medaglione v={d.movimento} n="Movimento" s="metri a round" />
           <Medaglione v={d.schermoFisico.migliore} n="Schermo fisico" s="il migliore" />
         </div>
@@ -635,7 +635,7 @@ export function Crescita({ pg, v, d, aggiorna }: Ctx) {
       }
       if (tipo === "posa") {
         const p = A.pose.find((x) => x.id === id)!;
-        return { ...base, testo: p.nome, gruppo: p.livello, dettaglio: p.effetto };
+        return { ...base, testo: p.nome, gruppo: p.popolo ? p.livello : `${p.livello} · comune a tutti`, dettaglio: p.effetto };
       }
       const t = A.tecniche.find((x) => x.id === id)!;
       const ab = A.abilita.find((a) => a.id === t.abilita)?.nome ?? t.abilita;

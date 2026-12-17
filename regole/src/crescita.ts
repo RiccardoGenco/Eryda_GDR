@@ -27,6 +27,23 @@ export function postiGratuiti(pg: Personaggio, v: Valori = valori(pg), a: Archiv
   return posti;
 }
 
+/** Costo e grado minimo per imparare le pose comuni a tutti (cap. 31). */
+export const REQUISITI_POSE_COMUNI: Record<string, { costo: number; grado: number }> = {
+  avanzata: { costo: 2, grado: 1 },
+  mortale: { costo: 4, grado: 3 },
+  occulta: { costo: 6, grado: 5 },
+};
+/** Abilità che aprono le pose comuni: le abilità d'arma, Lotta e Schivata. */
+const ABILITA_POSE = ["scherma", "armi_pesanti", "tiro", "lotta", "schivata"];
+
+/** La posa da cui ne parte un'altra ("come Valanga, e..."): va conosciuta prima. */
+export function posaDiPartenza(p: Archivio["pose"][number], a: Archivio = A) {
+  const m = /^come ([^,]+?)(?:,| e | ma |$)/i.exec(p.effetto);
+  if (!m) return undefined;
+  const nome = m[1].trim().toLowerCase();
+  return a.pose.find((x) => x.id !== p.id && x.nome.toLowerCase() === nome);
+}
+
 export function costoAcquisto(pg: Personaggio, q: Acquisto, a: Archivio = A): Esito {
   const v = valori(pg, a);
   const T = tetti(v.livello, a);
@@ -65,11 +82,11 @@ export function costoAcquisto(pg: Personaggio, q: Acquisto, a: Archivio = A): Es
     case "punti_vita":
       return conSaldo(1);
     case "tempra":
-      if (v.tempraComprata + 1 > T.tempraComprata) return no(1, `Tempra comprata al massimo (${T.tempraComprata}): metà del livello`);
+      if (v.tempraComprata + 1 > T.tempraComprata) return no(1, `Tempra comprata al massimo (${T.tempraComprata}): 1 + metà del livello`);
       return conSaldo(1);
     case "riserva":
       if (!v.tradizione) return no(1, "serve una tradizione magica");
-      if (v.riservaComprata + 1 > T.riservaComprata) return no(1, `riserva comprata al massimo (${T.riservaComprata}): metà del livello`);
+      if (v.riservaComprata + 1 > T.riservaComprata) return no(1, `riserva comprata al massimo (${T.riservaComprata}): 1 + metà del livello`);
       return conSaldo(1);
     case "tradizione":
       if (v.tradizione) return no(0, "la tradizione è già scelta");
@@ -100,7 +117,18 @@ export function costoAcquisto(pg: Personaggio, q: Acquisto, a: Archivio = A): Es
     case "posa": {
       const p = trova(a.pose, q.chiave, "posa");
       if (v.pose.includes(p.id)) return no(0, "già presa");
-      if (!p.popolo) return no(0, "le pose comuni sono di tutti: non si comprano");
+      const base = posaDiPartenza(p, a);
+      if (base && !v.pose.includes(base.id) && !(base.livello === "base" && !base.popolo))
+        return no(0, `serve prima la posa ${base.nome}`);
+      if (!p.popolo) {
+        // Pose comuni (cap. 31): le base sono di tutti; le altre si imparano con i requisiti e i punti.
+        if (p.livello === "base") return no(0, "le pose base comuni sono di tutti: non si comprano");
+        const req = REQUISITI_POSE_COMUNI[p.livello];
+        if (!req) return no(0, "posa non acquistabile");
+        const migliore = Math.max(...ABILITA_POSE.map((id) => grado(v, id)));
+        if (migliore < req.grado) return no(req.costo, `serve un'abilità d'arma, Lotta o Schivata almeno +${req.grado}`);
+        return conSaldo(req.costo);
+      }
       if (p.popolo !== pg.popolo) return no(0, "posa di un altro popolo: si impara da un maestro");
       const prese = v.pose.map((id) => a.pose.find((x) => x.id === id)!).filter((x) => x.popolo === pg.popolo);
       const n = (liv: string) => prese.filter((x) => x.livello === liv).length + (p.livello === liv ? 1 : 0);
@@ -207,5 +235,7 @@ export function opzioni(pg: Personaggio, a: Archivio = A) {
   for (const t of a.tecniche.filter((t) => grado(v, t.abilita) >= t.grado && !v.tecniche.includes(t.id)))
     add({ tipo: "tecnica", chiave: t.id }, t.nome);
   for (const p of a.pose.filter((p) => p.popolo === pg.popolo && !v.pose.includes(p.id))) add({ tipo: "posa", chiave: p.id }, p.nome);
+  // le pose comuni oltre le base si imparano con i punti (cap. 31)
+  for (const p of a.pose.filter((p) => !p.popolo && p.livello !== "base" && !v.pose.includes(p.id))) add({ tipo: "posa", chiave: p.id }, p.nome);
   return out;
 }

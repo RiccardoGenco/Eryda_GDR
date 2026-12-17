@@ -44,7 +44,7 @@
   {
     "id": "sfinito",
     "nome": "Sfinito (Tempra a 0)",
-    "effetto": "niente pose avanzate; le fatiche costano punti vita",
+    "effetto": "non hai Tempra: ciò che costerebbe Tempra (pose avanzate, fatiche, incantesimi oltre la riserva) si paga con altre risorse, come i punti vita",
     "fine": "recuperare almeno 1 Tempra"
   },
   {

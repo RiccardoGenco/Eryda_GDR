@@ -16,7 +16,7 @@ export type TipoPedina = "pg" | "png" | "oggetto";
 export interface Pedina {
   id: string; scontro_id: string; campagna_id: string; nome: string; tipo: TipoPedina; colore: string;
   x: number; y: number; taglia: number; visibile: boolean; giocatore_id: string | null; personaggio_id: string | null;
-  miniatura_id: string | null; agilita: number; movimento: number; iniziativa: number | null; spareggio: number; punti_azione: number;
+  miniatura_id: string | null; agilita: number; movimento: number; iniziativa: number | null; bonus_iniziativa: number; spareggio: number; punti_azione: number;
 }
 export interface Miniatura { id: string; campagna_id: string; nome: string; percorso: string; caricata_da: string }
 
