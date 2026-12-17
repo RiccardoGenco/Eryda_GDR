@@ -203,7 +203,7 @@ function Incantesimi({ pg, d, v, inRound, riserva, tempra, pv, tira, setStato }:
       <p className="tenue piccolo">Riserva {riserva}/{d.riserva} · R massimo {m.rMassimo} · si paga con la riserva, poi la Tempra, poi i punti vita.</p>
       {b.campi("Schermo magico del bersaglio")}
       <div className="riga-azioni piccolo">
-        <label><input type="checkbox" checked={combatte} onChange={(e) => setCombatte(e.target.checked)} /> in combattimento (−1)</label>
+        <label><input type="checkbox" checked={combatte} onChange={(e) => setCombatte(e.target.checked)} /> nemico in mischia (−1)</label>
         <label className="campo in-riga">altro <input type="number" value={altro} onChange={(e) => setAltro(Number(e.target.value))} style={{ width: 64 }} title="Ferito −1/−2, concentrarsi un round +1, rituale +2…" /></label>
         {v.incantesimi.length > 6 && <input type="search" placeholder="cerca" value={cerca} onChange={(e) => setCerca(e.target.value)} style={{ flex: 1, minWidth: 90 }} />}
       </div>
