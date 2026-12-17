@@ -11,14 +11,16 @@ Il combattimento deve essere altamente strategico. Le pose permettono di agire d
 
 Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima. Una posa si cambia in qualunque momento del proprio turno, per 1 punto azione. Imparare le pose comuni: le pose base sono di tutti; le altre si imparano spendendo punti di crescita, se si hanno i requisiti. Avanzata: 2 punti e un'abilità d'arma, Lotta o Schivata almeno a +1. Mortale: 4 punti e quell'abilità almeno a +3. Occulta: 6 punti e quell'abilità almeno a +5. Una posa «come» un'altra richiede di conoscere quella.
 
+**Le pose si rispondono.** Guardia ferma chi attacca una volta a round; Assalto supera la Guardia; Ritorsione punisce l'Assalto, che manca spesso. Nessuna posa vince sempre: conviene guardare la posa del nemico e rispondere, perché cambiarla costa 1 punto azione e chi la indovina prima guadagna un tempo. Nei test, chi risponde alla posa del nemico batte chi tiene sempre la stessa da 6 a 8 volte su 10, e chi attacca senza pensare perde quasi sempre contro chi ragiona.
+
 **Pose base**
 
 | Posa | Effetto | Prezzo |
 | --- | --- | --- |
 | Neutra | nessuno | nessuno |
-| Guardia | il primo attacco contro di te nel round diventa un tiro contrastato | −2 allo Schermo contro gli attacchi successivi |
+| Guardia | il primo attacco contro di te nel round ha −2 | −1 a colpire; gli attacchi successivi contro di te nel round hanno +1 |
 | Colpi possenti | +1 dado di danno | −1 allo Schermo |
-| Difesa totale | tutti gli attacchi contro di te diventano contrastati | non puoi attaccare |
+| Difesa totale | tutti gli attacchi contro di te hanno −3 | non puoi attaccare |
 | Mobilità | movimento doppio per 1 punto, +1 allo Schermo contro gli attacchi a distanza | −1 a colpire |
 
 **Pose avanzate** (1 Tempra a ogni round in cui tieni la posa)
@@ -26,7 +28,7 @@ Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima
 | Posa | Effetto |
 | --- | --- |
 | Assalto | Tutti gli attacchi, anche il primo, costano 1 punto azione; ogni attacco dopo il primo ha un malus cumulato di −2 (−2, −4, −6). |
-| Ritorsione | Quando un nemico ti manca in mischia, se ti restano 2 punti azione lo contrattacchi subito, anche fuori dal tuo turno. Il contrattacco non conta come attacco del round. |
+| Ritorsione | Quando un nemico ti manca in mischia, se ti restano 2 punti azione lo contrattacchi subito, anche fuori dal tuo turno, con +2 a colpire: chi ti ha mancato è scoperto. Il contrattacco non conta come attacco del round. |
 | Muro | Con lo scudo: gli alleati vicini godono del malus del tuo scudo; chi vuole passarti accanto deve fermarsi se non supera un test (Corpo + Azione + Atletica) contro il tuo Schermo. |
 | Danza | Se in questo round ti sei mosso almeno una volta, hai +1 allo Schermo (non si cumula) fino al tuo turno successivo; passi tra i nemici senza fermarti. |
 | Affondo | Ti muovi fino al doppio del tuo movimento e attacchi, tutto per 3 punti, con +1 dado. |
@@ -42,7 +44,7 @@ Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima
 | Muro di carne | Come Muro, e chi prova a superarti e fallisce cade a terra. |
 | Ritorsione di sangue | Come Ritorsione, ma puoi contrattaccare anche senza punti azione rimasti, una volta a round. |
 | Danza della morte | Come Danza, ma +2 allo Schermo invece di +1, e passi tra i nemici senza subire Ritorsione. |
-| Guardia di ferro | Come Guardia, ma i primi due attacchi del round contro di te diventano tiri contrastati. |
+| Guardia di ferro | Come Guardia, ma i primi due attacchi del round contro di te hanno −2. |
 | Lama nel varco | Quando un nemico entro 2 metri si allontana da te o lancia un incantesimo, puoi attaccarlo subito, una volta a round; non conta come attacco del round. |
 | Furia di lame | Come Assalto, con +1 a colpire e +1 al danno su ogni attacco. Contro un pari vale circa il 35–45% in più di Assalto; contro le armature pesanti Furia resta più utile, perché i colpi grossi superano la soglia. |
 

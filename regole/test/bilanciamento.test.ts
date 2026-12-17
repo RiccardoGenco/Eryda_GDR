@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acquista, costoAcquisto, derivati, malusR, risolviAttacco, tetti, type Personaggio } from "../src";
+import { acquista, costoAcquisto, derivati, malusR, risolviAttacco, EFFETTI_POSA, tetti, type Personaggio } from "../src";
 import { hilde } from "./personaggi";
 
 describe("correzioni del test di bilanciamento", () => {
@@ -27,5 +27,11 @@ describe("correzioni del test di bilanciamento", () => {
 
   it("malus dei gradini alti più leggeri", () => {
     expect([16, 20, 25, 30].map((r) => malusR(r))).toEqual([-5, -6, -7, -8]);
+  });
+});
+
+describe("pose difensive a valore fisso (strategia)", () => {
+  it("Guardia toglie 1 a colpire a chi la tiene", () => {
+    expect(EFFETTI_POSA.guardia.colpire).toBe(-1);
   });
 });

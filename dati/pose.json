@@ -15,8 +15,8 @@
     "livello": "base",
     "popolo": null,
     "ruolo": null,
-    "effetto": "il primo attacco contro di te nel round diventa un tiro contrastato",
-    "prezzo": "-2 allo Schermo contro gli attacchi successivi",
+    "effetto": "il primo attacco contro di te nel round ha -2",
+    "prezzo": "-1 a colpire; gli attacchi successivi contro di te nel round hanno +1",
     "sblocco_livello": null
   },
   {
@@ -35,7 +35,7 @@
     "livello": "base",
     "popolo": null,
     "ruolo": null,
-    "effetto": "tutti gli attacchi contro di te diventano contrastati",
+    "effetto": "tutti gli attacchi contro di te hanno -3",
     "prezzo": "non puoi attaccare",
     "sblocco_livello": null
   },
@@ -65,7 +65,7 @@
     "livello": "avanzata",
     "popolo": null,
     "ruolo": null,
-    "effetto": "Quando un nemico ti manca in mischia, se ti restano 2 punti azione lo contrattacchi subito, anche fuori dal tuo turno. Il contrattacco non conta come attacco del round.",
+    "effetto": "Quando un nemico ti manca in mischia, se ti restano 2 punti azione lo contrattacchi subito, anche fuori dal tuo turno, con +2 a colpire: chi ti ha mancato è scoperto. Il contrattacco non conta come attacco del round.",
     "prezzo": "1 Tempra a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
@@ -175,7 +175,7 @@
     "livello": "mortale",
     "popolo": null,
     "ruolo": null,
-    "effetto": "Come Guardia, ma i primi due attacchi del round contro di te diventano tiri contrastati.",
+    "effetto": "Come Guardia, ma i primi due attacchi del round contro di te hanno -2.",
     "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },

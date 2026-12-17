@@ -2,7 +2,7 @@
 
 - **Iniziativa:** a ogni round si tirano 1d6 più un d6 per punto di Agilità, e si sommano; chi fa più alto inizia prima.
 - **Movimento:** (Corpo + Azione + Atletica) × 2 metri a round.
-- **Attaccare:** il valore di chi attacca riceve come malus lo Schermo del bersaglio (abilità difensiva + Agilità). Le azioni più impattanti sono tiri contrastati.
+- **Attaccare:** il valore di chi attacca riceve come malus lo Schermo del bersaglio (abilità difensiva + Agilità). Le manovre sono tiri contrastati.
 - **Danno:** il margine più i dadi di danno. Armi e incantesimi aggiungono dadi in base alla loro forza; l'Attacco ne aggiunge, la Difesa del bersaglio ne toglie.
 - **Armatura:** finché è intatta para completamente i danni sotto una soglia, in base alla qualità. Oltre la soglia l'eccedenza scalfisce l'armatura e le toglie punti armatura; oltre un secondo valore critico, il massimo, il danno passa ai punti vita. Quando l'eccedenza ha superato i punti armatura, l'armatura si rompe e non protegge più. Esempio: un'armatura a piastre ha 15 punti armatura, blocca tutto il danno sotto 5, con un massimo di 10; un colpo da 7 toglie 2 punti all'armatura, un colpo da 14 ne toglie 5 all'armatura e 4 passano ai punti vita.
 - **Scudo:** dà un lieve malus al test per colpire di chi attacca.
@@ -24,7 +24,7 @@
 
 Più di un attacco a round si può fare solo con la posa Assalto.
 
-**Attacco contrastato.** Di base chi difende non tira: conta il suo Schermo. Solo quando una posa o una regola lo concede (Guardia, Difesa totale, Guardia di ferro) l'attacco diventa contrastato: chi attacca tira come sempre (valore − Schermo); chi difende tira Istinto + Azione + la sua abilità difensiva (parata o Schivata), +1 con lo scudo piccolo e +2 con il grande. Se il suo margine è pari o più alto, para; altrimenti il colpo passa con il margine di chi attacca.
+**Chi difende non tira.** Contro un attacco conta sempre lo Schermo. Le pose difensive (Guardia, Difesa totale, Guardia di ferro) danno un malus fisso a chi attacca. Il tiro contrastato resta per le manovre (capitolo 31) e per ciò che lo dice.
 
 **In sella.** Combattere a cavallo dà −1 a colpire, −2 senza l'abilità Animali. Chi ti attacca a piedi può colpire la cavalcatura, che usa il suo Schermo.
 

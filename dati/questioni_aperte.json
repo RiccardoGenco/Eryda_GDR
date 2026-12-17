@@ -205,6 +205,6 @@
       30
     ],
     "stato": "decisa",
-    "decisione": "Di base si attacca contro il valore di difesa passivo (lo Schermo). Il tiro contrastato si fa solo quando qualcosa lo concede (Guardia, Difesa totale, Guardia di ferro)."
+    "decisione": "Si attacca sempre contro il valore di difesa passivo (lo Schermo). Le pose difensive (Guardia, Difesa totale, Guardia di ferro) danno un malus fisso a chi attacca, non un tiro di parata: il tiro di parata cresceva più in fretta dell'attacco e ad alto livello rendeva intoccabili (test di bilanciamento, dicembre 2026). Il tiro contrastato resta per le manovre e per ciò che lo dice."
   }
 ]

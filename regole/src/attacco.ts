@@ -10,8 +10,9 @@ export const tiraDadi = (n: number, rng?: () => number): Dado[] => Array.from({ 
 export const EFFETTI_POSA: Record<string, { colpire?: number; dadi?: number; danno?: number; schermo?: number; ignoraSoglia?: boolean; nota?: string }> = {
   colpi_possenti: { dadi: 1, schermo: -1 },
   mobilita: { colpire: -1, nota: "+1 allo Schermo contro gli attacchi a distanza" },
-  guardia: { nota: "il primo attacco contro di te è contrastato; −2 allo Schermo contro i successivi" },
-  difesa_totale: { nota: "non puoi attaccare" },
+  guardia: { colpire: -1, nota: "il primo attacco contro di te nel round ha −2, i successivi +1" },
+  difesa_totale: { nota: "tutti gli attacchi contro di te hanno −3; non puoi attaccare" },
+  ritorsione: { nota: "il contrattacco ha +2 a colpire" },
   assalto: { nota: "attacchi a 1 punto; dal secondo −2 cumulativo" },
   affondo: { dadi: 1, nota: "muovi fino al doppio e attacchi, 3 punti" },
   furia: { dadi: 2, schermo: -2 },
