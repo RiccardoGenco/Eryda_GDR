@@ -106,7 +106,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "+2 dadi di danno, il dolore non ti dà malus; -2 allo Schermo.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -116,7 +116,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "L'attacco ignora la soglia dell'armatura.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -126,7 +126,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Prendi tu il colpo diretto a un alleato accanto a te.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -136,7 +136,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Fino al tuo turno successivo, ferite e condizioni non ti danno malus.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -146,7 +146,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Come Muro, e chi prova a superarti e fallisce cade a terra.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -156,7 +156,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Come Ritorsione, ma puoi contrattaccare anche senza punti azione rimasti, una volta a round.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -166,7 +166,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Come Danza, ma +2 allo Schermo invece di +1, e passi tra i nemici senza subire Ritorsione.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -176,7 +176,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Come Guardia, ma i primi due attacchi del round contro di te diventano tiri contrastati.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -186,7 +186,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Quando un nemico entro 2 metri si allontana da te o lancia un incantesimo, puoi attaccarlo subito, una volta a round; non conta come attacco del round.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {
@@ -196,7 +196,7 @@
     "popolo": null,
     "ruolo": null,
     "effetto": "Come Assalto, con +1 a colpire e +1 al danno su ogni attacco. Contro un pari vale circa il 35–45% in più di Assalto; contro le armature pesanti Furia resta più utile, perché i colpi grossi superano la soglia.",
-    "prezzo": "1 punto vita",
+    "prezzo": "1 punto vita a ogni round in cui tieni la posa",
     "sblocco_livello": null
   },
   {

@@ -33,7 +33,7 @@ export function Schermo({ v, d }: Ctx) {
       <section className="riquadro">
         <h2>I tuoi numeri</h2>
         <div className="numeri-rapidi">
-          <Numero n="Iniziativa" v={`1d6 ${segno(d.iniziativa)}`} />
+          <Numero n="Iniziativa" v={`${d.iniziativa.dadi}d6${d.iniziativa.modificatore ? ` ${segno(d.iniziativa.modificatore)}` : ""}`} />
           <Numero n="Movimento" v={`${d.movimento} m`} />
           <Numero n="Schermo fisico" v={d.schermoFisico.migliore} />
           {MODI.map((m) => <Numero key={m} n={`Schermo magico · ${A.modi.find((x) => x.id === m)?.nome}`} v={d.schermoMagico[m]} />)}

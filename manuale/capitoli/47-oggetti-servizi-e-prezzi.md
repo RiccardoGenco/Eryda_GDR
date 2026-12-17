@@ -2,7 +2,7 @@
 
 Le monete dell'Impero: **1 corona d'oro = 10 scudi d'argento = 100 chiodi di rame**.
 
-| Cosa | Prezzo (bozza) |
+| Cosa | Prezzo |
 | --- | --- |
 | Paga di un bracciante, al giorno | 1 scudo |
 | Un pasto | 2 chiodi |

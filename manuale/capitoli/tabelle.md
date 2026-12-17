@@ -8,9 +8,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | +4 | +2 | +1 | 0 | −1 | −2 | −4 |
 
-**Una casella di determinazione (29).** Un test: +2. Un colpo: i dadi dell'arma contano di nuovo. Resistere: punti vita temporanei pari al Corpo, o +2 allo Schermo magico. Un incantesimo sopra il proprio livello: un gradino di R. Una scena intera: l'effetto vale per tutta la scena. Più caselle del Cuore: ossessione.
+**Una casella di determinazione (29).** Un test: +2. Un colpo: tutti i dadi del colpo contano di nuovo. Resistere: punti vita temporanei pari al Corpo, o +2 allo Schermo magico. Un incantesimo sopra il proprio livello: un gradino di R. Una scena intera: l'effetto vale per tutta la scena. Più caselle del Cuore: ossessione.
 
-**Il round (30).** Iniziativa 1d6 + Agilità. Movimento (Corpo + Azione + Atletica) × 2 metri. 4 punti azione per tutti; un solo attacco a round, salvo Assalto.
+**Il round (30).** Iniziativa 1d6 + 1d6 per punto di Agilità. Movimento (Corpo + Azione + Atletica) × 2 metri. 4 punti azione per tutti; un solo attacco a round, salvo Assalto.
 
 | Azione | Punti |
 | --- | --- |
@@ -20,7 +20,7 @@
 
 **Colpire e ferire (30).** Per colpire: valore − Schermo del bersaglio (abilità difensiva + Agilità). Danno = margine + dadi dell'arma + dadi dell'Attacco − dadi della Difesa. Armatura: sotto la soglia para tutto; tra soglia e massimo toglie punti armatura; oltre il massimo il resto passa ai punti vita.
 
-**Pose (31).** Base gratis: Neutra, Guardia, Colpi possenti, Difesa totale, Mobilità. Avanzate 1 Tempra a round (finita la Tempra, 1 punto vita): Assalto, Ritorsione, Muro, Danza, Affondo. Mortali 1 punto vita. Occulte con la determinazione. Una sola posa alla volta.
+**Pose (31).** Base gratis: Neutra, Guardia, Colpi possenti, Difesa totale, Mobilità. Avanzate 1 Tempra a round (finita la Tempra, 1 punto vita): Assalto, Ritorsione, Muro, Danza, Affondo. Mortali 1 punto vita a round. Occulte con la determinazione. Una sola posa alla volta.
 
 | Manovra (2 punti, contrastata) | Se riesce |
 | --- | --- |
@@ -42,7 +42,7 @@
 | Spaventato | non ti avvicini alla fonte; −1 a colpirla |
 | Avvelenato | 1d6 punti vita a round |
 | Sanguinante | 1 punto vita a round |
-| Sfinito | niente pose avanzate; le fatiche costano punti vita |
+| Sfinito | non hai Tempra: ciò che costerebbe Tempra si paga con altre risorse, come i punti vita |
 
 **La magia (38–40).** Attivazione: Elemento della forma + Modo dell'incantesimo + tradizione + malus dell'R. Il margine del danno si conta senza il malus, meno lo Schermo magico del bersaglio (Fermezza + Modo). Danno = margine + dadi dell'incantesimo + dadi dell'Attacco − dadi della Difesa.
 

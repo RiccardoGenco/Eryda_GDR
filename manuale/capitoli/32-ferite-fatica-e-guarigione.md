@@ -1,8 +1,8 @@
 # 32. Ferite, fatica e guarigione
 
-**Recupero.** In una notte di riposo si recupera il valore di Resistenza in punti vita. La Tempra si ricarica al ritmo di 1 punto all'ora, ma solo a riposo: in marcia, sotto sforzo, al freddo o in qualunque stress fisico non si recupera. Per tempo di recupero, 1 punto vita vale circa 3 di Tempra.
+**Recupero.** In una notte di riposo si recupera il valore di Resistenza in punti vita. La Tempra si ricarica al ritmo di 1 punto all'ora, ma solo a riposo: in marcia, sotto sforzo, al freddo o in qualunque stress fisico non si recupera. Per tempo di recupero, 1 punto vita vale circa 3 di Tempra. Primo soccorso: dopo uno scontro, chi ha Medicina può curare ogni ferito una volta, con un test Corpo + Percezione + Medicina normale (+1 con il kit del guaritore). Il ferito recupera punti vita pari al margine, almeno 1.
 
-**A 0 punti vita: il colpo decide.** A 0 punti vita si sviene sempre. A −Corpo si subisce una ferita grave. A −(Corpo × 2) si muore. Esempio con Corpo 5: fino a −4 svieni, da −5 a −9 ferita grave, a −10 muori. **(bozza)** Chi sviene si risveglia dopo 1d6 minuti con 1 punto vita, o prima se qualcuno lo soccorre.
+**A 0 punti vita: il colpo decide.** A 0 punti vita si sviene sempre. A −Corpo si subisce una ferita grave. A −(Corpo × 2) si muore. Esempio con Corpo 5: fino a −4 svieni, da −5 a −9 ferita grave, a −10 muori. Chi sviene si risveglia dopo 1d6 minuti con 1 punto vita, o prima se qualcuno lo soccorre.
 
 **Ferita grave:** si tirano 2d6. Solo il 2 lascia un segno che non guarisce.
 

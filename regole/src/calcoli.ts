@@ -115,8 +115,8 @@ export function tetti(livello: number, a: Archivio = A) {
     attaccoDifesaAgilita: 1 + Math.floor(livello / 6),
     modo: livello >= t.modo.dal_livello ? t.modo.poi : t.modo.prima,
     elemento: livello >= t.elemento.dal_livello ? t.elemento.poi : t.elemento.prima,
-    tempraComprata: Math.floor(livello / 2),
-    riservaComprata: Math.floor(livello / 2),
+    tempraComprata: 1 + Math.floor(livello / 2),
+    riservaComprata: 1 + Math.floor(livello / 2),
   };
 }
 
@@ -143,7 +143,9 @@ export interface Derivati {
   tempra: number;
   riserva: number | null;
   movimento: number;
-  iniziativa: number;
+  /** Iniziativa (cap. 23, 30): si tirano `dadi` d6 (1 + Agilità), si sommano e si aggiunge `modificatore`. */
+  iniziativa: { dadi: number; modificatore: number };
+  agilita: number;
   schermoFisico: { schivata: number; parataScherma: number; parataArmiPesanti: number; migliore: number };
   schermoMagico: Record<ModoId, number>;
   soglie: { svenuto: number; feritaGrave: number; morte: number };
@@ -230,7 +232,8 @@ export function derivati(pg: Personaggio, a: Archivio = A, v: Valori = valori(pg
     tempra: E.corpo + M.azione + v.tempraComprata,
     riserva: magia ? E[magia.fonte] + M.resistenza + v.riservaComprata : null,
     movimento: (E.corpo + M.azione + g("atletica")) * 2 + (armatura && !inamovibile ? armatura.movimento : 0),
-    iniziativa: v.agilita + (scudo?.id === "scudo_grande" ? -1 : 0),
+    iniziativa: { dadi: 1 + v.agilita, modificatore: scudo?.id === "scudo_grande" ? -1 : 0 },
+    agilita: v.agilita,
     schermoFisico: { schivata, parataScherma: parataS, parataArmiPesanti: parataAP, migliore: Math.max(schivata, parataS, parataAP) },
     schermoMagico: { azione: g("fermezza") + M.azione, resistenza: g("fermezza") + M.resistenza, percezione: g("fermezza") + M.percezione },
     soglie: { svenuto: 0, feritaGrave: -E.corpo, morte: -(E.corpo * 2) },

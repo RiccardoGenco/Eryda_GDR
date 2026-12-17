@@ -13,7 +13,7 @@ Più maghi possono unirsi per lanciare un incantesimo insieme. Funziona come la 
 
 Ogni grande effetto dell'elenco degli incantesimi ha i suoi due numeri: la punta che serve e la portata che serve.
 
-**Il tiro.** Tira solo chi guida: l'attivazione del suo incantesimo massimo, più il malus di coordinazione. Il bersaglio si difende una volta sola: la Difesa toglie dadi una volta sola, non una volta per mago.
+**Il tiro.** Tira solo chi guida: la sua attivazione con il malus del suo gradino massimo, più il malus di coordinazione. La punta del gruppo decide che cosa si raggiunge. Il bersaglio si difende una volta sola: la Difesa toglie dadi una volta sola, non una volta per mago.
 
 **La coordinazione.** I malus ai gruppi grossi sono più leggeri quando tutti hanno la punta arcana alta.
 

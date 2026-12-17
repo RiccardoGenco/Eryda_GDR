@@ -375,10 +375,10 @@ function Dadi({ campagna, master, utente, lista, aggiungi, ricarica }: {
 }) {
   const [errore, setErrore] = useState("");
   const [tipo, setTipo] = useState<T.TipoTiro>("test");
-  const [extra, setExtra] = useState(0);
   const [n, setN] = useState(2);
   const [valore, setValore] = useState(9);
   const [mod, setMod] = useState(0);
+  const [agil, setAgil] = useState(0);
   const [etichetta, setEtichetta] = useState("");
   const [nascosto, setNascosto] = useState(false);
   const [invio, setInvio] = useState(false);
@@ -391,7 +391,7 @@ function Dadi({ campagna, master, utente, lista, aggiungi, ricarica }: {
     finally { setInvio(false); }
   };
   const conValore = tipo === "test" || tipo === "attacco" || tipo === "incantesimo";
-  const dadi = conValore ? 2 + extra : tipo === "iniziativa" ? 1 : n;
+  const dadi = conValore ? 2 : tipo === "iniziativa" ? 1 + Math.max(0, agil) : n;
 
   return (
     <div className="dadi">
@@ -410,10 +410,10 @@ function Dadi({ campagna, master, utente, lista, aggiungi, ricarica }: {
           </label>
         )}
         {(tipo === "attacco" || tipo === "incantesimo") && <label className="campo">Modificatore<input type="number" value={mod} onChange={(e) => setMod(Number(e.target.value))} title="Già sottratto lo Schermo del bersaglio? Altrimenti mettilo qui, negativo." /></label>}
-        {conValore && <label className="campo">Dadi in più<input type="number" min={0} max={6} value={extra} onChange={(e) => setExtra(Math.max(0, Number(e.target.value)))} title="Si tirano più dadi e si tengono i due più bassi (cap. 27)" /></label>}
         {(tipo === "danno" || tipo === "libero") && <label className="campo">Dadi<input type="number" min={1} max={20} value={n} onChange={(e) => setN(Math.max(1, Math.min(20, Number(e.target.value))))} /></label>}
+        {tipo === "iniziativa" && <label className="campo">Agilità<input type="number" min={0} max={19} value={agil} onChange={(e) => setAgil(Math.max(0, Math.min(19, Number(e.target.value))))} title="1d6 più 1d6 per punto di Agilità (cap. 23)" /></label>}
         {(tipo === "danno" || tipo === "libero" || tipo === "iniziativa") && (
-          <label className="campo">{tipo === "iniziativa" ? "Agilità" : "Da aggiungere"}<input type="number" value={mod} onChange={(e) => setMod(Number(e.target.value))} /></label>
+          <label className="campo">{tipo === "iniziativa" ? "Modificatore" : "Da aggiungere"}<input type="number" value={mod} onChange={(e) => setMod(Number(e.target.value))} title={tipo === "iniziativa" ? "Scudo grande −1, armi" : undefined} /></label>
         )}
         <label className="campo largo">Per cosa<input type="text" maxLength={80} placeholder="Atletica, spada contro il lupo…" value={etichetta} onChange={(e) => setEtichetta(e.target.value)} /></label>
       </div>
@@ -583,7 +583,8 @@ function SchedaPedina({ p, master, mia, membri, minis, url, utente, onErrore, on
               {[1, 2, 3, 4].map((t) => <option key={t} value={t}>{t}×{t}</option>)}
             </select>
           </label>
-          <label className="campo">Agilità<input type="number" defaultValue={p.agilita} onBlur={(e) => Number(e.target.value) !== p.agilita && cambia({ agilita: Number(e.target.value) })} /></label>
+          <label className="campo">Agilità<input type="number" defaultValue={p.agilita} onBlur={(e) => Number(e.target.value) !== p.agilita && cambia({ agilita: Number(e.target.value) })} title="Iniziativa: 1d6 più 1d6 per punto di Agilità" /></label>
+          <label className="campo">Bonus iniziativa<input type="number" defaultValue={p.bonus_iniziativa ?? 0} onBlur={(e) => Number(e.target.value) !== (p.bonus_iniziativa ?? 0) && cambia({ bonus_iniziativa: Number(e.target.value) })} title="Scudo grande −1, armi" /></label>
           <label className="campo">Movimento (m)<input type="number" min={0} max={200} defaultValue={p.movimento} onBlur={(e) => Number(e.target.value) !== p.movimento && cambia({ movimento: Number(e.target.value) })} /></label>
           <label className="campo">Chi la muove
             <select value={p.giocatore_id ?? ""} onChange={(e) => cambia({ giocatore_id: e.target.value || null })}>
@@ -638,7 +639,7 @@ function StrumentiMaster({ scontro, lista, pgs, onCambio, onErrore, onSfondo, on
         await T.nuovaPedina({
           scontro_id: scontro.id, campagna_id: scontro.campagna_id, nome: pg.nome.slice(0, 40) || "PG", tipo: "pg",
           colore: COLORI[(i + 1) % COLORI.length], giocatore_id: pg.proprietario ?? null, personaggio_id: pg.id,
-          agilita: d.iniziativa, movimento: Math.max(0, Math.min(200, d.movimento)), ...libera(),
+          agilita: d.agilita, ...(d.iniziativa.modificatore ? { bonus_iniziativa: d.iniziativa.modificatore } : {}), movimento: Math.max(0, Math.min(200, d.movimento)), ...libera(),
         });
       }
     } catch (e) { onErrore(e); }

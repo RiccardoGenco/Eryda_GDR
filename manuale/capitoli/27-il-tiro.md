@@ -1,6 +1,6 @@
 # 27. Il tiro
 
-Ogni test somma un Elemento, un Modo, l'abilità se c'è e la difficoltà. Si tirano 2d6: se il risultato è **minore** del valore del test, l'azione riesce. La differenza è il **margine**. Quando si tirano più dadi, si tengono i due più bassi **(bozza)**.
+Ogni test somma un Elemento, un Modo, l'abilità se c'è e la difficoltà. Si tirano 2d6: se il risultato è **minore** del valore del test, l'azione riesce. La differenza è il **margine**.
 
 | Difficoltà | Modificatore |
 | --- | --- |
@@ -12,9 +12,9 @@ Ogni test somma un Elemento, un Modo, l'abilità se c'è e la difficoltà. Si ti
 | Difficile | −2 |
 | Molto difficile | −4 |
 
-Le difficoltà variano in base all'azione e alle statistiche del personaggio, e i malus si cumulano nei casi complessi: scalare una parete scivolosa, con un braccio legato, trasportando un peso eccessivo, da feriti, con qualcuno che tira verso il basso. Un personaggio forte può comunque fallire se il test è quasi impossibile, e nemmeno il doppio 1 garantisce il successo. Quando i personaggi diventano forti, i margini diventano altissimi.
+Le difficoltà variano in base all'azione e alle statistiche del personaggio, e i malus si cumulano nei casi complessi: scalare una parete scivolosa, con un braccio legato, trasportando un peso eccessivo, da feriti, con qualcuno che tira verso il basso. Un personaggio forte può comunque fallire se il test è quasi impossibile, e fuori dal combattimento nemmeno il doppio 1 garantisce il successo. Quando i personaggi diventano forti, i margini diventano altissimi.
 
-**(bozza)** Probabilità di riuscire senza promesse:
+**Nota di progetto.** Probabilità di riuscire senza promesse:
 
 | Personaggio | Valore | Facile | Normale | Difficile | Molto difficile | Estremo (−6) | Quasi impossibile (−8) |
 | --- | --- | --- | --- | --- | --- | --- | --- |

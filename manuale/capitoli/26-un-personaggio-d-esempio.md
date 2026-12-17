@@ -1,6 +1,6 @@
 # 26. Un personaggio d'esempio
 
-**(bozza)** Esempio: **Hilde**, sacerdotessa degli Hrimir, al livello 1 (95 + 10 = 105 punti).
+Esempio: **Hilde**, sacerdotessa degli Hrimir, al livello 1 (95 + 10 = 105 punti).
 
 1. **Popolo e origine.** Hrimir. Il giocatore racconta che è cresciuta in un monastero di montagna e che ha curato i feriti di una frana: il Master le concede Erudizione +1 e Medicina +1. Come posa base del popolo sceglie **Scudo degli avi**.
 2. **Segno.** Nata sotto la Madre Misericordiosa: solo racconto.

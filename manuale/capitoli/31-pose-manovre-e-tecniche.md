@@ -6,10 +6,10 @@ Il combattimento deve essere altamente strategico. Le pose permettono di agire d
 | --- | --- |
 | Base | Gratis |
 | Avanzato | 1 punto di Tempra (per le pose: a ogni round in cui la tieni) |
-| Mortale | 1 punto vita |
-| Occulto | Punti di determinazione; rarissimi |
+| Mortale | 1 punto vita (per le pose: a ogni round in cui la tieni) |
+| Occulto | Caselle di determinazione; rarissime |
 
-Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima. **(bozza)** Una posa si cambia in qualunque momento del proprio turno, per 1 punto azione.
+Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima. Una posa si cambia in qualunque momento del proprio turno, per 1 punto azione. Imparare le pose comuni: le pose base sono di tutti; le altre si imparano spendendo punti di crescita, se si hanno i requisiti. Avanzata: 2 punti e un'abilità d'arma, Lotta o Schivata almeno a +1. Mortale: 4 punti e quell'abilità almeno a +3. Occulta: 6 punti e quell'abilità almeno a +5. Una posa «come» un'altra richiede di conoscere quella.
 
 **Pose base**
 
@@ -31,7 +31,7 @@ Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima
 | Danza | Se in questo round ti sei mosso almeno una volta, hai +1 allo Schermo (non si cumula) fino al tuo turno successivo; passi tra i nemici senza fermarti. |
 | Affondo | Ti muovi fino al doppio del tuo movimento e attacchi, tutto per 3 punti, con +1 dado. |
 
-**Pose mortali** (1 punto vita)
+**Pose mortali** (1 punto vita a ogni round in cui tieni la posa)
 
 | Posa | Effetto |
 | --- | --- |
@@ -51,13 +51,13 @@ Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima
 | Posa | Effetto |
 | --- | --- |
 | Determinazione d'acciaio | Finché tieni la posa, non scendi sotto 1 punto vita e nessuno ti fa arretrare. |
-| Promessa di morte | Un solo attacco: ogni casella impegnata aggiunge di nuovo tutti i dadi dell'attacco (3 dadi di spada: 6 con 1 casella, 9 con 2, 12 con 3). |
+| Promessa di morte | Un solo attacco: ogni casella impegnata aggiunge di nuovo tutti i dadi del colpo (arma, talento, Attacco, posa) (3 dadi di spada: 6 con 1 casella, 9 con 2, 12 con 3). |
 
 **Le manovre.** Una manovra costa 2 punti e conta come l'attacco del round. Sono tiri contrastati, e il pareggio va alla difesa.
 
 | Manovra | Chi la tenta | Chi la subisce | Se riesce |
 | --- | --- | --- | --- |
-| Disarmare | Istinto + Azione + Lotta | Corpo + Resistenza + Scherma | l'arma vola via di 1d6 metri |
+| Disarmare | Istinto + Azione + Lotta | Corpo + Resistenza + abilità dell'arma che impugna | l'arma vola via di 1d6 metri |
 | Spingere | Corpo + Azione + Lotta | Corpo + Resistenza + Atletica | arretra di 2 metri; con margine 3 o più cade a terra |
 | Afferrare | Corpo + Azione + Lotta | Istinto + Azione + Lotta o Atletica | non si muove; liberarsi richiede di vincere lo stesso tiro e costa 2 punti |
 | Sgambettare | Istinto + Azione + Lotta | Corpo + Resistenza + Atletica | cade a terra; rialzarsi costa 1 punto |
@@ -77,4 +77,4 @@ Azioni da 1 punto che non contano come attacco: **Mirare** (+1 al prossimo attac
 | Armatura media | **Marcia:** in armatura media non perdi Tempra per le marce, e puoi dormirci senza svegliarti Sfinito | **In sella:** a cavallo combatti senza malus, e l'animale usa il tuo Schermo |
 | Armatura pesante | **Inamovibile:** in armatura pesante non puoi essere spinto né atterrato, e non perdi i 2 metri di movimento delle piastre | **Bastione:** una volta a round, quando un alleato accanto a te viene colpito, puoi prendere tu il colpo, e lo riceve la tua armatura |
 
-**(bozza)** Ogni tecnica +3 vale circa il 53–56% in un duello tra pari, ogni +6 circa il 57–60%; un gradino di dadi vale circa il 70%. Quando la Tempra è finita, una posa avanzata si può tenere pagando 1 punto vita a round invece di 1 Tempra.
+**Nota di progetto.** Ogni tecnica +3 vale circa il 53–56% in un duello tra pari, ogni +6 circa il 57–60%; un gradino di dadi vale circa il 70%. Quando la Tempra è finita, una posa avanzata si può tenere pagando 1 punto vita a round invece di 1 Tempra.

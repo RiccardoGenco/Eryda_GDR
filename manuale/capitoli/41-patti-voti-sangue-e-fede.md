@@ -3,7 +3,7 @@
 - **Patto e voto** passano dal sistema delle promesse (capitolo 29): le caselle di determinazione sono il prezzo, e il narratore descrive cosa danno. Le promesse mantenute non danno contraccolpo.
 - **Il proprio sangue** è il livello mortale: pagare gli incantesimi con i punti vita.
 - **Il sangue degli altri** vale meno, perché sacrificare sangue altrui è un gesto di volontà minore rispetto a sacrificare il proprio: **3 punti vita altrui valgono 1 punto di riserva**.
-- **La fede** è solo per chi ha un grado divino e un culto. **(bozza)** Resta uno strumento del Master.
+- **La fede** è solo per chi ha un grado divino e un culto. Resta uno strumento del Master.
 
 **Il patto violato.** Quando un personaggio viola una promessa, un giuramento, un voto o un patto, il Master tira un solo d100 con la regola dell'ultima cifra (capitolo 40). La soglia di grave non dipende dal tipo di promessa ma da **quanto è stata violata**; il Master sceglie il grado, aiutandosi con gli esempi.
 

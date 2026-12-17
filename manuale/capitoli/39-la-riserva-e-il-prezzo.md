@@ -1,6 +1,6 @@
 # 39. La riserva e il prezzo
 
-**La riserva magica** = l'Elemento della fonte della propria tradizione (capitolo 38) + Resistenza + i punti comprati: la volontà e la tenuta. Si ricarica con una notte di sonno. I punti comprati sono al massimo metà del livello; costano 1 punto l'uno.
+**La riserva magica** = l'Elemento della fonte della propria tradizione (capitolo 38) + Resistenza + i punti comprati: la volontà e la tenuta. Si ricarica con una notte di sonno. I punti comprati sono al massimo 1 + livello ÷ 2; costano 1 punto l'uno.
 
 **Il costo di un incantesimo** è il suo grado + 1:
 

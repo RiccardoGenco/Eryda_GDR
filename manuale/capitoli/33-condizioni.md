@@ -9,11 +9,15 @@
 | Spaventato | non puoi avvicinarti alla fonte della paura; −1 a colpirla | un tiro di Fermezza a ogni tuo turno, o quando la fonte sparisce |
 | Avvelenato | perdi 1d6 punti vita all'inizio di ogni round (all'ora per i veleni lenti) | un tiro di Sopportazione, o un antidoto |
 | Sanguinante | perdi 1 punto vita all'inizio di ogni round | fasciare con Medicina, al costo di 2 punti |
-| Sfinito (Tempra a 0) | niente pose avanzate; le fatiche costano punti vita | recuperare almeno 1 Tempra |
+| Sfinito (Tempra a 0) | non hai Tempra: ciò che costerebbe Tempra (pose avanzate, fatiche, incantesimi oltre la riserva) si paga con altre risorse, come i punti vita | recuperare almeno 1 Tempra |
 | Svenuto | non agisci; chi ti attacca accanto ti colpisce senza tirare, con margine 0 | dopo 1d6 minuti, o se qualcuno ti soccorre |
 | Posseduto | agisci come vuole chi ti possiede; il narratore descrive | secondo l'entità: Fermezza, esorcismo o patto |
 
-**(bozza) La follia.** Quando una magia, un contraccolpo o un orrore spezza la mente, si tirano 2d6. Dura finché qualcuno non la cura (Liberare, nella Divina, o mesi di cure e di quiete), salvo dove è scritto altrimenti.
+**Copertura.** Dietro un riparo che copre metà del corpo, chi ti attacca a distanza ha −2; dietro un riparo pieno non ti può colpire.
+
+**Nascosto.** Chi non ti ha visto non ti attacca, se non a caso, con −4. Il tuo primo attacco da nascosto ha +2, poi non sei più nascosto. Ti nota chi vince con Allerta (Istinto + Percezione + Allerta) contro la tua Furtività (Corpo + Azione + Furtività).
+
+**La follia.** Quando una magia, un contraccolpo o un orrore spezza la mente, si tirano 2d6. Dura finché qualcuno non la cura (Liberare, nella Divina, o mesi di cure e di quiete), salvo dove è scritto altrimenti.
 
 | 2d6 | Follia | Effetto |
 | --- | --- | --- |

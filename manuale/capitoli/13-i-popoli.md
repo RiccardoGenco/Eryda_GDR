@@ -22,4 +22,4 @@ Eryda ha sette popoli giocabili, con gli umani, e un ottavo popolo segreto.
 
 **L'ottavo popolo.** C'è, ma è segreto: non si sceglie in creazione e si scopre durante la campagna.
 
-**Da scrivere:** le lingue di ogni popolo.
+**Le lingue.** Ogni personaggio parla la lingua dell'Impero e quella del suo popolo. Le altre lingue dei popoli e la lingua antica si imparano con l'abilità Lingue, una per lingua.
