@@ -51,6 +51,8 @@ export interface Combattente {
   incantesimo?: IncantesimoPronto;
   /** Le armi perdono dadi contro di lui (ossa, legno, pietra). */
   menoDadiArmi?: number;
+  /** Combatte in mischia: i suoi incantesimi hanno −1 in combattimento (cap. 38). */
+  mischia?: boolean;
   /** Cade al primo colpo che lo ferisce. */
   gregario?: boolean;
 }
@@ -75,7 +77,7 @@ export interface EsitoScontro {
   lati: { attacchi: number; colpi: number; danno: number; pvRimasti: number; pvIniziali: number; tempraUsata: number; riservaUsata: number }[];
 }
 
-const SCHERMO_POSA: Partial<Record<Tattica, number>> = { colpi_possenti: -2, furia: -2 };
+const SCHERMO_POSA: Partial<Record<Tattica, number>> = { colpi_possenti: -1, furia: -2 };
 const DADI_POSA: Partial<Record<Tattica, number>> = { colpi_possenti: 1, furia: 2 };
 
 function vivo(s: Stato) {
@@ -100,7 +102,7 @@ function colpisci(a: Stato, b: Stato, modificatore: number, rng: () => number, i
         schermo: b.c.schermoMagico[incantesimo.modo],
         difesa: b.c.difesa,
         modificatore,
-        malusAttivazione: incantesimo.malusR - 1, // −1 in combattimento, sotto minaccia
+        malusAttivazione: incantesimo.malusR - (a.c.mischia ? 1 : 0), // −1 con un nemico in mischia
         incantesimo: true,
       },
       [d(), d()],
@@ -311,5 +313,7 @@ export function daPersonaggio(pg: Personaggio, tattica: Tattica = "neutra", a: A
     iniziativa: d.iniziativa,
     tattica,
     incantesimo,
+    // chi ha un'arma da mischia e non lancia da lontano sta in mischia
+    mischia: tattica !== "magia" || !!(arma && !a.armi.find((w) => w.id === arma.id)?.distanza && d.armatura),
   };
 }

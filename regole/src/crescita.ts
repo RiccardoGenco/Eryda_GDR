@@ -80,6 +80,8 @@ export function costoAcquisto(pg: Personaggio, q: Acquisto, a: Archivio = A): Es
       return conSaldo(nuovo * 3);
     }
     case "punti_vita":
+      if (v.puntiVitaComprati / 2 + 1 > T.acquistiPuntiVita)
+        return no(1, `punti vita comprati al massimo (${T.acquistiPuntiVita} acquisti da +2): 4 + livello`);
       return conSaldo(1);
     case "tempra":
       if (v.tempraComprata + 1 > T.tempraComprata) return no(1, `Tempra comprata al massimo (${T.tempraComprata}): 1 + metà del livello`);

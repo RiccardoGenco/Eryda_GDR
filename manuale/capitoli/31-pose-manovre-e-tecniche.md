@@ -17,7 +17,7 @@ Si tiene una sola posa alla volta: prendendone una si rinuncia a quella di prima
 | --- | --- | --- |
 | Neutra | nessuno | nessuno |
 | Guardia | il primo attacco contro di te nel round diventa un tiro contrastato | −2 allo Schermo contro gli attacchi successivi |
-| Colpi possenti | +1 dado di danno | −2 allo Schermo |
+| Colpi possenti | +1 dado di danno | −1 allo Schermo |
 | Difesa totale | tutti gli attacchi contro di te diventano contrastati | non puoi attaccare |
 | Mobilità | movimento doppio per 1 punto, +1 allo Schermo contro gli attacchi a distanza | −1 a colpire |
 
@@ -71,7 +71,7 @@ Azioni da 1 punto che non contano come attacco: **Mirare** (+1 al prossimo attac
 | Abilità | +3 | +6 |
 | --- | --- | --- |
 | Scherma | **Allungo:** con la lancia o la spada lunga attacchi nemici a 2 metri. Oppure **Contrattempo:** quando un nemico ti attacca in mischia e manca, il tuo prossimo attacco contro di lui, in questo round o nel successivo, ha +2. | **Lama ferma:** la posa Ritorsione non ti costa Tempra. Oppure **Disarmo fulmineo:** quando colpisci con margine 5 o più, puoi anche disarmare, senza manovra a parte. |
-| Armi pesanti | **Presa salda:** nessuno può disarmarti; Spingere e Sgambettare contro di te hanno −2. Oppure **Terrore:** quando abbatti un nemico, tutti i nemici di livello più basso del tuo che lo hanno visto fuggono (mai contro i pari). | **Fendente largo:** quando abbatti un nemico, puoi colpire subito quello accanto, con −2. Oppure **Inarrestabile:** in Colpi possenti e in Furia lo Schermo scende di 1 invece di 2. |
+| Armi pesanti | **Presa salda:** nessuno può disarmarti; Spingere e Sgambettare contro di te hanno −2. Oppure **Terrore:** quando abbatti un nemico, tutti i nemici di livello più basso del tuo che lo hanno visto fuggono (mai contro i pari). | **Fendente largo:** quando abbatti un nemico, puoi colpire subito quello accanto, con −2. Oppure **Inarrestabile:** in Colpi possenti e in Furia lo Schermo non scende. |
 | Tiro | **Occhio lungo:** gittata doppia, Mirare dà +2. Oppure **Tiro in movimento:** ti muovi e tiri senza il −1 di Mobilità. | **Due frecce:** una volta per round, due frecce con un solo attacco contro lo stesso bersaglio, la seconda a −2; costa 1 Tempra. Oppure **Tiro nel varco:** l'attacco mirato ignora scudo e copertura. |
 | Armatura leggera | **Tasche nascoste:** porti addosso, senza che si vedano, fino a tre oggetti piccoli (un pugnale, una fiala, una chiave); prenderne uno costa 0 punti azione, una volta a round | **Ombra leggera:** in armatura leggera, +2 alla Furtività, e chi non ti ha visto ha −2 per notarti |
 | Armatura media | **Marcia:** in armatura media non perdi Tempra per le marce, e puoi dormirci senza svegliarti Sfinito | **In sella:** a cavallo combatti senza malus, e l'animale usa il tuo Schermo |

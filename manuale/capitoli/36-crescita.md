@@ -22,7 +22,7 @@ Circa 3 punti a sessione, al massimo 5: con un arcano ogni 3 o 4 sessioni il tot
 | Modo | il nuovo valore × 2 |
 | Abilità | il nuovo valore (un'abilità nuova a +1 costa 1) |
 | Attacco, Difesa, Agilità | il nuovo valore × 3 |
-| Punti vita | 1 punto = 2 punti vita |
+| Punti vita | 1 punto = 2 punti vita, al massimo 4 + livello acquisti |
 | Tempra | 1 punto = 1 Tempra, al massimo 1 + livello ÷ 2 |
 | Riserva | 1 punto = 1 di riserva, al massimo 1 + livello ÷ 2 |
 | Incantesimi | tutti i trucchetti della propria tradizione e 2 incantesimi per ogni gradino da R 3 fino al massimo che si può lanciare sono gratis (quando si sale di gradino si ricevono i 2 nuovi); gli altri costano in punti quanto costano in riserva (un R 3 costa 2, un R 10 costa 5), o si imparano giocando da libri, maestri e sigilli |

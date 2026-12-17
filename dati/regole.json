@@ -85,7 +85,8 @@
     },
     "punti_vita": {
       "tipo": "per_punto",
-      "punti_vita_per_punto": 2
+      "punti_vita_per_punto": 2,
+      "max": "4 + livello acquisti"
     },
     "tempra": {
       "tipo": "per_punto",
@@ -116,7 +117,8 @@
       "poi": 7
     },
     "tempra_comprata": "1 + floor(livello/2)",
-    "riserva_comprata": "1 + floor(livello/2)"
+    "riserva_comprata": "1 + floor(livello/2)",
+    "punti_vita_comprati": "2 * (4 + livello)"
   },
   "origine": {
     "abilita_gratuite": 2,
